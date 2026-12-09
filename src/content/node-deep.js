@@ -710,4 +710,245 @@ export default {
       } },
     ],
   },
+
+  "sop/circle": {
+    overview: [
+      "Circle tạo đường tròn, elip, cung tròn hoặc hình quạt — dạng đường (curve) hoặc mặt phẳng tùy kiểu primitive. Rất hay dùng làm mặt cắt (profile) cho Sweep, đường dẫn chuyển động, hoặc nền tròn.",
+      "Với kiểu Polygon, Divisions quyết định số cạnh: 3 là tam giác, 4 là hình thoi, 5 là ngũ giác, 6 là lục giác… nên Circle cũng là cách nhanh nhất để tạo đa giác đều.",
+      "Kiểu NURBS/Bezier có hai biến thể: tròn tuyệt đối (rational) hoặc gần tròn (Imperfect). Bản tròn tuyệt đối có số điểm cố định và không tạo được cung — muốn cắt bớt thì dùng Carve.",
+      "Lưu ý khi Skin hai đường tròn NURBS có bán kính X, Y khác nhau: có thể sinh nhiều đường đẳng tham số hơn dự kiến. Cách tránh: tạo một đường tròn rồi Transform bản sao thay vì tạo hai đường tròn riêng.",
+    ],
+    terms: [["Arc / cung", "Một phần của đường tròn, giới hạn bởi góc đầu và góc cuối."], ["Sliced Arc", "Cung kèm hai bán kính nối về tâm — hình quạt (miếng bánh)."]],
+    howto: [
+      { t: "Tạo lục giác đều", steps: ["Primitive Type = Polygon.", "Divisions = 6."] },
+      { t: "Tạo hình quạt (miếng bánh)", steps: ["Primitive Type = Polygon, Arc Type = Sliced Arc.", "Đặt Arc Angles, ví dụ 0 và 90 để có một phần tư hình tròn."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Primitive Type": "Kiểu hình học: Primitive (đường tròn toán học), Polygon (đa giác — có thể là đường hở hoặc mặt kín), NURBS Curve, Bezier Curve.",
+        "Orientation": "Mặt phẳng chứa đường tròn: XY, YZ hoặc ZX (nằm ngang).",
+        "Reverse": "Lật đường tròn 180° (đảo chiều), để pháp tuyến hướng về phía camera mặc định cho tự nhiên hơn.",
+        "Radius": "Bán kính theo hai trục của mặt phẳng. Hai giá trị khác nhau tạo hình elip.",
+        "Center": "Vị trí tâm.",
+        "Rotate": "Xoay quanh tâm.",
+        "Uniform Scale": "Thu phóng đều.",
+        "Order": "Bậc spline cho NURBS/Bezier, từ 2 (tuyến tính) đến 11; mặc định bậc ba (cubic).",
+        "Divisions": "Số đoạn chia của đường tròn — với Polygon và NURBS không hoàn hảo. Nhiều thì tròn mịn hơn; 3 = tam giác, 4 = hình thoi, 5 = ngũ giác. Cung hở có Divisions + 1 điểm, cung kín có Divisions + 2 điểm. Bị bỏ qua với đường tròn NURBS/Bezier hoàn hảo.",
+        "Arc Type": "Closed: đường tròn kín. Open Arc: cung hở. Closed Arc: cung có đoạn thẳng nối hai đầu. Sliced Arc: cung có hai bán kính nối về tâm (hình quạt). Closed và Closed Arc chủ yếu dành cho đa giác. Không dùng được với NURBS/Bezier hoàn hảo — dùng Carve để cắt sau.",
+        "Arc Angles": "Góc bắt đầu và kết thúc của cung (độ) khi không làm đường tròn đầy đủ.",
+        "Imperfect": "Tạo NURBS/Bezier không có trọng số: gần tròn, nhẹ, dễ chỉnh điểm và cho phép cung. Bản hoàn hảo tròn tuyệt đối về toán học nhưng nặng và cứng nhắc hơn — chỉ dùng khi thật sự cần độ tròn tuyệt đối.",
+      } },
+    ],
+  },
+
+  "sop/line": {
+    overview: [
+      "Line tạo một đoạn thẳng từ điểm gốc, theo một hướng, với độ dài cho trước. Đơn giản nhưng dùng rất nhiều: trục để copy vật dọc theo, đường dẫn cho Sweep, dây cho Vellum, hay một dãy điểm cách đều.",
+      "Lưu ý Direction chỉ là hướng — độ dài thực tế do Length quyết định, nên vector hướng có dài bao nhiêu cũng không sao.",
+    ],
+    terms: [["Polyline", "Đường gấp khúc tạo từ polygon hở."]],
+    howto: [
+      { t: "Dây treo cho Vellum Hair", steps: ["Direction = 0, −1, 0 (hướng xuống), Length = 2.", "Points khoảng 50 để dây mềm khi mô phỏng."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Primitive Type": "Polygon (polyline), NURBS hoặc Bezier. Points chỉ tạo điểm rời theo đúng thứ tự như khi tạo đường.",
+        "Origin": "Điểm bắt đầu của đoạn thẳng.",
+        "Direction": "Hướng của đoạn thẳng (chỉ lấy hướng, không quan tâm độ dài vector).",
+        "Length": "Độ dài đoạn thẳng.",
+        "Points": "Số điểm trên đoạn — điểm cách đều nhau. Cần nhiều điểm nếu sau đó uốn cong hoặc mô phỏng.",
+        "Order": "Bậc của đường NURBS/Bezier.",
+      } },
+    ],
+  },
+
+  "sop/subdivide": {
+    overview: [
+      "Subdivide chia nhỏ từng mặt polygon và làm mượt chúng theo thuật toán Catmull-Clark, biến một lồng polygon thô (cage) thành bề mặt mềm mại độ phân giải cao. Đây là nền tảng của dựng hình subdivision: dựng khối thô ít polygon rồi để Subdivide làm mượt.",
+      "Có thể chia toàn bộ hoặc chỉ một phần mesh để tăng chi tiết cục bộ. Để đẹp nhất, polygon nên lồi và phân bố khá đều; lưới tứ giác cho kết quả sạch nhất.",
+      "Hai cạnh chỉ được coi là cùng một cạnh khi dùng chung điểm — nằm sát nhau thôi chưa đủ (cần Fuse trước nếu mesh bị rời).",
+      "Mỗi mức Depth nhân số polygon lên khoảng 4 lần, nên tránh vượt quá 3. Thêm chi tiết ở chỗ cần thay vì tăng Depth cho cả vật.",
+      "Crease (nếp gấp) giữ cho cạnh sắc khi làm mượt: trọng số crease càng lớn, bề mặt càng bị kéo sát về lồng polygon ở cạnh đó. Trọng số 1 cho cạnh sắc ở mức chia đầu tiên rồi mềm dần ở mức sau; trọng số 2 giữ sắc qua hai mức chia.",
+    ],
+    terms: [["Cage / lồng", "Mesh thô dùng để điều khiển bề mặt subdivision."], ["Crease / nếp gấp", "Cạnh được giữ sắc khi làm mượt, điều khiển bằng thuộc tính creaseweight."], ["Crack / khe hở", "Khe xuất hiện ở ranh giới giữa vùng được chia và vùng không chia."]],
+    howto: [
+      { t: "Làm mượt mô hình", steps: ["Chọn mặt hoặc cạnh cần chia (hoặc không chọn để chia cả vật).", "Bấm công cụ Subdivide ở tab Polygon.", "Chỉnh Depth (1–3)."] },
+      { t: "Giữ cạnh sắc bằng Crease", steps: ["Thêm node Crease trước Subdivide, nhấn 3 để chọn cạnh rồi Enter.", "Đặt giá trị crease — Subdivide tự đọc thuộc tính creaseweight."] },
+      { t: "Đóng khe khi chỉ chia một phần", steps: ["Close Cracks = Pull Cracks Closed.", "Boundary = Triangulate, Bias = 1 thường cho kết quả đẹp nhất."] },
+    ],
+    groups: [
+      { t: "Chia nhỏ", params: {
+        "Group": "Phần polygon (input 1) được chia nhỏ. Để trống là chia toàn bộ.",
+        "Creases": "Phần tử của input 2 dùng làm nếp gấp: mỗi cạnh của chúng ứng với cạnh có cùng số điểm trên mesh chính (vị trí không quan trọng).",
+        "Algorithm": "Thuật toán chia. Houdini Catmull-Clark: thuật toán gốc của Houdini. Mantra Compatible Catmull-Clark: kiểu chia giống Mantra. OpenSubdiv Catmull-Clark: dùng thư viện OpenSubdiv của Pixar — chuẩn công nghiệp, khớp với hầu hết renderer. OpenSubdiv Loop: hợp với mesh toàn tam giác. OpenSubdiv Bilinear: chỉ chia nhỏ, không làm mượt.",
+        "Depth": "Số lần chia. Cao thì mượt hơn nhưng mỗi mức nhân số polygon lên khoảng 4 — thường 1–3 là đủ.",
+      } },
+      { t: "Nếp gấp (Crease)", params: {
+        "Override Crease Weight Attribute": "Dùng một giá trị cố định thay cho thuộc tính creaseweight có sẵn trên hình.",
+        "Crease Weight": "Trọng số crease khi ghi đè. 0 = không giữ sắc; 1 = sắc ở mức chia đầu rồi mềm dần; 2 = sắc qua hai mức chia.",
+        "Generate Resulting Creases": "Nếu crease sắc hơn số mức chia, một phần độ sắc còn lại sau khi chia — bật để giữ chúng trên hình kết quả (dùng cho lần chia tiếp).",
+        "New Group": "Tên nhóm chứa các crease được sinh ra.",
+        "Linear Creases": "Đổi từ kiểu crease chuẩn (RenderMan) sang kiểu crease tuyến tính của Mantra.",
+        "Crease Method": "Với OpenSubdiv: quy tắc tính crease khi chia.",
+      } },
+      { t: "Đóng khe (Cracks)", note: "Khe xuất hiện khi chỉ chia một phần mesh: một cạnh bên vùng không chia đối diện nhiều cạnh nhỏ bên vùng đã chia. Có thể kéo khép khe (Pull) hoặc chèn thêm tam giác vá (Stitch).", params: {
+        "Close Cracks": "Do Not Close: để nguyên khe. Pull Cracks Closed: dời điểm ở ranh giới để khép khe. Stitch Cracks Together: thêm polygon tam giác vá khe.",
+        "Boundary": "Xử lý cạnh vùng không chia khi đóng khe. No Edge Division: không chia cạnh (điểm vùng đã chia bị kéo về cạnh gốc; Bias vô hiệu). Divide Edges: chia cạnh gốc thành nhiều đoạn khớp với vùng đã chia. Triangulate: như Divide Edges và chia luôn polygon biên thành tam giác để tránh polygon không phẳng — thường đẹp nhất.",
+        "Bias": "Khi kéo khép khe: 0 = dời điểm vùng đã chia về phía ranh giới cũ; 1 = dời ranh giới cũ về phía vùng đã chia (mượt hơn).",
+        "Enforce Consistent Topology": "Khi đóng khe, topology có thể khác nhau tùy cạnh ranh giới; bật để luôn ra topology nhất quán bằng cách bỏ qua các cạnh thẳng hàng.",
+      } },
+      { t: "Thuộc tính và đầu ra", params: {
+        "Recompute Point Normals": "Tính lại pháp tuyến point (nếu có). Tắt thì pháp tuyến được nội suy như vị trí điểm.",
+        "Smooth Vertex Attributes": "Làm mượt thuộc tính vertex (như UV) giống thuộc tính point; ở đường nối UV vẫn nội suy tuyến tính. Tắt để khớp cách Mantra render subdivision.",
+        "Build Polygon Soups": "Xuất polygon soup thay vì từng polygon riêng — nhẹ hơn cho mesh lớn chỉ để hiển thị/render.",
+        "Treat All Curves as Independent": "Khi chia đường cong polygon: coi mỗi đường độc lập (không dùng chung điểm) — nhanh hơn và khớp cách viewport/Mantra render đường cong subdivision.",
+        "Remove Holes": "Xóa các mặt OpenSubdiv coi là lỗ, gồm các mặt trong nhóm subdivision_hole (chúng vẫn ảnh hưởng hình dạng nhưng không hiện trên kết quả).",
+        "Point Attributes": "Với OpenSubdiv: cách nội suy thuộc tính point (kể cả P) ở biên mesh — quyết định viền bị co tròn hay giữ góc.",
+        "Vertex Attributes": "Với OpenSubdiv: cách nội suy thuộc tính vertex (face-varying, như UV) trên bề mặt.",
+        "Triangle Subdivision": "Với OpenSubdiv Catmull-Clark: quy tắc chia khi lồng có tam giác (tam giác dễ gây gợn).",
+      } },
+    ],
+  },
+
+  "sop/resample": {
+    overview: [
+      "Resample chia lại đường cong (hoặc viền bề mặt) thành các đoạn dài đều nhau. Đường cong vẽ tay hay nhập từ ngoài thường có điểm phân bố lộn xộn; Resample làm điểm cách đều để sau đó Sweep, copy, mô phỏng hay biến dạng cho đẹp.",
+      "Làm việc với mọi loại đường cong: polygon, NURBS, Bezier. Với NURBS/Bezier, độ dài được tính qua một bản xấp xỉ polygon (theo Level of Detail) nhưng điểm mới vẫn nằm đúng trên đường cong gốc. Hình không phải đường cong sẽ được đổi thành đường cong polygon trước.",
+      "Resample còn tạo được các thuộc tính rất hữu ích dọc đường cong, đặc biệt @curveu — chạy từ 0 ở đầu đến 1 ở cuối — dùng để vuốt nhọn, tô màu dần, hay animate đường mọc.",
+    ],
+    terms: [["Segment / đoạn", "Khoảng giữa hai điểm liên tiếp."], ["curveu", "Vị trí tương đối dọc đường cong, 0 → 1."], ["Arc / Chord", "Đo theo đường cong thật / đo đường thẳng nối hai điểm."]],
+    howto: [
+      { t: "Vuốt nhọn ống theo đường cong", steps: ["Resample, bật Curve U Attribute.", "Thêm wrangle: f@pscale = 1 - @curveu; rồi Sweep dùng pscale làm tỉ lệ."] },
+      { t: "Đổi đường cong thành đám điểm cách đều", steps: ["Bật Create Only Points.", "Nếu nhiều đường cong song song bị lộ hoa văn, bật Randomize First Segment Length."] },
+    ],
+    groups: [
+      { t: "Chung", params: {
+        "Group": "Các đường cong/bề mặt cần resample.",
+        "Maintain Primitive Order": "Khi chỉ resample một phần: giữ đúng thứ tự primitive. Tắt thì các primitive đã resample bị xếp sau những primitive không đổi.",
+        "Level of Detail": "Độ mịn khi đổi đường NURBS/Bezier sang polygon để đo độ dài.",
+        "Resample by Polygon Edge": "Resample riêng từng cạnh của polygon — giữ nguyên các góc gãy của đường gốc (thay vì cắt ngang góc).",
+      } },
+      { t: "Cách chia", params: {
+        "Method": "Even Length Segments: các đoạn dài bằng nhau theo độ dài thật. Even X / Y / Z Segments: các đoạn bằng nhau khi chiếu lên trục X, Y hoặc Z.",
+        "Measure": "Along Arc: đo khoảng cách dọc theo đường cong gốc. Along Chord: đo đường thẳng nối hai điểm mới.",
+        "Maximum Segment Length": "Bật giới hạn độ dài mỗi đoạn.",
+        "Length": "Độ dài tối đa của mỗi đoạn (mặc định 0.1 khi làm việc theo mét).",
+        "Maximum Segments": "Bật giới hạn số đoạn.",
+        "Segments": "Số đoạn tối đa. Bật cả hai giới hạn thì điều kiện nào chặt hơn sẽ thắng.",
+        "Allow Primitive Attributes to Override Parameters": "Nếu đường cong có thuộc tính primitive segment_length hoặc num_segments, chúng ghi đè Length / Segments riêng cho đường đó (giá trị ≤ 0 coi như tắt).",
+        "Even Last Segment Same Length": "Với Even Length Segments và Maximum Segment Length: thay vì đoạn cuối ngắn hơn, co nhẹ mọi đoạn để tất cả dài bằng nhau.",
+        "Maintain Last Vertex": "Giữ điểm cuối của đường gốc trong kết quả.",
+        "Randomize First Segment Length": "Khi resample nhiều đường cong: lệch ngẫu nhiên độ dài đoạn đầu mỗi đường (theo số primitive) để tránh hoa văn lặp khi đổi thành đám điểm.",
+        "Create Only Points": "Chỉ tạo điểm trên đường cong mới, không tạo primitive — nhanh hơn khi chỉ cần điểm.",
+        "Treat Polygons As": "Straight Edges: đường polygon là các đoạn thẳng (mặc định). Subdivision Curves: coi như đường cong subdivision mượt. Interpolating Curves: coi như đường cong mượt đi qua mọi điểm.",
+        "Output as Polygon Curves to be Subdivided Later": "Dời điểm đầu ra sao cho khi đường cong được subdivide sau này (viewport, render) nó đi qua đúng các điểm đã lấy mẫu — hữu ích khi giảm số điểm trước khi render thành đường cong subdivision.",
+      } },
+      { t: "Thuộc tính đầu ra", params: {
+        "Create Segment Distance Point Attribute": "Bật ghi độ dài đường cong mà mỗi điểm đại diện.",
+        "Distance Attribute": "Tên thuộc tính đó: bằng nửa tổng độ dài các cạnh nối vào điểm. Khi chỉ tạo điểm, cho biết mỗi điểm đại diện bao nhiêu phần đường cong.",
+        "Create Tangent Point Attribute": "Bật ghi tiếp tuyến.",
+        "Tangent Attribute": "Tên thuộc tính tiếp tuyến (đã chuẩn hóa) tại mỗi điểm — đặt tên N để Copy to Points hướng bản sao dọc đường cong.",
+        "Create Curve U Point Attribute": "Bật ghi vị trí tương đối dọc đường cong.",
+        "Curve U Attribute": "Tên thuộc tính (mặc định curveu): giá trị 0 → 1, chính là vị trí mà Carve cần cắt để ra điểm đó. Lưu ý nó phụ thuộc phân bố điểm của đường đầu vào.",
+        "Create Curve Number Point Attribute": "Bật ghi số đường cong.",
+        "Curve Number Attribute": "Tên thuộc tính chứa số thứ tự đường cong mà mỗi điểm thuộc về.",
+      } },
+    ],
+  },
+
+  "sop/remesh": {
+    overview: [
+      "Remesh dựng lại bề mặt bằng lưới tam giác \"chất lượng cao\" — các tam giác gần đều, mọi góc càng gần 60° càng tốt. Dùng để dọn mesh xấu (tam giác hẹp dài từ Boolean, scan, VDB), chuẩn bị cho mô phỏng Vellum/FEM, hoặc trước khi sculpt.",
+      "Có hai chế độ: Uniform cho mọi cạnh dài như nhau; Adaptive dùng tam giác lớn ở vùng phẳng và nhỏ ở vùng chi tiết, nên ít tam giác hơn nhưng phải chấp nhận tam giác kém đều hơn chút.",
+      "Muốn giữ cạnh sắc (góc hộp, đường nối), đưa các cạnh đó vào Hard Edges Group: remesh có thể chia nhỏ chúng nhưng vẫn giữ đúng vị trí. Cạnh biên và cạnh non-manifold luôn được giữ.",
+      "Input 2 (tùy chọn) là hình rest cùng số điểm: dùng vị trí từ hình đó để tính độ dài cạnh — tiện khi remesh hình đang bị biến dạng.",
+    ],
+    terms: [["Uniform / Adaptive", "Cạnh đều nhau / cạnh thay đổi theo độ cong."], ["Hard edge", "Cạnh được giữ nguyên hình dạng."], ["Gradation", "Tốc độ độ dài cạnh được phép thay đổi giữa các tam giác kề nhau."]],
+    howto: [
+      { t: "Remesh mà vẫn giữ góc hộp sắc", steps: ["Group SOP chọn cạnh theo góc (Min Edge Angle khoảng 30°) để tạo nhóm cạnh.", "Gõ nhóm đó vào Hard Edges Group."] },
+      { t: "Lưới nhỏ ở một vùng cụ thể", steps: ["Tạo thuộc tính point, ví dụ f@targetsize, nhỏ ở vùng cần chi tiết.", "Bật Mesh Size Attribute với tên đó."] },
+    ],
+    groups: [
+      { t: "Chung", params: {
+        "Group": "Phần polygon cần remesh. Để trống là toàn bộ.",
+        "Hard Edges Group": "Nhóm cạnh cần giữ. Remesh có thể chia nhỏ chúng nhưng không làm mất. Cạnh biên và cạnh dùng chung bởi 3 polygon trở lên luôn được giữ.",
+        "Hard Points Group": "Nhóm điểm được giữ nguyên trên kết quả.",
+        "UV Seams": "Ignore: không quan tâm đường nối UV. Harden: coi viền các đảo UV là cạnh cứng. Resample: chia viền đảo UV thành các đoạn đều rồi coi là cạnh cứng — giữ bố cục UV tốt hơn.",
+        "UV Attribute": "Thuộc tính UV dùng để tìm đường nối.",
+      } },
+      { t: "Dựng lưới", params: {
+        "Iterations": "Số vòng tinh chỉnh. Nhiều hơn thì chất lượng tốt hơn nhưng chậm, và quá nhiều có thể làm lệch hình dạng/thuộc tính. Thường 3–4 là tối đa hữu ích. Đặt 0 thì chỉ tam giác hóa nhóm đầu vào (vẫn xuất được thuộc tính kích thước và chất lượng).",
+        "Smoothing": "Mức làm mượt mỗi vòng. Cạnh sắc hạn chế chất lượng tam giác quanh nó; làm mượt giúp tam giác đều hơn và thuộc tính nội suy mượt hơn, đổi lại hình tổng thể bị mềm đi.",
+        "Boundary Deviation": "Mức giữ chi tiết ở viền, tính theo tỉ lệ góc cạnh cục bộ so với góc trung bình dọc vòng viền. Nhỏ thì giữ nhiều chi tiết (thêm cạnh); lớn thì viền đơn giản hơn.",
+        "Enable Boundary Deviation Attribute": "Bật để nhân Boundary Deviation theo một thuộc tính point (có thể vẽ bằng cọ).",
+        "Boundary Deviation Attribute": "Tên thuộc tính mask cho Boundary Deviation.",
+        "Use Input Points Only": "Chỉ được dùng điểm có sẵn — hạn chế mạnh khả năng tạo tam giác đẹp.",
+        "Detach From Non-Group Geometry": "Khi chỉ remesh một phần: bật thì cắt phần ngoài nhóm ra trước. Tắt thì vẫn nối với phần ngoài nhóm — polygon lân cận có thể nhận thêm đỉnh (tam giác thành tứ giác hay N-gon).",
+        "Recompute Normals": "Tính pháp tuyến mới cho lưới. Tắt thì N được nội suy như các thuộc tính khác.",
+      } },
+      { t: "Kích thước cạnh", params: {
+        "Edge Lengths": "Uniform: một độ dài cạnh cố định cho cả hình. Adaptive: độ dài thay đổi theo độ cong cục bộ.",
+        "Target Size": "Độ dài cạnh mong muốn ở chế độ Uniform (đơn vị Houdini).",
+        "usemaxsize": "Ô tick bật Max Size.",
+        "Max Size": "Chế độ Adaptive: độ dài cạnh lớn nhất cho phép.",
+        "useminsize": "Ô tick bật Min Size.",
+        "Min Size": "Chế độ Adaptive: độ dài cạnh nhỏ nhất cho phép.",
+        "Relative Density": "Chế độ Adaptive: mật độ lấy mẫu tương đối. 1 tương đương phủ một quả cầu có cùng bán kính cong bằng khoảng 16 điểm; 2 là khoảng 32 điểm… Chi tiết nhỏ nhất thường chi phối kích thước cạnh ở vùng xung quanh.",
+        "Gradation": "Tốc độ độ dài cạnh được phép thay đổi từ tam giác này sang tam giác kế. Cao thì ít tam giác hơn nhưng chất lượng thấp hơn; 0 tương đương Uniform.",
+      } },
+      { t: "Thuộc tính điều khiển", params: {
+        "usemeshsizeattrib": "Ô tick bật Mesh Size Attribute.",
+        "Mesh Size Attribute": "Thuộc tính point quy định độ dài cạnh mong muốn tại từng điểm. Giá trị nhỏ có thể lấn át giá trị lớn lân cận để giữ Gradation.",
+        "useminsizeattrib": "Ô tick bật Min Size Attribute.",
+        "Min Size Attribute": "Thuộc tính point giới hạn dưới độ dài cạnh quanh mỗi điểm.",
+        "usemaxsizeattrib": "Ô tick bật Max Size Attribute.",
+        "Max Size Attribute": "Thuộc tính point giới hạn trên độ dài cạnh quanh mỗi điểm.",
+      } },
+      { t: "Nhóm và thuộc tính đầu ra", params: {
+        "useouthardedgesgroup": "Ô tick bật xuất nhóm Hard Edges.",
+        "Hard Edges": "Xuất nhóm cạnh chứa các cạnh cứng (có thể đã bị chia nhỏ), kể cả cạnh biên và đường nối UV nếu được yêu cầu.",
+        "useoutmeshsizeattrib": "Ô tick bật xuất thuộc tính Mesh Size.",
+        "Mesh Size": "Xuất thuộc tính point chứa kích thước cạnh thực tế đã dùng sau khi điều chỉnh theo Gradation.",
+        "useoutmeshqualityattrib": "Ô tick bật xuất thuộc tính Mesh Quality.",
+        "Mesh Quality": "Xuất thuộc tính primitive đo chất lượng từng tam giác: 1 là tam giác đều hoàn hảo, càng gần 0 càng hẹp dài.",
+      } },
+    ],
+  },
+
+  "sop/vdbfrompolygons": {
+    overview: [
+      "VDB from Polygons chuyển mesh polygon thành volume VDB. Đây là cửa ngõ của mọi quy trình volume: Boolean bằng volume, làm mượt/phồng hình, nguồn cho Pyro/FLIP, vật va chạm cho mô phỏng.",
+      "Có hai loại volume tạo ra. Distance VDB (SDF): mỗi voxel lưu khoảng cách tới bề mặt, âm ở bên trong, dương ở bên ngoài — dùng cho va chạm, Boolean, chuyển lại thành mesh. Fog VDB: mật độ, 1 ở bên trong (hoặc dải quanh bề mặt) và 0 ở ngoài — dùng như khói/sương.",
+      "VDB chỉ lưu voxel ở dải hẹp quanh bề mặt (narrow band), nên đạt độ phân giải cao hơn nhiều so với volume thường như IsoOffset.",
+      "Mesh đầu vào nên kín (airtight) để phân biệt trong/ngoài. Với mesh hở, dùng Unsigned Distance Field. Nối một VDB vào input 2 để dùng chung kích thước voxel và hướng với nó.",
+    ],
+    terms: [["SDF", "Signed Distance Field — trường khoảng cách có dấu."], ["Fog", "Trường mật độ."], ["Narrow band", "Dải voxel quanh bề mặt mà VDB thực sự lưu."], ["Voxel", "Một ô lập phương của lưới volume."]],
+    howto: [
+      { t: "Tạo SDF va chạm cho mô phỏng", steps: ["Bật Distance VDB, đặt Voxel Size khoảng 1/50 kích thước vật để thử.", "Tăng Interior Band Voxels hoặc bật Fill Interior nếu vật mỏng bị xuyên."] },
+      { t: "Mang màu của mesh vào volume", steps: ["Thêm một dòng Surface Attributes, Attribute = Cd.", "VDB tên Cd được tạo song song với SDF/fog."] },
+    ],
+    groups: [
+      { t: "Volume tạo ra", params: {
+        "Voxel Size": "Kích thước mỗi voxel. Chi tiết nhỏ hơn kích thước này sẽ mất. Giảm một nửa voxel thì số voxel tăng khoảng 4–8 lần — thử với giá trị lớn trước.",
+        "Reference VDB": "Khi nối input 2: tên VDB trong đó để sao chép kích thước voxel và hướng lưới — đảm bảo các VDB khớp nhau khi kết hợp.",
+        "Distance VDB": "Tạo trường khoảng cách có dấu (SDF): mỗi voxel lưu khoảng cách tới bề mặt, âm nếu ở bên trong.",
+        "Fog VDB": "Tạo trường mật độ: voxel trong dải bên trong bề mặt bằng 1, ngoài bằng 0 (độ dày dải theo Interior Band). Bật Fill Interior để có khối đặc từ mesh kín.",
+      } },
+      { t: "Dải băng (Band)", params: {
+        "Use World Space Units for Narrow Band": "Bật thì độ dày dải tính bằng đơn vị Houdini (mét); tắt thì tính bằng số voxel.",
+        "Exterior Band Voxels": "Số voxel phía ngoài bề mặt được lưu (khi tính theo voxel). Tăng khi cần đọc khoảng cách xa bề mặt (ví dụ phồng hình nhiều).",
+        "Interior Band Voxels": "Số voxel phía trong bề mặt được lưu (khi tính theo voxel).",
+        "Exterior Band": "Độ dày dải ngoài tính bằng mét.",
+        "Interior Band": "Độ dày dải trong tính bằng mét.",
+        "Fill Interior": "SDF: kéo giá trị âm tới tận lõi vật thay vì chỉ một dải. Fog: tạo gradient từ 0 ở bề mặt tới 1 ở chỗ sâu nhất bên trong.",
+        "Unsigned Distance Field": "Chỉ lưu khoảng cách không dấu (không có âm) — không cần biết trong/ngoài nên mesh không cần kín. Giống chế độ Minimum của Iso Offset.",
+        "Preserve Holes": "Dùng chỉ số Generalized Winding Number để xác định trong/ngoài: giữ đúng các lỗ bên trong và vá khe nhỏ tốt hơn, miễn là polygon đúng hướng. Mặc định VDB dùng flood-fill từ bên ngoài, hợp với mô hình tự cắt nhau hay ghép từ nhiều mảnh nhưng không thể có lỗ bên trong.",
+      } },
+      { t: "Thuộc tính bề mặt", note: "Tạo thêm VDB lưu giá trị thuộc tính point, vertex hoặc primitive của mesh (chỉ trong dải quanh bề mặt).", params: {
+        "Attribute": "Tên thuộc tính của mesh cần đưa vào VDB, ví dụ Cd hoặc v.",
+        "VDB Name": "Tên VDB chứa thuộc tính đó; để trống thì lấy theo tên thuộc tính.",
+        "Vector Type": "Cách hiểu giá trị vector khi VDB bị biến đổi: bất biến, hiệp biến, vị trí tuyệt đối…",
+      } },
+    ],
+  },
 };
