@@ -931,6 +931,8 @@ export default {
       { t: "Volume tạo ra", params: {
         "Voxel Size": "Kích thước mỗi voxel. Chi tiết nhỏ hơn kích thước này sẽ mất. Giảm một nửa voxel thì số voxel tăng khoảng 4–8 lần — thử với giá trị lớn trước.",
         "Reference VDB": "Khi nối input 2: tên VDB trong đó để sao chép kích thước voxel và hướng lưới — đảm bảo các VDB khớp nhau khi kết hợp.",
+        "builddistance": "Ô tick bật Distance VDB.",
+        "buildfog": "Ô tick bật Fog VDB.",
         "Distance VDB": "Tạo trường khoảng cách có dấu (SDF): mỗi voxel lưu khoảng cách tới bề mặt, âm nếu ở bên trong.",
         "Fog VDB": "Tạo trường mật độ: voxel trong dải bên trong bề mặt bằng 1, ngoài bằng 0 (độ dày dải theo Interior Band). Bật Fill Interior để có khối đặc từ mesh kín.",
       } },
