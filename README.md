@@ -52,3 +52,10 @@ tools/       build-local.mjs — build không cần Vite (dùng nội bộ)
 ## Bản quyền
 
 Bài học, trang kiến thức và giải thích node do dự án tự biên soạn bằng tiếng Việt. Danh mục node, tên tham số và mục lục trang được trích từ tài liệu Houdini 22.0; nội dung tài liệu đầy đủ thuộc bản quyền **SideFX** và được liên kết tới trang gốc. Houdini là thương hiệu của Side Effects Software Inc. Dự án không liên kết với SideFX.
+
+## PWA (cài như ứng dụng)
+
+App có `manifest.webmanifest`, bộ icon (`public/icons/`) và service worker (`public/sw.js`):
+- **Cài đặt:** Chrome/Edge hiện nút “Cài ứng dụng” ở thanh bên; trên iPhone/iPad dùng Safari › Chia sẻ › Thêm vào MH chính.
+- **Offline:** trang và dữ liệu đã mở được lưu lại, dùng được khi mất mạng.
+- **Cập nhật:** khi có bản mới, app hiện thanh “Cập nhật ngay”. Khi sửa `sw.js`, tăng `VERSION` để xóa bộ nhớ đệm cũ.

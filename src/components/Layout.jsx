@@ -4,6 +4,7 @@ import { Icon, Bar } from "./ui.jsx";
 import { href } from "../lib/router.js";
 import { useStore } from "../lib/store.jsx";
 import { LESSONS, PERSONAS, TRACKS, lessonsFor } from "../lib/content.js";
+import { usePWA } from "../lib/pwa.js";
 
 export const NAV = [
   { page: "overview", label: "Tổng quan", icon: "LayoutDashboard", to: href.overview },
@@ -16,6 +17,26 @@ export const NAV = [
   { page: "library", label: "Tài liệu gốc", icon: "Library", to: href.library },
 ];
 
+function InstallCard() {
+  const pwa = usePWA(); const [tip, setTip] = useState(false);
+  if (pwa.installed || (!pwa.canInstall && !pwa.ios)) return null;
+  return (
+    <div className="rounded-xl border border-hou/40 bg-hou/10 p-3">
+      <div className="flex items-center gap-2.5"><img src="icons/icon-192.png" alt="" className="w-9 h-9" /><div className="min-w-0"><div className="text-sm font-semibold">Cài ứng dụng</div><div className="text-[11px] text-mute">Mở nhanh, học cả khi offline</div></div></div>
+      {pwa.canInstall ? <button onClick={pwa.install} className="mt-2.5 w-full min-h-[40px] rounded-lg bg-hou text-white text-sm font-semibold flex items-center justify-center gap-2"><Icon n="Download" />Cài đặt</button>
+        : <button onClick={() => setTip(t => !t)} className="mt-2.5 w-full min-h-[40px] rounded-lg border border-hou/50 text-sm">Cách cài trên iPhone/iPad</button>}
+      {tip && <p className="text-xs text-mute mt-2">Trong Safari, bấm nút Chia sẻ rồi chọn “Thêm vào MH chính”.</p>}
+    </div>
+  );
+}
+
+function StatusBar() {
+  const pwa = usePWA();
+  if (pwa.update) return <div className="bg-hou text-white text-sm px-4 py-2 flex items-center justify-center gap-3"><span>Đã có phiên bản mới của Houdini Hub.</span><button onClick={pwa.applyUpdate} className="underline font-semibold">Cập nhật ngay</button></div>;
+  if (!pwa.online) return <div className="bg-[#2a2a31] text-[#d6d6dc] text-sm px-4 py-2 text-center">Bạn đang offline — các trang đã mở trước đó vẫn dùng được.</div>;
+  return null;
+}
+
 function Sidebar({ route, onNav }) {
   const st = useStore();
   const list = lessonsFor(st.track); const done = list.filter(l => st.done[l.id]).length; const pct = list.length ? Math.round(done / list.length * 100) : 0;
@@ -23,7 +44,7 @@ function Sidebar({ route, onNav }) {
   return (
     <div className="flex flex-col h-full">
       <a href={href.overview} onClick={onNav} className="flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-line">
-        <span className="w-9 h-9 rounded-xl bg-hou grid place-items-center"><Icon n="Hexagon" className="w-5 h-5 text-white" /></span>
+        <img src="icons/logo-96.png" alt="" width="40" height="40" className="w-10 h-10 shrink-0 drop-shadow-[0_4px_10px_rgba(255,78,27,.35)]" />
         <span className="font-bold leading-tight">Houdini<br /><span className="text-xs text-mute font-medium">Interactive Hub · 22.0</span></span>
       </a>
       <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
@@ -33,6 +54,7 @@ function Sidebar({ route, onNav }) {
           </a>); })}
       </nav>
       <div className="p-3 border-t border-line space-y-3">
+        <InstallCard />
         <a href={href.settings} onClick={onNav} className="block rounded-xl bg-card border border-line p-3 hover:border-hou">
           <div className="flex items-center justify-between text-xs text-mute mb-1.5"><span>Lộ trình: <b className="text-white">{track.short}</b></span><span className="font-mono text-white">{pct}%</span></div>
           <Bar pct={pct} />
@@ -52,6 +74,7 @@ export default function Layout({ route, children, onSearch, onShortcuts }) {
       {open && <div className="lg:hidden fixed inset-0 z-50 flex"><div className="w-[280px] max-w-[85vw] h-full bg-[#141417] border-r border-line fade-in"><Sidebar route={route} onNav={() => setOpen(false)} /></div><button className="flex-1 bg-black/60" aria-label="Đóng menu" onClick={() => setOpen(false)} /></div>}
       <div className="min-w-0">
         <header className="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-line">
+          <StatusBar />
           <div className="max-w-[1180px] mx-auto px-4 h-16 flex items-center gap-3">
             <button className="lg:hidden w-11 h-11 -ml-2 grid place-items-center rounded-xl hover:bg-card" onClick={() => setOpen(true)} aria-label="Mở menu"><Icon n="Menu" className="w-5 h-5" /></button>
             <button onClick={onSearch} className="flex-1 max-w-xl h-11 px-4 rounded-xl bg-card border border-line flex items-center gap-3 text-mute hover:border-[#444] text-sm"><Icon n="Search" /><span className="flex-1 text-left truncate">Tìm bài học, node, chủ đề, phím tắt…</span><kbd className="hidden sm:inline">Ctrl K</kbd></button>

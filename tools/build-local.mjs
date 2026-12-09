@@ -23,7 +23,7 @@ const cand = new Set(); for (const f of files) for (const m of fs.readFileSync(f
 const twDir = path.dirname(require.resolve('tailwindcss/package.json'));
 const compiler = await tw.compile(fs.readFileSync(ROOT + '/src/styles.css', 'utf8'), { base: ROOT, loadStylesheet: async (id, base) => { const p = id === 'tailwindcss' ? path.join(twDir, 'index.css') : path.resolve(base, id); return { path: p, base: path.dirname(p), content: fs.readFileSync(p, 'utf8') }; } });
 fs.writeFileSync(OUT + '/assets/app.css', compiler.build([...cand]));
-for (const f of fs.readdirSync(ROOT + '/public/data')) fs.copyFileSync(ROOT + '/public/data/' + f, OUT + '/data/' + f);
+fs.cpSync(ROOT + '/public', OUT, { recursive: true });
 const html = `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -31,12 +31,20 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Houdini Interactive Hub</title>
 <meta name="claude:search" content="Ứng dụng nhiều trang tự học Houdini 22.0 bằng tiếng Việt: trang Tổng quan, lộ trình 28 bài có sandbox, bài tập và quiz, 44 trang kiến thức chủ đề, tra cứu hơn 4.700 node với 236 trang giải thích, phím tắt có bàn phím ảo và quiz, tính năng mới Houdini 22, trợ giúp và từ điển. Giao diện tối kiểu phần mềm 3D, màu nhấn cam, cá nhân hóa theo người học và lộ trình, tìm kiếm Ctrl+K.">
+<meta name="theme-color" content="#121214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Houdini Hub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-<div id="root"><div style="min-height:100vh;display:grid;place-items:center;color:#9A9AA5;font:15px system-ui;background:#121214">Đang tải Houdini Interactive Hub…</div></div>
+<div id="root"><div style="min-height:100vh;display:grid;place-items:center;color:#9A9AA5;font:15px system-ui;background:#121214"><div style="text-align:center"><img src="icons/icon-192.png" width="72" height="72" alt="" style="display:block;margin:0 auto 14px">Đang tải Houdini Interactive Hub…</div></div></div>
 <script src="assets/app.js"></script>
 </body>
 </html>`;
