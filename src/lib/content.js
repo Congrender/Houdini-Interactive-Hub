@@ -1,0 +1,102 @@
+// Gom toàn bộ nội dung và các hàm tra cứu dùng chung.
+import L1 from "../content/lessons1.js";
+import L2 from "../content/lessons2.js";
+import L3 from "../content/lessons3.js";
+import G1 from "../content/guides1.js";
+import G2 from "../content/guides2.js";
+import G3 from "../content/guides3.js";
+import N1 from "../content/nodes1.js";
+import N2 from "../content/nodes2.js";
+import N3 from "../content/nodes3.js";
+import N4 from "../content/nodes4.js";
+import { ALL } from "../content/meta.js";
+export * from "../content/misc.js";
+export { ALL };
+
+export const LESSONS = [...L1, ...L2, ...L3];
+export const GUIDES = [...G1, ...G2, ...G3];
+export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4 };
+export const GLOSSARY = [
+  ["Procedural", "Mô tả cách tạo ra kết quả bằng chuỗi bước có tham số, thay vì sửa tay kết quả. Đổi bước đầu, mọi thứ phía sau tự cập nhật."],
+  ["Node", "Một bước xử lý trong mạng; nhận dữ liệu từ input, trả kết quả ở output."],
+  ["Context / loại mạng", "Kiểu dữ liệu mà một mạng xử lý: OBJ, SOP, DOP, LOP, COP, VOP, CHOP, TOP, ROP."],
+  ["Cook", "Houdini tính (lại) kết quả của node khi cần."],
+  ["Flag (cờ)", "Nút trên node: Display (R), Render (T), Template (E), Bypass (Q/B)."],
+  ["Point", "Một vị trí trong không gian."],
+  ["Vertex", "Góc của một primitive, trỏ tới một point."],
+  ["Primitive", "Một mảnh hình học: polygon, đường cong, volume, packed…"],
+  ["Detail", "Cấp toàn bộ geometry, lưu dữ liệu chung."],
+  ["Attribute", "Dữ liệu có tên gắn vào point/vertex/primitive/detail, ví dụ @P, @Cd, @N."],
+  ["Group", "Tập con phần tử có tên, dùng để giới hạn tác dụng của node."],
+  ["Packed primitive", "Primitive chứa cả một hình học bên trong; nhẹ, dùng cho instancing và RBD."],
+  ["Instancing", "Hiển thị nhiều bản sao trỏ về cùng một hình gốc để tiết kiệm bộ nhớ."],
+  ["Volume / Voxel", "Lưới ô 3D lưu giá trị; mỗi ô là một voxel."],
+  ["VDB", "Định dạng volume thưa, chỉ lưu vùng có dữ liệu."],
+  ["SDF", "Signed Distance Field: volume lưu khoảng cách tới bề mặt, âm bên trong."],
+  ["Heightfield", "Volume 2D lưu độ cao, dùng cho địa hình."],
+  ["Solver", "Thuật toán tính trạng thái frame sau từ frame trước trong mô phỏng."],
+  ["Substep", "Bước nhỏ trong một frame giúp mô phỏng ổn định hơn."],
+  ["Constraint", "Ràng buộc giữa các phần tử (giữ khoảng cách, góc, dính nhau)."],
+  ["Cache", "Ghi kết quả ra đĩa để không phải tính lại."],
+  ["VEX", "Ngôn ngữ hiệu năng cao của Houdini, chạy song song trên từng phần tử."],
+  ["HOM", "Houdini Object Model — API Python của Houdini."],
+  ["HDA", "Houdini Digital Asset — mạng node đóng gói thành công cụ tái sử dụng."],
+  ["USD", "Universal Scene Description — định dạng cảnh do Pixar phát triển, nền của Solaris."],
+  ["Prim (USD)", "Phần tử trong cây cảnh USD, có đường dẫn như /geo/ban."],
+  ["Layer / opinion", "USD xếp nhiều layer; mỗi LOP ghi “ý kiến” lên layer, layer mạnh thắng."],
+  ["Karma XPU", "Engine render dùng cả CPU và GPU."],
+  ["MaterialX", "Chuẩn vật liệu mở, dùng cho Karma."],
+  ["KineFX", "Bộ công cụ nhân vật coi skeleton là hình học."],
+  ["APEX", "Hệ rig thế hệ mới, rig là graph đóng gói cùng nhân vật."],
+  ["PDG / TOPs", "Hệ điều phối công việc chạy song song bằng work item."],
+  ["Work item", "Một đơn vị việc trong PDG."],
+  ["Copernicus", "Framework COP mới chạy GPU cho ảnh, texture, địa hình."],
+];
+
+export const PHASES = [
+  { n: 1, title: "Nền tảng", desc: "Hiểu Houdini nghĩ thế nào trước khi bấm nút." },
+  { n: 2, title: "Thực hành Mini Project", desc: "Làm ra sản phẩm nhỏ theo hướng bạn chọn." },
+  { n: 3, title: "Chuyên sâu", desc: "Lập trình, pipeline, nhân vật và mô phỏng nâng cao." },
+];
+export const TRACKS = [
+  { id: "all", label: "Tất cả", short: "Tất cả", icon: "LayoutGrid" },
+  { id: "model", label: "Procedural Modeling", short: "Modeling", icon: "Box" },
+  { id: "fx", label: "FX – mô phỏng", short: "FX", icon: "Flame" },
+  { id: "render", label: "Solaris/Karma", short: "Render", icon: "Aperture" },
+  { id: "char", label: "Nhân vật – APEX", short: "Nhân vật", icon: "PersonStanding" },
+  { id: "tech", label: "Kỹ thuật – VEX/Python", short: "Kỹ thuật", icon: "Code2" },
+];
+export const PERSONAS = [
+  { id: "new", label: "Mới tinh về 3D", icon: "Sprout", desc: "Giải thích từ gốc, gợi ý bắt đầu chậm và chắc.", box: "Hiểu từ gốc" },
+  { id: "switch", label: "Chuyển từ Blender/Maya/C4D", icon: "Repeat", desc: "So sánh với công cụ bạn đã quen ở mọi bài.", box: "So sánh công cụ" },
+  { id: "tech", label: "Lập trình viên / TD", icon: "Code2", desc: "Hiện code VEX/Python, tên tham số nội bộ, ưu tiên bài kỹ thuật.", box: "Gợi ý VEX / Python" },
+];
+
+export const lessonById = id => LESSONS.find(l => l.id === id);
+export const guideById = id => GUIDES.find(g => g.id === id);
+export const inTrack = (l, track) => track === "all" || l.track.includes(track);
+export const lessonsFor = track => LESSONS.filter(l => inTrack(l, track));
+
+// Thứ tự gợi ý theo người học: lập trình viên được đẩy bài kỹ thuật lên sớm
+export function recommended(track, persona, done) {
+  let list = lessonsFor(track).filter(l => !done[l.id]);
+  if (persona === "tech") list = [...list.filter(l => l.track.includes("tech")), ...list.filter(l => !l.track.includes("tech"))];
+  if (persona === "new") list = [...list].sort((a, b) => a.phase - b.phase);
+  return list;
+}
+
+// Slug cho địa chỉ trang node: chỉ chữ, số, gạch ngang
+export const nodeSlug = key => key.replace(/[^a-zA-Z0-9]/g, "-");
+export const DOCS = "https://www.sidefx.com/docs/houdini/";
+export const docUrl = p => DOCS + p + ".html";
+export const nodeUrl = key => DOCS + "nodes/" + key + ".html";
+export const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+
+// Chỉ mục ngược: node → bài học/trang chủ đề có nhắc tới
+export const NODE_REFS = (() => {
+  const m = {};
+  LESSONS.forEach(l => l.nodes.forEach(k => { (m[k] = m[k] || { lessons: [], guides: [] }).lessons.push(l.id); }));
+  GUIDES.forEach(g => g.nodes.forEach(k => { (m[k] = m[k] || { lessons: [], guides: [] }).guides.push(g.id); }));
+  return m;
+})();
+export const LESSONS_OF_GUIDE = id => LESSONS.filter(l => l.guide === id);

@@ -1,0 +1,54 @@
+# Houdini Interactive Hub
+
+Ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
+
+## Có gì bên trong
+
+| Trang | Nội dung |
+|---|---|
+| **Tổng quan** | Học tiếp từ chỗ dừng, tiến độ theo lộ trình/giai đoạn, gợi ý bài kế tiếp theo người học, mới xem gần đây |
+| **Lộ trình học** | 28 bài trong 3 giai đoạn; mỗi bài: mục tiêu, khái niệm, góc nhìn theo người học, sandbox, các bước làm, bài tập, quiz, bài tiếp theo |
+| **Kiến thức** | 44 trang chủ đề (Geometry, Vellum, Pyro, Solaris, APEX, VEX, TOPs…): khái niệm, quy trình, node chính, lỗi hay gặp |
+| **Node** | Bản đồ hệ sinh thái + danh mục 4.742 node; 236 node cốt lõi có trang giải thích tiếng Việt; mọi node có đủ danh sách tham số (tên, kiểu, mặc định) |
+| **Phím tắt** | Bàn phím ảo (Viewport/Network), danh sách đầy đủ, quiz bắt phím thật |
+| **Mới trong 22** | Tóm tắt thay đổi của Houdini 22 theo mảng |
+| **Trợ giúp** | Lỗi thường gặp, từ điển chuyển đổi Blender/Maya/C4D, thuật ngữ |
+| **Tài liệu gốc** | Mục lục 5.608 trang tài liệu SideFX, mở thẳng trang gốc |
+
+Cá nhân hóa: chọn **người học** (mới tinh / chuyển từ phần mềm khác / lập trình viên) và **lộ trình** (Modeling, FX, Render, Nhân vật, Kỹ thuật) — áp dụng trên mọi trang. Tìm kiếm toàn app bằng `Ctrl + K`. Tiến độ lưu trong trình duyệt (localStorage).
+
+## Chạy trên máy
+
+```bash
+npm install
+npm run dev      # chạy thử tại http://localhost:5173
+npm run build    # xuất bản tĩnh vào dist/
+```
+
+## Đăng lên GitHub Pages
+
+Repo có sẵn workflow `.github/workflows/deploy.yml`. Vào **Settings › Pages › Build and deployment › Source: GitHub Actions**. Mỗi lần push lên nhánh `main`, GitHub tự build và đăng trang.
+
+## Cấu trúc
+
+```
+src/
+  content/   nội dung tiếng Việt: lessons*.js, guides*.js, nodes*.js, misc.js
+  lib/       content.js (tra cứu), store.jsx (tiến độ), router.js (#hash), data.js (tải danh mục)
+  components/ Layout, CommandPalette, Onboarding, Sandboxes, ui
+  pages/     Overview, Roadmap, Lesson, Guides, Nodes, Other
+public/data/ nodes.json, pages.json — danh mục trích từ tài liệu Houdini 22.0.459
+tools/       build-local.mjs — build không cần Vite (dùng nội bộ)
+```
+
+Định tuyến dùng hash (`#bai-vex`, `#node-sop-polyextrude`, `#kien-thuc-pyro`) nên chạy được trên mọi host tĩnh.
+
+## Thêm nội dung
+
+- Bài học: thêm object vào `src/content/lessons*.js` (xem các bài có sẵn làm mẫu).
+- Trang node: thêm khóa `"context/tên_nội_bộ"` vào `src/content/nodes*.js`; nhãn tham số phải trùng nhãn trong Houdini.
+- Cập nhật danh mục khi có bản Houdini mới: trích lại `public/data/*.json` từ thư mục help của bản cài đặt.
+
+## Bản quyền
+
+Bài học, trang kiến thức và giải thích node do dự án tự biên soạn bằng tiếng Việt. Danh mục node, tên tham số và mục lục trang được trích từ tài liệu Houdini 22.0; nội dung tài liệu đầy đủ thuộc bản quyền **SideFX** và được liên kết tới trang gốc. Houdini là thương hiệu của Side Effects Software Inc. Dự án không liên kết với SideFX.

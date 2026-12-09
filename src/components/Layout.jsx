@@ -1,0 +1,69 @@
+// Khung app: thanh bên (menu trang), thanh trên (tìm kiếm, người học, tiến độ), menu di động.
+import { useEffect, useState } from "react";
+import { Icon, Bar } from "./ui.jsx";
+import { href } from "../lib/router.js";
+import { useStore } from "../lib/store.jsx";
+import { LESSONS, PERSONAS, TRACKS, lessonsFor } from "../lib/content.js";
+
+export const NAV = [
+  { page: "overview", label: "Tổng quan", icon: "LayoutDashboard", to: href.overview },
+  { page: "roadmap", label: "Lộ trình học", icon: "Route", to: href.roadmap, match: ["lesson"] },
+  { page: "guides", label: "Kiến thức", icon: "GraduationCap", to: href.guides, match: ["guide"] },
+  { page: "nodes", label: "Node", icon: "Workflow", to: href.nodes, match: ["node"] },
+  { page: "shortcuts", label: "Phím tắt", icon: "Keyboard", to: href.shortcuts },
+  { page: "news", label: "Mới trong 22", icon: "Sparkles", to: href.news },
+  { page: "help", label: "Trợ giúp", icon: "LifeBuoy", to: href.help },
+  { page: "library", label: "Tài liệu gốc", icon: "Library", to: href.library },
+];
+
+function Sidebar({ route, onNav }) {
+  const st = useStore();
+  const list = lessonsFor(st.track); const done = list.filter(l => st.done[l.id]).length; const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  const persona = PERSONAS.find(p => p.id === st.persona); const track = TRACKS.find(t => t.id === st.track);
+  return (
+    <div className="flex flex-col h-full">
+      <a href={href.overview} onClick={onNav} className="flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-line">
+        <span className="w-9 h-9 rounded-xl bg-hou grid place-items-center"><Icon n="Hexagon" className="w-5 h-5 text-white" /></span>
+        <span className="font-bold leading-tight">Houdini<br /><span className="text-xs text-mute font-medium">Interactive Hub · 22.0</span></span>
+      </a>
+      <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
+        {NAV.map(n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (
+          <a key={n.page} href={n.to} onClick={onNav} className={"flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[15px] transition " + (on ? "bg-hou/15 text-white font-semibold" : "text-[#c9c9d1] hover:bg-card hover:text-white")}>
+            <Icon n={n.icon} className={"w-5 h-5 " + (on ? "text-hou" : "text-mute")} />{n.label}
+          </a>); })}
+      </nav>
+      <div className="p-3 border-t border-line space-y-3">
+        <a href={href.settings} onClick={onNav} className="block rounded-xl bg-card border border-line p-3 hover:border-hou">
+          <div className="flex items-center justify-between text-xs text-mute mb-1.5"><span>Lộ trình: <b className="text-white">{track.short}</b></span><span className="font-mono text-white">{pct}%</span></div>
+          <Bar pct={pct} />
+          <div className="flex items-center gap-2 mt-2.5 text-xs text-mute"><Icon n={persona.icon} className="w-3.5 h-3.5 text-hou" /><span className="truncate">{persona.label}</span><Icon n="Settings" className="w-3.5 h-3.5 ml-auto" /></div>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default function Layout({ route, children, onSearch, onShortcuts }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [route]);
+  return (
+    <div className="min-h-screen lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
+      <aside className="hidden lg:block sticky top-0 h-screen border-r border-line bg-[#141417]"><Sidebar route={route} /></aside>
+      {open && <div className="lg:hidden fixed inset-0 z-50 flex"><div className="w-[280px] max-w-[85vw] h-full bg-[#141417] border-r border-line fade-in"><Sidebar route={route} onNav={() => setOpen(false)} /></div><button className="flex-1 bg-black/60" aria-label="Đóng menu" onClick={() => setOpen(false)} /></div>}
+      <div className="min-w-0">
+        <header className="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-line">
+          <div className="max-w-[1180px] mx-auto px-4 h-16 flex items-center gap-3">
+            <button className="lg:hidden w-11 h-11 -ml-2 grid place-items-center rounded-xl hover:bg-card" onClick={() => setOpen(true)} aria-label="Mở menu"><Icon n="Menu" className="w-5 h-5" /></button>
+            <button onClick={onSearch} className="flex-1 max-w-xl h-11 px-4 rounded-xl bg-card border border-line flex items-center gap-3 text-mute hover:border-[#444] text-sm"><Icon n="Search" /><span className="flex-1 text-left truncate">Tìm bài học, node, chủ đề, phím tắt…</span><kbd className="hidden sm:inline">Ctrl K</kbd></button>
+            <button onClick={onShortcuts} className="h-11 px-3 rounded-xl bg-card border border-line flex items-center gap-2 text-sm hover:border-hou shrink-0" title="Tra phím tắt nhanh"><Icon n="Keyboard" className="w-5 h-5 text-hou" /></button>
+          </div>
+        </header>
+        <main className="max-w-[1180px] mx-auto px-4 py-8 fade-in" key={route.page + (route.id || route.slug || "")}>{children}</main>
+        <footer className="max-w-[1180px] mx-auto px-4 pb-10 pt-6 border-t border-line text-xs text-mute space-y-1">
+          <p>Nội dung bài học, trang kiến thức và giải thích node do Houdini Interactive Hub biên soạn bằng tiếng Việt. Danh mục node, tham số và mục lục trang được trích từ tài liệu Houdini 22.0.459; nội dung đầy đủ thuộc bản quyền SideFX và mở tại trang gốc.</p>
+          <p>Tiến độ học được lưu trên trình duyệt này.</p>
+        </footer>
+      </div>
+    </div>
+  );
+}

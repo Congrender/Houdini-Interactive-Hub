@@ -1,0 +1,23 @@
+{
+  "name": "houdini-interactive-hub",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Ứng dụng tự học Houdini 22.0 bằng tiếng Việt — lộ trình, bài học tương tác, tra cứu node, kiến thức chủ đề.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+*.log
+# Không đưa tài liệu gốc của SideFX lên repo
+raw/

@@ -1,0 +1,140 @@
+// Trang Phím tắt, Mới trong 22, Trợ giúp, Tài liệu gốc, Cài đặt.
+import { useEffect, useMemo, useState } from "react";
+import { Card, Chip, Icon, NewBadge, PageHead, Ext, kb } from "../components/ui.jsx";
+import { useStore } from "../lib/store.jsx";
+import { useCatalog } from "../lib/data.js";
+import { href } from "../lib/router.js";
+import { SHORTCUTS, QUIZ, NEWS, NEWS_AREAS, ERRORS, DICTIONARY, GLOSSARY, DOC_SECTIONS, PERSONAS, TRACKS, LESSONS, docUrl, norm, lessonsFor } from "../lib/content.js";
+
+/* ---------- Phím tắt ---------- */
+const ROWS = [["1", "2", "3", "4", "5", "="], ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"], ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Enter"], ["Tab", "Z", "X", "C", "V", "B", "N", "M", "Esc", "Space"]];
+export function KeyboardPanel({ focusId }) {
+  const [ctx, setCtx] = useState("viewport"), [active, setActive] = useState(null);
+  useEffect(() => { const s = SHORTCUTS.find(x => x.id === focusId); if (s) { setCtx(s.ctx); setActive(s.key); } }, [focusId]);
+  const map = {}; SHORTCUTS.filter(s => s.ctx === ctx).forEach(s => { if (!map[s.key]) map[s.key] = s; }); const cur = active && map[active];
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2"><Chip active={ctx === "viewport"} onClick={() => { setCtx("viewport"); setActive(null); }}>Viewport 3D</Chip><Chip active={ctx === "network"} onClick={() => { setCtx("network"); setActive(null); }}>Network Editor</Chip></div>
+      <div className="space-y-2 overflow-x-auto pb-1 thin">{ROWS.map((row, ri) => <div key={ri} className="flex gap-1.5" style={{ paddingLeft: ri * 12 }}>{row.map(k => { const has = !!map[k], on = active === k; const w = k === "Space" ? "min-w-[120px]" : k.length > 1 ? "min-w-[64px]" : "min-w-[44px]";
+        return <button key={k} onMouseEnter={() => has && setActive(k)} onClick={() => has && setActive(k)} disabled={!has} className={"h-12 px-2 rounded-lg font-mono text-sm border-b-4 transition " + w + " " + (on ? "bg-hou border-[#b8340f] text-white shadow-[0_0_24px_#FF4E1B88]" : has ? "bg-[#2a2a31] border-[#16161a] text-white hover:bg-[#33333b]" : "bg-[#18181b] border-[#121214] text-[#4a4a52] cursor-default")}>{k}</button>; })}</div>)}</div>
+      <div className="min-h-[88px] bg-ink border border-line rounded-xl p-4">{cur ? <><div className="flex flex-wrap items-center gap-2 mb-1"><kbd>{cur.key}</kbd><b>{cur.title}</b>{cur.isNew && <NewBadge />}</div><p className="text-sm text-mute">{cur.desc}</p></> : <p className="text-sm text-mute">Rê chuột hoặc bấm phím sáng để xem chức năng trong {ctx === "viewport" ? "Viewport 3D" : "Network Editor"}.</p>}</div>
+    </div>
+  );
+}
+function QuizPanel() {
+  const [qi, setQi] = useState(0), [score, setScore] = useState({ ok: 0, total: 0 }), [fb, setFb] = useState(null), [started, setStarted] = useState(false);
+  useEffect(() => {
+    if (!started) return;
+    const h = e => { if (e.key === "Escape" || ["Shift", "Control", "Alt", "Meta"].includes(e.key) || fb || e.target.tagName === "INPUT") return; e.preventDefault();
+      const q = QUIZ[qi], got = e.key === " " ? "Space" : e.key, g = got.toLowerCase(); const ok = g === q.key.toLowerCase() || (q.alt && g === q.alt);
+      setFb({ ok, got: got.length === 1 ? got.toUpperCase() : got, want: q.key.length === 1 ? q.key.toUpperCase() : q.key }); setScore(s => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1 }));
+      setTimeout(() => { setFb(null); setQi(i => (i + 1) % QUIZ.length); }, 1100); };
+    window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
+  }, [qi, started, fb]);
+  return (
+    <div className="space-y-3">
+      <div className="flex justify-between text-sm"><span className="text-mute">Câu {qi + 1}/{QUIZ.length}</span><span className="font-mono">Điểm: <b className="text-hou">{score.ok}</b>/{score.total}</span></div>
+      <div className={"rounded-2xl border p-6 min-h-[170px] grid place-items-center text-center transition " + (fb ? (fb.ok ? "border-[#3DD68C] bg-[#3DD68C14]" : "border-[#E5484D] bg-[#E5484D14]") : "border-line bg-ink")}>
+        {!started ? <div className="space-y-3"><p className="text-mute text-sm">Đọc câu hỏi và bấm phím thật trên bàn phím của bạn.</p><button onClick={() => setStarted(true)} className="min-h-[44px] px-5 rounded-xl bg-hou text-white font-semibold">Bắt đầu quiz</button></div>
+          : fb ? <div><div className="text-2xl font-bold mb-1">{fb.ok ? "Chính xác!" : "Chưa đúng"}</div><p className="text-sm text-mute">Bạn bấm <kbd>{fb.got}</kbd>{!fb.ok && <> — đáp án <kbd>{fb.want}</kbd></>}</p></div>
+          : <div><p className="text-lg font-semibold mb-3">{QUIZ[qi].q}</p><p className="text-xs text-mute flex items-center justify-center gap-1.5"><Icon n="Ear" className="w-3.5 h-3.5" />Đang lắng nghe bàn phím…</p></div>}
+      </div>
+      <button onClick={() => { setScore({ ok: 0, total: 0 }); setQi(0); setFb(null); }} className="text-sm text-mute hover:text-white flex items-center gap-1.5"><Icon n="RotateCcw" />Làm lại</button>
+    </div>
+  );
+}
+export function Shortcuts() {
+  const [focus] = useState(() => { const f = sessionStorage.getItem("hub-sc"); sessionStorage.removeItem("hub-sc"); return f; });
+  return (
+    <div className="space-y-8">
+      <PageHead eyebrow="Phím tắt" title="Thuộc phím tắt bằng cách nhìn và luyện phản xạ" desc="Bàn phím ảo theo hai khu vực làm việc, danh sách đầy đủ và quiz bắt phím thật. Đối chiếu bảng hotkey chính thức của Houdini 22." />
+      <div className="grid lg:grid-cols-[1.3fr_1fr] gap-4"><Card className="p-5"><KeyboardPanel focusId={focus} /></Card><Card className="p-5"><h2 className="font-bold mb-3 flex items-center gap-2"><Icon n="Zap" className="text-hou" />Quiz phản xạ</h2><QuizPanel /></Card></div>
+      <div className="grid md:grid-cols-2 gap-4">{["viewport", "network"].map(c => <Card key={c} className="p-5"><h2 className="font-bold mb-3">{c === "viewport" ? "Viewport 3D" : "Network Editor"}</h2><div className="divide-y divide-line">{SHORTCUTS.filter(s => s.ctx === c).map(s => <div key={s.id} className="py-2.5 flex gap-3"><kbd className="h-fit">{s.key}</kbd><div className="min-w-0"><div className="text-sm font-medium">{s.title} {s.isNew && <NewBadge />}</div><div className="text-xs text-mute">{s.desc}</div></div></div>)}</div></Card>)}</div>
+      <p className="text-sm text-mute">Nguồn đối chiếu: <Ext href={docUrl("start/hotkeys")}>Hotkey quick reference</Ext> · <Ext href={docUrl("network/shortcuts")}>Network editor shortcuts</Ext>. Bạn có thể đổi phím trong Houdini (Ctrl + Alt + Shift + click vào nút).</p>
+    </div>
+  );
+}
+
+/* ---------- Mới trong 22 ---------- */
+export function News() {
+  const cat = useCatalog(); const [area, setArea] = useState("all");
+  return (
+    <div>
+      <PageHead eyebrow="Houdini 22" title="Có gì mới trong Houdini 22" desc="Tóm tắt các thay đổi đáng chú ý, nhóm theo mảng. Bài học và trang kiến thức có nhãn “Mới 22” đã được cập nhật theo bản này." />
+      <div className="flex gap-2 overflow-x-auto thin pb-2 mb-4"><Chip small active={area === "all"} onClick={() => setArea("all")}>Tất cả</Chip>{NEWS_AREAS.map(a => <Chip small key={a} active={area === a} onClick={() => setArea(a)}>{a}</Chip>)}</div>
+      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{NEWS.filter(n => area === "all" || n.area === area).map(n => <Card key={n.id} className="p-4 flex flex-col"><div className="text-xs text-hou font-semibold mb-1">{n.area}</div><div className="font-semibold">{n.title}</div><p className="text-sm text-mute mt-1.5 flex-1">{n.desc}</p><Ext href={docUrl(n.doc)} className="text-xs mt-2">{(cat.pageTitle && cat.pageTitle[n.doc]) || "Trang gốc"}</Ext></Card>)}</div>
+    </div>
+  );
+}
+
+/* ---------- Trợ giúp ---------- */
+export function Help() {
+  const [open, setOpen] = useState(() => { const f = sessionStorage.getItem("hub-focus"); sessionStorage.removeItem("hub-focus"); return f; });
+  const [dq, setDq] = useState(""), [gq, setGq] = useState("");
+  useEffect(() => { if (open) setTimeout(() => { const el = document.getElementById(open); el && el.scrollIntoView({ block: "center" }); }, 60); }, []);
+  const dres = DICTIONARY.filter(([a, b]) => !dq || norm(a + " " + b).includes(norm(dq)));
+  const gres = GLOSSARY.filter(([a, b]) => !gq || norm(a + " " + b).includes(norm(gq)));
+  return (
+    <div className="space-y-8">
+      <PageHead eyebrow="Trợ giúp" title="Gỡ rối, tra thuật ngữ, chuyển đổi từ phần mềm khác" />
+      <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="LifeBuoy" className="w-5 h-5 text-hou" />Lỗi thường gặp</h2>
+        <div className="space-y-2">{ERRORS.map(e => { const on = open === e.id; return <div key={e.id} id={e.id} className={"rounded-xl border scroll-mt-24 " + (on ? "border-hou/50 bg-card" : "border-line")}><button onClick={() => setOpen(on ? null : e.id)} className="w-full min-h-[48px] text-left px-4 py-2 flex justify-between items-center gap-2 font-medium"><span>{e.q}</span><Icon n={on ? "Minus" : "Plus"} className="text-mute shrink-0" /></button>{on && <p className="px-4 pb-4 text-[15px] text-[#c9c9d1] leading-relaxed">{e.a}</p>}</div>; })}</div></section>
+      <div className="grid lg:grid-cols-2 gap-6">
+        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Từ điển chuyển đổi ({DICTIONARY.length})</h2>
+          <input value={dq} onChange={e => setDq(e.target.value)} placeholder="Gõ tên công cụ ở Blender/Maya/C4D…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
+          <Card className="divide-y divide-line max-h-[520px] overflow-y-auto thin">{dres.map(([a, b]) => <div key={a} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="flex-1 text-mute">{a}</span><Icon n="ArrowRight" className="w-3.5 h-3.5 text-hou" /><span className="flex-1 font-mono">{b}</span></div>)}</Card></section>
+        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Languages" className="w-5 h-5 text-hou" />Thuật ngữ ({GLOSSARY.length})</h2>
+          <input value={gq} onChange={e => setGq(e.target.value)} placeholder="Tìm thuật ngữ…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
+          <Card className="divide-y divide-line max-h-[520px] overflow-y-auto thin">{gres.map(([a, b]) => <div key={a} className="px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-mute mt-0.5">{b}</div></div>)}</Card></section>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Tài liệu gốc ---------- */
+export function Library() {
+  const cat = useCatalog(); const [sec, setSec] = useState("all"), [q, setQ] = useState(""), [limit, setLimit] = useState(120);
+  useEffect(() => setLimit(120), [sec, q]);
+  const pages = cat.pages; const NAME = {}; DOC_SECTIONS.forEach(([, ls]) => ls.forEach(([k, v]) => { NAME[k] = v; }));
+  const counts = useMemo(() => { const c = {}; (pages || []).forEach(p => { const s = p[0].split("/")[0]; c[s] = (c[s] || 0) + 1; }); return c; }, [pages]);
+  const list = useMemo(() => { if (!pages) return []; const w = norm(q.trim()).split(/\s+/).filter(Boolean); return pages.filter(p => (sec === "all" || p[0].split("/")[0] === sec) && (!w.length || w.every(x => norm(p[1] + " " + p[0] + " " + p[2].join(" ")).includes(x)))); }, [pages, sec, q]);
+  return (
+    <div>
+      <PageHead eyebrow="Tài liệu gốc" title="Mục lục toàn bộ tài liệu SideFX" desc={`${pages ? pages.length.toLocaleString("vi-VN") : "Hơn 5.600"} trang của tài liệu Houdini 22.0, xếp theo mục lục gốc, có tiêu đề các mục con. Dùng khi cần đọc bản đầy đủ bằng tiếng Anh — phần học chính nằm ở Lộ trình và Kiến thức.`} />
+      {!pages ? <Card className="p-6 text-sm text-mute">Đang tải… {kb(cat.loaded)}</Card> : (
+        <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-4">
+          <Card className="p-3 max-h-[680px] overflow-y-auto thin"><button onClick={() => setSec("all")} className={"w-full text-left px-3 py-2 rounded-lg text-sm flex justify-between " + (sec === "all" ? "bg-hou/15" : "hover:bg-ink")}><span>Tất cả</span><span className="text-mute">{pages.length}</span></button>
+            {DOC_SECTIONS.map(([g, ls]) => <div key={g} className="mt-3"><div className="px-3 text-[11px] font-semibold text-hou mb-1">{g}</div>{ls.filter(([k]) => counts[k]).map(([k, v]) => <button key={k} onClick={() => setSec(k)} className={"w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between gap-2 " + (sec === k ? "bg-hou/15" : "hover:bg-ink text-[#d6d6dc]")}><span className="truncate">{v}</span><span className="text-mute text-xs">{counts[k]}</span></button>)}</div>)}</Card>
+          <div>
+            <div className="relative"><Icon n="Search" className="w-4 h-4 text-mute absolute left-3 top-3.5" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm tiêu đề hoặc mục con…" className="w-full h-11 pl-9 pr-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" /></div>
+            <div className="text-xs text-mute my-2">{list.length.toLocaleString("vi-VN")} trang</div>
+            <div className="space-y-1.5">{list.slice(0, limit).map(p => <a key={p[0]} href={docUrl(p[0])} target="_blank" rel="noopener" className="block rounded-xl border border-line bg-card px-3 py-2.5 hover:border-hou"><div className="flex justify-between gap-3"><span className="font-medium text-sm break-words">{p[1]}</span><Icon n="ExternalLink" className="w-3.5 h-3.5 text-mute shrink-0 mt-1" /></div>{!!p[2].length && <div className="text-[11px] text-mute mt-1 line-clamp-1">{p[2].slice(0, 8).join(" · ")}</div>}</a>)}</div>
+            {list.length > limit && <button onClick={() => setLimit(l => l + 300)} className="mt-3 w-full min-h-[44px] rounded-xl border border-line text-sm text-hou">Hiện thêm</button>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Cài đặt ---------- */
+export function Settings({ onOnboard }) {
+  const st = useStore(); const [msg, setMsg] = useState(""), [imp, setImp] = useState("");
+  const exportData = () => { try { navigator.clipboard.writeText(JSON.stringify({ done: st.done, quiz: st.quiz, steps: st.steps })); setMsg("Đã chép tiến độ vào clipboard."); } catch (e) { setMsg("Trình duyệt không cho chép."); } };
+  const importData = () => { try { const o = JSON.parse(imp); st.set({ done: o.done || {}, quiz: o.quiz || {}, steps: o.steps || {} }); setMsg("Đã nhập tiến độ."); setImp(""); } catch (e) { setMsg("Dữ liệu không hợp lệ."); } };
+  const done = Object.values(st.done).filter(Boolean).length;
+  return (
+    <div className="space-y-8 max-w-3xl">
+      <PageHead eyebrow="Cài đặt" title="Cá nhân hóa việc học" />
+      <section><h2 className="font-bold text-lg mb-3">Bạn là ai?</h2><div className="grid gap-2">{PERSONAS.map(p => <button key={p.id} onClick={() => st.set({ persona: p.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border min-h-[60px] " + (st.persona === p.id ? "border-hou bg-hou/10" : "border-line hover:border-[#444]")}><span className={"w-10 h-10 rounded-lg grid place-items-center shrink-0 " + (st.persona === p.id ? "bg-hou text-white" : "bg-card text-mute")}><Icon n={p.icon} className="w-5 h-5" /></span><span><span className="block font-semibold text-sm">{p.label}</span><span className="block text-xs text-mute">{p.desc}</span></span></button>)}</div></section>
+      <section><h2 className="font-bold text-lg mb-3">Lộ trình</h2><div className="grid sm:grid-cols-2 gap-2">{TRACKS.map(t => <button key={t.id} onClick={() => st.set({ track: t.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border " + (st.track === t.id ? "border-hou bg-hou/10" : "border-line hover:border-[#444]")}><Icon n={t.icon} className={"w-5 h-5 " + (st.track === t.id ? "text-hou" : "text-mute")} /><span><span className="block font-semibold text-sm">{t.label}</span><span className="block text-xs text-mute">{lessonsFor(t.id).length} bài</span></span></button>)}</div></section>
+      <section><h2 className="font-bold text-lg mb-3">Tiến độ</h2>
+        <Card className="p-5 space-y-4">
+          <p className="text-sm text-mute">Đã học {done}/{LESSONS.length} bài. Tiến độ lưu trên trình duyệt này; chép ra để chuyển sang máy khác.</p>
+          <div className="flex flex-wrap gap-2"><button onClick={exportData} className="min-h-[44px] px-4 rounded-xl border border-line text-sm flex items-center gap-2"><Icon n="Copy" />Chép tiến độ</button><button onClick={onOnboard} className="min-h-[44px] px-4 rounded-xl border border-line text-sm flex items-center gap-2"><Icon n="Compass" />Mở lại bước làm quen</button><button onClick={() => { st.reset(); setMsg("Đã xóa tiến độ."); }} className="min-h-[44px] px-4 rounded-xl border border-[#E5484D66] text-[#ff9a9d] text-sm flex items-center gap-2"><Icon n="RotateCcw" />Xóa tiến độ</button></div>
+          <div className="flex gap-2"><input value={imp} onChange={e => setImp(e.target.value)} placeholder="Dán dữ liệu tiến độ để nhập…" className="flex-1 h-11 px-3 rounded-xl bg-ink border border-line outline-none focus:border-hou text-sm" /><button onClick={importData} disabled={!imp} className="min-h-[44px] px-4 rounded-xl bg-hou text-white text-sm disabled:opacity-40">Nhập</button></div>
+          {msg && <p className="text-sm text-hou">{msg}</p>}
+        </Card></section>
+    </div>
+  );
+}
