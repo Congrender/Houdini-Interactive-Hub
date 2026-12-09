@@ -20,7 +20,7 @@ function Shell() {
   useEffect(() => { const h = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(s => !s); } }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, []);
   useEffect(() => {
     const t = route.page === "lesson" ? (LESSONS.find(l => l.id === route.id) || {}).title : route.page === "guide" ? (GUIDES.find(g => g.id === route.id) || {}).title : TITLES[route.page];
-    document.title = t ? t + " · Buddini" : "Buddini — Học Houdini nhanh hơn, hiểu sâu hơn";
+    document.title = t ? t + " · Buddini" : "Buddini — Học nhanh, hiểu sâu Houdini";
   }, [route]);
   const openShortcut = id => { sessionStorage.setItem("hub-sc", id); location.hash = href.shortcuts; };
   let page;

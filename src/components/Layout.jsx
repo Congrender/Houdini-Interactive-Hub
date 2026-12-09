@@ -46,7 +46,7 @@ function Sidebar({ route, onNav }) {
     <div className="flex flex-col h-full">
       <a href={href.overview} onClick={onNav} className="flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-line">
         <img src="icons/logo-96.png" alt="" width="40" height="40" className="w-10 h-10 shrink-0 drop-shadow-[0_4px_10px_rgba(255,78,27,.35)]" />
-        <span className="leading-tight"><span className="block font-extrabold text-[17px] tracking-tight">Buddini</span><span className="block text-[11px] leading-snug text-mute font-medium">Học Houdini nhanh hơn,<br />hiểu sâu hơn</span></span>
+        <span className="leading-tight"><span className="block font-extrabold text-[17px] tracking-tight">Buddini</span><span className="block text-[11px] leading-snug text-mute font-medium">Học nhanh, hiểu sâu Houdini</span></span>
       </a>
       <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
         {NAV.map(n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (

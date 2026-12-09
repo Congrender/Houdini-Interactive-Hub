@@ -11,7 +11,7 @@ export default function Onboarding({ onClose }) {
   return (
     <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm grid place-items-center p-4">
       <div className="w-full max-w-xl bg-card border border-line rounded-2xl shadow-2xl p-6 fade-in" role="dialog" aria-label="Làm quen">
-        <div className="flex items-center gap-3 mb-4"><img src="icons/icon-192.png" alt="" className="w-12 h-12" /><div><div className="font-extrabold text-lg">Buddini</div><div className="text-xs text-mute">Học Houdini nhanh hơn, hiểu sâu hơn</div></div></div>
+        <div className="flex items-center gap-3 mb-4"><img src="icons/icon-192.png" alt="" className="w-12 h-12" /><div><div className="font-extrabold text-lg">Buddini</div><div className="text-xs text-mute">Học nhanh, hiểu sâu Houdini</div></div></div>
         <div className="flex items-center gap-2 text-xs text-mute mb-4"><span className={"h-1.5 w-10 rounded-full " + (step >= 0 ? "bg-hou" : "bg-line")} /><span className={"h-1.5 w-10 rounded-full " + (step >= 1 ? "bg-hou" : "bg-line")} /><span className="ml-2">Bước {step + 1}/2</span></div>
         {step === 0 ? <>
           <h2 className="text-2xl font-bold">Bạn là ai?</h2>

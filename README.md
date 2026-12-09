@@ -1,6 +1,6 @@
 # Buddini
 
-**Học Houdini nhanh hơn, hiểu sâu hơn.**
+**Học nhanh, hiểu sâu Houdini.**
 
 Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
 
