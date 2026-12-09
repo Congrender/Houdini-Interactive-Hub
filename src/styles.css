@@ -49,5 +49,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; background: var(--color-in
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 input[type=range] { accent-color: #FF4E1B; width: 100%; height: 28px; }
 :focus-visible { outline: 2px solid #FF4E1B; outline-offset: 2px; }
+/* Ô nhập: không dùng outline, chỉ đổi màu nét viền mảnh của chính ô */
+input:not([type=checkbox]):not([type=range]):focus, input:not([type=checkbox]):not([type=range]):focus-visible, textarea:focus, textarea:focus-visible { outline: none; box-shadow: none; }
 .thin::-webkit-scrollbar { width: 8px; height: 8px; } .thin::-webkit-scrollbar-thumb { background: var(--color-line2); border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
