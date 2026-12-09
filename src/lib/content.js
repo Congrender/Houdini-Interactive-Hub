@@ -9,13 +9,26 @@ import N1 from "../content/nodes1.js";
 import N2 from "../content/nodes2.js";
 import N3 from "../content/nodes3.js";
 import N4 from "../content/nodes4.js";
+import N5 from "../content/nodes5.js";
+import N6 from "../content/nodes6.js";
+import N7 from "../content/nodes7.js";
+import N8 from "../content/nodes8.js";
+import PARAMS_FULL from "../content/params-full.js";
 import { ALL } from "../content/meta.js";
 export * from "../content/misc.js";
 export { ALL };
 
 export const LESSONS = [...L1, ...L2, ...L3];
 export const GUIDES = [...G1, ...G2, ...G3];
-export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4 };
+export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4, ...N5, ...N6, ...N7, ...N8 };
+// Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ.
+export function paramHelp(key) {
+  const m = {};
+  for (const [l, v] of (NODE_DOCS[key] || {}).params || []) m[l.trim().toLowerCase()] = v;
+  for (const [l, v] of Object.entries(PARAMS_FULL[key] || {})) m[l.trim().toLowerCase()] = v;
+  return m;
+}
+export const FULL_PARAM_NODES = Object.keys(PARAMS_FULL);
 export const GLOSSARY = [
   ["Procedural", "Mô tả cách tạo ra kết quả bằng chuỗi bước có tham số, thay vì sửa tay kết quả. Đổi bước đầu, mọi thứ phía sau tự cập nhật."],
   ["Node", "Một bước xử lý trong mạng; nhận dữ liệu từ input, trả kết quả ở output."],

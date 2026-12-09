@@ -11,7 +11,7 @@ Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt �
 | **Tổng quan** | Học tiếp từ chỗ dừng, tiến độ theo lộ trình/giai đoạn, gợi ý bài kế tiếp theo người học, mới xem gần đây |
 | **Lộ trình học** | 28 bài trong 3 giai đoạn; mỗi bài: mục tiêu, khái niệm, góc nhìn theo người học, sandbox, các bước làm, bài tập, quiz, bài tiếp theo |
 | **Kiến thức** | 44 trang chủ đề (Geometry, Vellum, Pyro, Solaris, APEX, VEX, TOPs…): khái niệm, quy trình, node chính, lỗi hay gặp |
-| **Node** | Bản đồ hệ sinh thái + danh mục 4.742 node; 236 node cốt lõi có trang giải thích tiếng Việt; mọi node có đủ danh sách tham số (tên, kiểu, mặc định) |
+| **Node** | Bản đồ hệ sinh thái + danh mục 4.742 node; 669 node có trang giải thích tiếng Việt (43 node cốt lõi giải thích đủ từng tham số, rê chuột vào tên tham số để xem); mọi node có đủ danh sách tham số (tên, kiểu, mặc định) |
 | **Phím tắt** | Bàn phím ảo (Viewport/Network), danh sách đầy đủ, quiz bắt phím thật |
 | **Mới trong 22** | Tóm tắt thay đổi của Houdini 22 theo mảng |
 | **Trợ giúp** | Lỗi thường gặp, từ điển chuyển đổi Blender/Maya/C4D, thuật ngữ |

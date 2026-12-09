@@ -5,7 +5,7 @@ import { NodeDemo } from "../components/Sandboxes.jsx";
 import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
-import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, lessonById, guideById, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, paramHelp, lessonById, guideById, nodeSlug, nodeUrl, norm } from "../lib/content.js";
 
 const MAP = [
   { id: "obj", key: "OBJ", name: "Object – Cấp đối tượng", x: 60, y: 40, demo: "box", plain: "Thùng chứa ngoài cùng: giữ vị trí, xoay, tỉ lệ; bên trong là mạng SOP tạo hình dáng.", ex: "Geometry “ban_ghe” ở /obj; bấm I hoặc Enter để vào trong.", kids: ["obj/geo", "obj/cam", "obj/null"] },
@@ -90,7 +90,8 @@ export function Nodes() {
 }
 
 export function NodeDetail({ slug }) {
-  const st = useStore(); const cat = useCatalog(); const [pq, setPq] = useState(""), [copied, setCopied] = useState(false);
+  const st = useStore(); const cat = useCatalog(); const [pq, setPq] = useState(""), [copied, setCopied] = useState(false), [tip, setTip] = useState(null);
+  useEffect(() => { setTip(null); const off = () => setTip(null); window.addEventListener("scroll", off, true); window.addEventListener("resize", off); return () => { window.removeEventListener("scroll", off, true); window.removeEventListener("resize", off); }; }, [slug]);
   const key = cat.bySlug ? cat.bySlug[slug] : null; const r = key && cat.byKey[key];
   useEffect(() => { if (r) st.visit("node", slug, r[2]); }, [slug, !!r]);
   if (!cat.nodes) return <Card className="p-6 text-sm text-mute">Đang tải dữ liệu node…</Card>;
@@ -99,6 +100,9 @@ export function NodeDetail({ slug }) {
   const nq = norm(pq.trim()); const groups = new Map();
   r[7].forEach(p => { if (nq && !norm(p[0] + " " + p[1]).includes(nq)) return; const f = p[2] || "Chung"; if (!groups.has(f)) groups.set(f, []); groups.get(f).push(p); });
   const tech = st.persona === "tech";
+  const help = paramHelp(key); const helpOf = p => help[(p[0] || "").trim().toLowerCase()];
+  const nHelp = r[7].filter(helpOf).length;
+  const showTip = (e, text, pin) => { const b = e.currentTarget.getBoundingClientRect(); setTip(t => pin && t && t.text === text && t.pin ? null : { text, x: b.left, y: b.bottom, top: b.top, pin }); };
   return (
     <div className="grid xl:grid-cols-[minmax(0,1fr)_280px] gap-8">
       <article className="space-y-6 min-w-0">
@@ -124,9 +128,11 @@ export function NodeDetail({ slug }) {
         )}
         <section>
           <div className="flex flex-wrap items-center gap-3 mb-3"><h2 className="font-bold text-lg flex-1 flex items-center gap-2"><Icon n="ListChecks" className="w-5 h-5 text-hou" />Toàn bộ tham số ({r[7].length})</h2><input value={pq} onChange={e => setPq(e.target.value)} placeholder="Lọc tham số…" className="h-10 w-48 px-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-sm" /></div>
+          {!!nHelp && <p className="text-xs text-mute -mt-1 mb-3 flex items-center gap-1.5"><Icon n="Info" className="w-3.5 h-3.5" />{nHelp}/{r[7].length} tham số có giải thích — rê chuột (hoặc chạm) vào tên có gạch chấm.</p>}
+          {tip && <div role="tooltip" onClick={() => setTip(null)} className="fixed z-50 max-w-[300px] text-[13px] leading-snug rounded-lg bg-[#1E1E22] text-[#EDEDED] border border-[#3A3A40] shadow-xl px-3 py-2 pointer-events-auto" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 308)), ...(tip.y + 120 > window.innerHeight ? { bottom: window.innerHeight - tip.top + 6 } : { top: tip.y + 6 }) }}>{tip.text}</div>}
           {!r[7].length ? <p className="text-sm text-mute">Không có tham số (node chỉ có input/output).</p> : <div className="space-y-4">{[...groups.entries()].map(([f, ps]) => (
             <div key={f}><div className="text-xs font-semibold text-hou mb-1.5">{f}</div><div className="divide-y divide-line border border-line rounded-xl overflow-hidden">{ps.map((p, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60"><span className="flex-1 min-w-[45%]">{p[0]}</span>{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-fg2 max-w-full truncate" title={p[4]}>{p[4]}</span>}</div>))}</div></div>))}</div>}
+              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60">{helpOf(p) ? <span className="flex-1 min-w-[45%]"><button type="button" onMouseEnter={e => showTip(e, helpOf(p))} onMouseLeave={() => setTip(t => t && t.pin ? t : null)} onFocus={e => showTip(e, helpOf(p))} onBlur={() => setTip(null)} onClick={e => showTip(e, helpOf(p), true)} className="text-left underline decoration-dotted decoration-mute underline-offset-4 hover:text-hou hover:decoration-hou cursor-help">{p[0]}</button></span> : <span className="flex-1 min-w-[45%]">{p[0]}</span>}{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-fg2 max-w-full truncate" title={p[4]}>{p[4]}</span>}</div>))}</div></div>))}</div>}
         </section>
       </article>
       <aside><div className="xl:sticky xl:top-24 space-y-4">
