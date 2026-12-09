@@ -28,16 +28,16 @@ export default function Overview() {
           <h1 className="text-[30px] sm:text-[36px] font-extrabold leading-[1.08] tracking-tight" style={{ textWrap: "balance" }}>{done === 0 ? "Chào mừng! Bắt đầu hành trình Houdini của bạn." : pct === 100 ? "Bạn đã hoàn thành lộ trình này 🎉" : "Tiếp tục nào — bạn đang làm rất tốt."}</h1>
           {cont ? (
             <a href={href.lesson(cont.id)} className="mt-5 flex items-center gap-4 rounded-xl bg-ink border border-line p-4 hover:border-hou group">
-              <span className="w-12 h-12 rounded-xl bg-hou grid place-items-center shrink-0"><Icon n="Play" className="w-5 h-5 text-white" /></span>
+              <span className="w-12 h-12 rounded-xl bg-hou grid place-items-center shrink-0"><Icon n="Play" className="w-5 h-5 text-fg" /></span>
               <span className="min-w-0 flex-1"><span className="block text-xs text-mute">{st.lastLesson === cont.id ? "Học tiếp" : "Bài gợi ý tiếp theo"} · Giai đoạn {cont.phase} · {cont.time}</span><span className="block font-semibold truncate group-hover:text-hou">{cont.title}</span></span>
               <Icon n="ArrowRight" className="w-5 h-5 text-mute group-hover:text-hou" />
             </a>
           ) : <a href={href.roadmap} className="mt-5 inline-flex items-center gap-2 text-hou">Xem lại lộ trình <Icon n="ArrowRight" /></a>}
-          <div className="mt-4 flex flex-wrap gap-2 text-xs"><a href={href.settings} className="px-3 py-1.5 rounded-lg border border-line text-mute hover:text-white">Đổi người học / lộ trình</a></div>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs"><a href={href.settings} className="px-3 py-1.5 rounded-lg border border-line text-mute hover:text-fg">Đổi người học / lộ trình</a></div>
         </Card>
         <Card className="p-6">
           <div className="flex items-center gap-5"><Ring pct={pct} size={96} /><div><div className="text-sm text-mute">Lộ trình {track.short}</div><div className="text-2xl font-bold">{done}/{list.length} bài</div><div className="text-xs text-mute mt-1">{Object.values(st.quiz).filter(q => q.best === q.total).length} bài đạt điểm tối đa quiz</div></div></div>
-          <div className="mt-5 space-y-3">{PHASES.map(ph => { const ls = list.filter(l => l.phase === ph.n), d = ls.filter(l => st.done[l.id]).length; return ls.length ? <div key={ph.n}><div className="flex justify-between text-xs mb-1"><span className="text-mute">Giai đoạn {ph.n}: <span className="text-[#d6d6dc]">{ph.title}</span></span><span className="font-mono">{d}/{ls.length}</span></div><Bar pct={d / ls.length * 100} /></div> : null; })}</div>
+          <div className="mt-5 space-y-3">{PHASES.map(ph => { const ls = list.filter(l => l.phase === ph.n), d = ls.filter(l => st.done[l.id]).length; return ls.length ? <div key={ph.n}><div className="flex justify-between text-xs mb-1"><span className="text-mute">Giai đoạn {ph.n}: <span className="text-fg2">{ph.title}</span></span><span className="font-mono">{d}/{ls.length}</span></div><Bar pct={d / ls.length * 100} /></div> : null; })}</div>
         </Card>
       </section>
 
@@ -55,7 +55,7 @@ export default function Overview() {
         </div>
         <Card className="p-5 border-hou/40">
           <div className="flex items-center gap-2 font-semibold mb-2"><Icon n={pc.icon} className="w-5 h-5 text-hou" />{pc.title}</div>
-          <p className="text-sm text-[#d6d6dc] leading-relaxed">{pc.text}</p>
+          <p className="text-sm text-fg2 leading-relaxed">{pc.text}</p>
           {sample && <div className="grid grid-cols-2 gap-1.5 mt-3">{sample.map(([a, b]) => <div key={a} className="text-xs bg-ink rounded-lg px-2.5 py-2"><span className="text-mute">{a}</span> → <span className="font-mono">{b}</span></div>)}</div>}
           <a href={pc.link[0]} className="inline-flex items-center gap-1.5 text-sm text-hou mt-3">{pc.link[1]}<Icon n="ArrowRight" /></a>
         </Card>

@@ -4,6 +4,7 @@ import {
   Menu, Settings, LayoutDashboard, Route, Sprout, Repeat, CodeXml, LayoutGrid, Box, Flame, Aperture, PersonStanding, Languages,
   ArrowRight, ArrowLeft, Plus, Minus, Zap, Ear, RotateCcw, CornerDownLeft, Wind, Target, Trophy, CircleCheck, Circle, ListChecks,
   GraduationCap, Network, Compass, History, Star, Info, CircleHelp, Play, FileCheck, PartyPopper, Eye, EyeOff, Layers, TriangleAlert,
+  Sun, Moon, Monitor,
 } from "lucide-react";
 
 const ICONS = {
@@ -12,6 +13,7 @@ const ICONS = {
   Menu, Settings, LayoutDashboard, Route, Sprout, Repeat, Code2: CodeXml, CodeXml, LayoutGrid, Box, Flame, Aperture, PersonStanding, Languages,
   ArrowRight, ArrowLeft, Plus, Minus, Zap, Ear, RotateCcw, CornerDownLeft, Wind, Target, Trophy, CircleCheck, Circle, ListChecks,
   GraduationCap, Network, Compass, History, Star, Info, CircleHelp, Play, FileCheck, PartyPopper, Eye, EyeOff, Layers, TriangleAlert,
+  Sun, Moon, Monitor,
 };
 export function Icon({ n, className = "w-4 h-4", ...p }) {
   const C = ICONS[n];
@@ -20,7 +22,7 @@ export function Icon({ n, className = "w-4 h-4", ...p }) {
 
 export const Card = ({ children, className = "", ...p }) => <div className={"bg-card border border-line rounded-2xl " + className} {...p}>{children}</div>;
 export const Chip = ({ active, onClick, children, small, className = "" }) => (
-  <button onClick={onClick} className={(small ? "min-h-[36px] px-3 text-xs" : "min-h-[44px] px-4 text-sm") + " rounded-xl font-medium border transition shrink-0 " + (active ? "bg-hou border-hou text-white" : "bg-card border-line text-mute hover:text-white hover:border-[#444] ") + className}>{children}</button>
+  <button onClick={onClick} className={(small ? "min-h-[36px] px-3 text-xs" : "min-h-[44px] px-4 text-sm") + " rounded-xl font-medium border transition shrink-0 " + (active ? "bg-hou border-hou text-white" : "bg-card border-line text-mute hover:text-fg hover:border-line2 ") + className}>{children}</button>
 );
 export const NewBadge = () => <span className="inline-flex items-center text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-hou/15 text-hou align-middle whitespace-nowrap">Mới 22</span>;
 export const Tag = ({ children, color }) => <span className="inline-flex items-center text-[11px] px-2 py-0.5 rounded-md bg-ink border border-line text-mute whitespace-nowrap" style={color ? { color, borderColor: color + "55" } : null}>{children}</span>;
@@ -41,7 +43,7 @@ export const SectionTitle = ({ icon, children, right }) => (
 export function Ring({ pct, size = 72, stroke = 3.5, label }) {
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2C2C33" strokeWidth={stroke} /><circle cx="18" cy="18" r="15.5" fill="none" stroke="#FF4E1B" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${pct * 0.974} 100`} style={{ transition: "stroke-dasharray .5s" }} /></svg>
+      <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" style={{ stroke: "var(--color-line)" }} strokeWidth={stroke} /><circle cx="18" cy="18" r="15.5" fill="none" stroke="#FF4E1B" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${pct * 0.974} 100`} style={{ transition: "stroke-dasharray .5s" }} /></svg>
       <span className="absolute inset-0 grid place-items-center font-mono font-bold text-sm">{label ?? pct + "%"}</span>
     </div>
   );

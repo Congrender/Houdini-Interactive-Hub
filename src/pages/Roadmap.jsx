@@ -16,7 +16,7 @@ export default function Roadmap() {
       <PageHead eyebrow="Lộ trình học" title="Ba giai đoạn, từ tư duy procedural đến chuyên sâu" desc="Mỗi bài có mục tiêu, các bước làm, sandbox, bài tập và câu hỏi kiểm tra. Chọn lộ trình để chỉ hiện bài phù hợp hướng bạn muốn đi." />
       <div className="flex gap-2 overflow-x-auto thin pb-2 mb-2">{TRACKS.map(t => <Chip key={t.id} active={st.track === t.id} onClick={() => st.set({ track: t.id })}><span className="flex items-center gap-2"><Icon n={t.icon} />{t.label}</span></Chip>)}</div>
       <div className="text-sm text-mute mb-6 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span>Đang hiện <b className="text-white">{visible.length}</b> bài{!showAll && st.track !== "all" && <> của lộ trình <b className="text-white">{track.label}</b></>}.</span>
+        <span>Đang hiện <b className="text-fg">{visible.length}</b> bài{!showAll && st.track !== "all" && <> của lộ trình <b className="text-fg">{track.label}</b></>}.</span>
         {st.track !== "all" && hidden > 0 && <button onClick={() => setShowAll(v => !v)} className="text-hou">{showAll ? "Chỉ hiện bài của lộ trình" : `Hiện cả ${hidden} bài khác`}</button>}
       </div>
       <div className="space-y-10">{PHASES.map(ph => { const ls = visible.filter(l => l.phase === ph.n); if (!ls.length) return null; const d = ls.filter(l => st.done[l.id]).length; return (
@@ -27,12 +27,12 @@ export default function Roadmap() {
             <div className="w-32 hidden sm:block"><div className="text-xs text-mute text-right mb-1">{d}/{ls.length}</div><Bar pct={d / ls.length * 100} /></div>
           </div>
           <div className="grid md:grid-cols-2 gap-3">{ls.map(l => { const done = !!st.done[l.id], q = st.quiz[l.id], isNext = next && next.id === l.id, off = !inTrack(l, st.track); return (
-            <a key={l.id} href={href.lesson(l.id)} className={"group rounded-2xl border p-4 flex gap-3 transition " + (isNext ? "bg-hou/10 border-hou/60" : "bg-card border-line hover:border-[#444]") + (off ? " opacity-60" : "")}>
+            <a key={l.id} href={href.lesson(l.id)} className={"group rounded-2xl border p-4 flex gap-3 transition " + (isNext ? "bg-hou/10 border-hou/60" : "bg-card border-line hover:border-line2") + (off ? " opacity-60" : "")}>
               <span className={"w-9 h-9 rounded-lg grid place-items-center shrink-0 " + (done ? "bg-hou text-white" : "bg-ink text-mute")}><Icon n={done ? "Check" : "BookOpen"} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug group-hover:text-hou">{l.title} {l.isNew && <NewBadge />}</span>
                 <span className="block text-xs text-mute mt-1">{l.level} · {l.time}{q ? ` · Quiz ${q.best}/${q.total}` : ""}{isNext ? " · Gợi ý tiếp theo" : ""}</span>
-                <span className="block text-xs text-[#b9b9c2] mt-2 line-clamp-2">{l.goals.join(" · ")}</span>
+                <span className="block text-xs text-fg2 mt-2 line-clamp-2">{l.goals.join(" · ")}</span>
               </span>
             </a>); })}</div>
         </section>); })}</div>

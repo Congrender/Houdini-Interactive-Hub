@@ -6,15 +6,41 @@
   --color-line: #2C2C33;
   --color-hou: #FF4E1B;
   --color-mute: #9A9AA5;
+  --color-fg: #E8E8EC;
+  --color-fg2: #D3D3DA;
+  --color-sunk: #18181B;
+  --color-side: #141417;
+  --color-line2: #46464F;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root { color-scheme: dark; }
+/* Chế độ sáng: chỉ đổi biến màu, mọi class dùng chung */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #F4F3EF;
+  --color-card: #FFFFFF;
+  --color-line: #E2DFD8;
+  --color-line2: #C9C4BA;
+  --color-mute: #6B6B74;
+  --color-fg: #17171A;
+  --color-fg2: #3A3A42;
+  --color-sunk: #EDEBE5;
+  --color-side: #FAF9F6;
+}
+/* Vùng luôn tối (viewport, sơ đồ node, bàn phím ảo) — giống khung nhìn 3D trong Houdini */
+.force-dark {
+  color-scheme: dark;
+  --color-ink: #121214; --color-card: #1E1E22; --color-line: #2C2C33; --color-line2: #46464F;
+  --color-mute: #9A9AA5; --color-fg: #E8E8EC; --color-fg2: #D3D3DA; --color-sunk: #18181B; --color-side: #141417;
+  color: var(--color-fg);
+}
+:root[data-theme="light"] .bg-card { box-shadow: 0 1px 2px rgba(23, 23, 26, .04); }
 * { min-width: 0; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #121214; color: #E8E8EC; font-family: var(--font-sans); overflow-x: clip; }
-kbd { font-family: var(--font-mono); font-size: 12px; background: #121214; border: 1px solid #3a3a44; border-bottom-width: 3px; border-radius: 6px; padding: 2px 7px; color: #fff; white-space: nowrap; }
+body { margin: 0; background: var(--color-ink); color: var(--color-fg); transition: background-color .2s, color .2s; font-family: var(--font-sans); overflow-x: clip; }
+kbd { font-family: var(--font-mono); font-size: 12px; background: var(--color-ink); border: 1px solid var(--color-line2); border-bottom-width: 3px; border-radius: 6px; padding: 2px 7px; color: var(--color-fg); white-space: nowrap; }
 .flash { animation: flash 2s ease-out; }
 @keyframes flash { 0%, 50% { box-shadow: 0 0 0 2px #FF4E1B, 0 0 28px #FF4E1B88; } 25%, 75% { box-shadow: 0 0 0 2px #FF4E1B44; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .wire { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
@@ -23,5 +49,5 @@ kbd { font-family: var(--font-mono); font-size: 12px; background: #121214; borde
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 input[type=range] { accent-color: #FF4E1B; width: 100%; height: 28px; }
 :focus-visible { outline: 2px solid #FF4E1B; outline-offset: 2px; }
-.thin::-webkit-scrollbar { width: 8px; height: 8px; } .thin::-webkit-scrollbar-thumb { background: #33333b; border-radius: 8px; }
+.thin::-webkit-scrollbar { width: 8px; height: 8px; } .thin::-webkit-scrollbar-thumb { background: var(--color-line2); border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

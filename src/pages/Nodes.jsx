@@ -23,7 +23,7 @@ function NodeMap({ nodes, onCtx }) {
   const [cur, setCur] = useState("sop"); const c = MAP.find(m => m.id === cur); const col = id => (CONTEXTS[id] || {}).color || "#888";
   return (
     <div className="grid lg:grid-cols-[1.3fr_1fr] gap-4">
-      <Card className="p-3 overflow-x-auto thin" style={{ backgroundImage: "radial-gradient(#2a2a31 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
+      <Card className="p-3 overflow-x-auto thin force-dark" style={{ backgroundImage: "radial-gradient(#2a2a31 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
         <svg viewBox="0 0 780 370" className="w-full min-w-[560px]">
           {WIRES.map(([a, b]) => { const A = MAP.find(n => n.id === a), B = MAP.find(n => n.id === b), hot = cur === a || cur === b, ax = A.x + 75, bx = B.x + 75;
             const d = A.y + 50 <= B.y ? `M${ax} ${A.y + 50} C${ax} ${A.y + 100},${bx} ${B.y - 50},${bx} ${B.y}` : A.y >= B.y + 50 ? `M${ax} ${A.y} C${ax} ${A.y - 50},${bx} ${B.y + 100},${bx} ${B.y + 50}` : `M${A.x + 150} ${A.y + 25} C${A.x + 210} ${A.y + 25},${B.x - 60} ${B.y + 25},${B.x} ${B.y + 25}`;
@@ -41,8 +41,8 @@ function NodeMap({ nodes, onCtx }) {
       </Card>
       <Card className="p-5 space-y-3">
         <div className="flex flex-wrap items-center gap-2"><span className="w-3 h-3 rounded-full" style={{ background: col(c.id) }} /><h3 className="font-bold text-lg">{c.name}</h3>{c.isNew && <NewBadge />}</div>
-        <NodeDemo kind={c.demo} color={col(c.id)} />
-        <p className="text-[15px] text-[#d6d6dc]">{c.plain}</p>
+        <div className="force-dark rounded-xl"><NodeDemo kind={c.demo} color={col(c.id)} /></div>
+        <p className="text-[15px] text-fg2">{c.plain}</p>
         <div className="bg-ink border border-line rounded-xl p-3 text-sm"><b className="text-hou">Ví dụ: </b>{c.ex}</div>
         <div className="flex flex-wrap gap-1.5">{c.kids.map(k => <a key={k} href={href.node(nodeSlug(k))} className="font-mono text-xs px-2 py-1.5 rounded-md bg-ink border border-line hover:border-hou">{k.split("/")[1].replace(/^\w+--/, "")}</a>)}<button onClick={() => onCtx(c.id)} className="text-xs px-2 py-1.5 text-hou">Xem tất cả {c.key} →</button></div>
       </Card>
@@ -103,7 +103,7 @@ export function NodeDetail({ slug }) {
     <div className="grid xl:grid-cols-[minmax(0,1fr)_280px] gap-8">
       <article className="space-y-6 min-w-0">
         <header>
-          <a href={href.nodes} className="text-sm text-mute hover:text-white inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />Node · <span style={{ color: C.color }}>{C.label || r[0]}</span></a>
+          <a href={href.nodes} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />Node · <span style={{ color: C.color }}>{C.label || r[0]}</span></a>
           <h1 className="text-[28px] sm:text-[38px] font-extrabold leading-[1.1] tracking-tight">{r[2]}</h1>
           <div className="flex flex-wrap items-center gap-2 mt-3"><code className="font-mono text-sm text-mute">{key}</code>{r[5] && <Tag>Phiên bản {r[5]}</Tag>}{r[4] && <Tag>Có từ H{r[4]}</Tag>}{r[6] ? <Tag color="#E5484D">Bản cũ / deprecated</Tag> : null}</div>
           <div className="flex flex-wrap gap-2 mt-4">
@@ -113,10 +113,10 @@ export function NodeDetail({ slug }) {
         </header>
         {d ? (
           <div className="space-y-4">
-            <Card className="p-5"><div className="text-xs font-semibold text-hou mb-1">Node này làm gì</div><p className="text-[16px] leading-relaxed">{d.what}</p><div className="text-xs font-semibold text-hou mt-4 mb-1">Khi nào dùng</div><p className="text-[15px] text-[#c9c9d1]">{d.when}</p></Card>
+            <Card className="p-5"><div className="text-xs font-semibold text-hou mb-1">Node này làm gì</div><p className="text-[16px] leading-relaxed">{d.what}</p><div className="text-xs font-semibold text-hou mt-4 mb-1">Khi nào dùng</div><p className="text-[15px] text-fg2">{d.when}</p></Card>
             {!!d.params.length && <div><h2 className="font-bold text-lg mb-3 flex items-center gap-2"><Icon n="Settings" className="w-5 h-5 text-hou" />Tham số quan trọng</h2>
               <div className="divide-y divide-line border border-line rounded-2xl overflow-hidden">{d.params.map(([lab, ex]) => { const p = r[7].find(x => x[0].trim().toLowerCase() === lab.toLowerCase()); return (
-                <div key={lab} className="px-4 py-3 bg-card"><div className="flex flex-wrap items-baseline gap-x-3"><span className="font-semibold">{lab}</span>{p && p[1] && <code className={"font-mono text-xs " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p && p[4] && <span className="text-xs text-mute">mặc định: <span className="font-mono">{p[4]}</span></span>}</div><p className="text-sm text-[#c9c9d1] mt-1">{ex}</p></div>); })}</div></div>}
+                <div key={lab} className="px-4 py-3 bg-card"><div className="flex flex-wrap items-baseline gap-x-3"><span className="font-semibold">{lab}</span>{p && p[1] && <code className={"font-mono text-xs " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p && p[4] && <span className="text-xs text-mute">mặc định: <span className="font-mono">{p[4]}</span></span>}</div><p className="text-sm text-fg2 mt-1">{ex}</p></div>); })}</div></div>}
             {d.tip && <div className="flex gap-3 text-sm bg-[#5AA9E614] border border-[#5AA9E633] rounded-xl p-4"><Icon n="Lightbulb" className="w-5 h-5 text-[#5AA9E6] shrink-0" />{d.tip}</div>}
           </div>
         ) : (
@@ -126,7 +126,7 @@ export function NodeDetail({ slug }) {
           <div className="flex flex-wrap items-center gap-3 mb-3"><h2 className="font-bold text-lg flex-1 flex items-center gap-2"><Icon n="ListChecks" className="w-5 h-5 text-hou" />Toàn bộ tham số ({r[7].length})</h2><input value={pq} onChange={e => setPq(e.target.value)} placeholder="Lọc tham số…" className="h-10 w-48 px-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-sm" /></div>
           {!r[7].length ? <p className="text-sm text-mute">Không có tham số (node chỉ có input/output).</p> : <div className="space-y-4">{[...groups.entries()].map(([f, ps]) => (
             <div key={f}><div className="text-xs font-semibold text-hou mb-1.5">{f}</div><div className="divide-y divide-line border border-line rounded-xl overflow-hidden">{ps.map((p, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60"><span className="flex-1 min-w-[45%]">{p[0]}</span>{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-[#cfcfd6] max-w-full truncate" title={p[4]}>{p[4]}</span>}</div>))}</div></div>))}</div>}
+              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60"><span className="flex-1 min-w-[45%]">{p[0]}</span>{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-fg2 max-w-full truncate" title={p[4]}>{p[4]}</span>}</div>))}</div></div>))}</div>}
         </section>
       </article>
       <aside><div className="xl:sticky xl:top-24 space-y-4">

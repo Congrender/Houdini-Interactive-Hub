@@ -5,6 +5,7 @@ import { href } from "../lib/router.js";
 import { useStore } from "../lib/store.jsx";
 import { LESSONS, PERSONAS, TRACKS, lessonsFor } from "../lib/content.js";
 import { usePWA } from "../lib/pwa.js";
+import { useTheme } from "../lib/theme.js";
 
 export const NAV = [
   { page: "overview", label: "Tổng quan", icon: "LayoutDashboard", to: href.overview },
@@ -33,7 +34,7 @@ function InstallCard() {
 function StatusBar() {
   const pwa = usePWA();
   if (pwa.update) return <div className="bg-hou text-white text-sm px-4 py-2 flex items-center justify-center gap-3"><span>Đã có phiên bản mới của Houdini Hub.</span><button onClick={pwa.applyUpdate} className="underline font-semibold">Cập nhật ngay</button></div>;
-  if (!pwa.online) return <div className="bg-[#2a2a31] text-[#d6d6dc] text-sm px-4 py-2 text-center">Bạn đang offline — các trang đã mở trước đó vẫn dùng được.</div>;
+  if (!pwa.online) return <div className="bg-[#2a2a31] text-fg2 text-sm px-4 py-2 text-center">Bạn đang offline — các trang đã mở trước đó vẫn dùng được.</div>;
   return null;
 }
 
@@ -49,14 +50,14 @@ function Sidebar({ route, onNav }) {
       </a>
       <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
         {NAV.map(n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (
-          <a key={n.page} href={n.to} onClick={onNav} className={"flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[15px] transition " + (on ? "bg-hou/15 text-white font-semibold" : "text-[#c9c9d1] hover:bg-card hover:text-white")}>
+          <a key={n.page} href={n.to} onClick={onNav} className={"flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[15px] transition " + (on ? "bg-hou/15 text-fg font-semibold" : "text-fg2 hover:bg-card hover:text-fg")}>
             <Icon n={n.icon} className={"w-5 h-5 " + (on ? "text-hou" : "text-mute")} />{n.label}
           </a>); })}
       </nav>
       <div className="p-3 border-t border-line space-y-3">
         <InstallCard />
         <a href={href.settings} onClick={onNav} className="block rounded-xl bg-card border border-line p-3 hover:border-hou">
-          <div className="flex items-center justify-between text-xs text-mute mb-1.5"><span>Lộ trình: <b className="text-white">{track.short}</b></span><span className="font-mono text-white">{pct}%</span></div>
+          <div className="flex items-center justify-between text-xs text-mute mb-1.5"><span>Lộ trình: <b className="text-fg">{track.short}</b></span><span className="font-mono text-fg">{pct}%</span></div>
           <Bar pct={pct} />
           <div className="flex items-center gap-2 mt-2.5 text-xs text-mute"><Icon n={persona.icon} className="w-3.5 h-3.5 text-hou" /><span className="truncate">{persona.label}</span><Icon n="Settings" className="w-3.5 h-3.5 ml-auto" /></div>
         </a>
@@ -66,18 +67,19 @@ function Sidebar({ route, onNav }) {
 }
 
 export default function Layout({ route, children, onSearch, onShortcuts }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); const th = useTheme();
   useEffect(() => setOpen(false), [route]);
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="hidden lg:block sticky top-0 h-screen border-r border-line bg-[#141417]"><Sidebar route={route} /></aside>
-      {open && <div className="lg:hidden fixed inset-0 z-50 flex"><div className="w-[280px] max-w-[85vw] h-full bg-[#141417] border-r border-line fade-in"><Sidebar route={route} onNav={() => setOpen(false)} /></div><button className="flex-1 bg-black/60" aria-label="Đóng menu" onClick={() => setOpen(false)} /></div>}
+      <aside className="hidden lg:block sticky top-0 h-screen border-r border-line bg-side"><Sidebar route={route} /></aside>
+      {open && <div className="lg:hidden fixed inset-0 z-50 flex"><div className="w-[280px] max-w-[85vw] h-full bg-side border-r border-line fade-in"><Sidebar route={route} onNav={() => setOpen(false)} /></div><button className="flex-1 bg-black/60" aria-label="Đóng menu" onClick={() => setOpen(false)} /></div>}
       <div className="min-w-0">
         <header className="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-line">
           <StatusBar />
           <div className="max-w-[1180px] mx-auto px-4 h-16 flex items-center gap-3">
             <button className="lg:hidden w-11 h-11 -ml-2 grid place-items-center rounded-xl hover:bg-card" onClick={() => setOpen(true)} aria-label="Mở menu"><Icon n="Menu" className="w-5 h-5" /></button>
-            <button onClick={onSearch} className="flex-1 max-w-xl h-11 px-4 rounded-xl bg-card border border-line flex items-center gap-3 text-mute hover:border-[#444] text-sm"><Icon n="Search" /><span className="flex-1 text-left truncate">Tìm bài học, node, chủ đề, phím tắt…</span><kbd className="hidden sm:inline">Ctrl K</kbd></button>
+            <button onClick={onSearch} className="flex-1 max-w-xl h-11 px-4 rounded-xl bg-card border border-line flex items-center gap-3 text-mute hover:border-line2 text-sm"><Icon n="Search" /><span className="flex-1 text-left truncate">Tìm bài học, node, chủ đề, phím tắt…</span><kbd className="hidden sm:inline">Ctrl K</kbd></button>
+            <button onClick={th.toggle} className="h-11 w-11 rounded-xl bg-card border border-line grid place-items-center hover:border-hou shrink-0" title={th.theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"} aria-label="Đổi giao diện sáng/tối"><Icon n={th.theme === "dark" ? "Sun" : "Moon"} className="w-5 h-5 text-hou" /></button>
             <button onClick={onShortcuts} className="h-11 px-3 rounded-xl bg-card border border-line flex items-center gap-2 text-sm hover:border-hou shrink-0" title="Tra phím tắt nhanh"><Icon n="Keyboard" className="w-5 h-5 text-hou" /></button>
           </div>
         </header>

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, NewBadge, PageHead, Ext, kb } from "../components/ui.jsx";
 import { useStore } from "../lib/store.jsx";
+import { useTheme } from "../lib/theme.js";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
 import { SHORTCUTS, QUIZ, NEWS, NEWS_AREAS, ERRORS, DICTIONARY, GLOSSARY, DOC_SECTIONS, PERSONAS, TRACKS, LESSONS, docUrl, norm, lessonsFor } from "../lib/content.js";
@@ -15,8 +16,8 @@ export function KeyboardPanel({ focusId }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2"><Chip active={ctx === "viewport"} onClick={() => { setCtx("viewport"); setActive(null); }}>Viewport 3D</Chip><Chip active={ctx === "network"} onClick={() => { setCtx("network"); setActive(null); }}>Network Editor</Chip></div>
-      <div className="space-y-2 overflow-x-auto pb-1 thin">{ROWS.map((row, ri) => <div key={ri} className="flex gap-1.5" style={{ paddingLeft: ri * 12 }}>{row.map(k => { const has = !!map[k], on = active === k; const w = k === "Space" ? "min-w-[120px]" : k.length > 1 ? "min-w-[64px]" : "min-w-[44px]";
-        return <button key={k} onMouseEnter={() => has && setActive(k)} onClick={() => has && setActive(k)} disabled={!has} className={"h-12 px-2 rounded-lg font-mono text-sm border-b-4 transition " + w + " " + (on ? "bg-hou border-[#b8340f] text-white shadow-[0_0_24px_#FF4E1B88]" : has ? "bg-[#2a2a31] border-[#16161a] text-white hover:bg-[#33333b]" : "bg-[#18181b] border-[#121214] text-[#4a4a52] cursor-default")}>{k}</button>; })}</div>)}</div>
+      <div className="space-y-2 overflow-x-auto pb-1 thin force-dark bg-ink rounded-xl p-3">{ROWS.map((row, ri) => <div key={ri} className="flex gap-1.5" style={{ paddingLeft: ri * 12 }}>{row.map(k => { const has = !!map[k], on = active === k; const w = k === "Space" ? "min-w-[120px]" : k.length > 1 ? "min-w-[64px]" : "min-w-[44px]";
+        return <button key={k} onMouseEnter={() => has && setActive(k)} onClick={() => has && setActive(k)} disabled={!has} className={"h-12 px-2 rounded-lg font-mono text-sm border-b-4 transition " + w + " " + (on ? "bg-hou border-[#b8340f] text-white shadow-[0_0_24px_#FF4E1B88]" : has ? "bg-[#2a2a31] border-[#16161a] text-fg hover:bg-[#33333b]" : "bg-sunk border-[#121214] text-[#4a4a52] cursor-default")}>{k}</button>; })}</div>)}</div>
       <div className="min-h-[88px] bg-ink border border-line rounded-xl p-4">{cur ? <><div className="flex flex-wrap items-center gap-2 mb-1"><kbd>{cur.key}</kbd><b>{cur.title}</b>{cur.isNew && <NewBadge />}</div><p className="text-sm text-mute">{cur.desc}</p></> : <p className="text-sm text-mute">Rê chuột hoặc bấm phím sáng để xem chức năng trong {ctx === "viewport" ? "Viewport 3D" : "Network Editor"}.</p>}</div>
     </div>
   );
@@ -39,7 +40,7 @@ function QuizPanel() {
           : fb ? <div><div className="text-2xl font-bold mb-1">{fb.ok ? "Chính xác!" : "Chưa đúng"}</div><p className="text-sm text-mute">Bạn bấm <kbd>{fb.got}</kbd>{!fb.ok && <> — đáp án <kbd>{fb.want}</kbd></>}</p></div>
           : <div><p className="text-lg font-semibold mb-3">{QUIZ[qi].q}</p><p className="text-xs text-mute flex items-center justify-center gap-1.5"><Icon n="Ear" className="w-3.5 h-3.5" />Đang lắng nghe bàn phím…</p></div>}
       </div>
-      <button onClick={() => { setScore({ ok: 0, total: 0 }); setQi(0); setFb(null); }} className="text-sm text-mute hover:text-white flex items-center gap-1.5"><Icon n="RotateCcw" />Làm lại</button>
+      <button onClick={() => { setScore({ ok: 0, total: 0 }); setQi(0); setFb(null); }} className="text-sm text-mute hover:text-fg flex items-center gap-1.5"><Icon n="RotateCcw" />Làm lại</button>
     </div>
   );
 }
@@ -78,7 +79,7 @@ export function Help() {
     <div className="space-y-8">
       <PageHead eyebrow="Trợ giúp" title="Gỡ rối, tra thuật ngữ, chuyển đổi từ phần mềm khác" />
       <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="LifeBuoy" className="w-5 h-5 text-hou" />Lỗi thường gặp</h2>
-        <div className="space-y-2">{ERRORS.map(e => { const on = open === e.id; return <div key={e.id} id={e.id} className={"rounded-xl border scroll-mt-24 " + (on ? "border-hou/50 bg-card" : "border-line")}><button onClick={() => setOpen(on ? null : e.id)} className="w-full min-h-[48px] text-left px-4 py-2 flex justify-between items-center gap-2 font-medium"><span>{e.q}</span><Icon n={on ? "Minus" : "Plus"} className="text-mute shrink-0" /></button>{on && <p className="px-4 pb-4 text-[15px] text-[#c9c9d1] leading-relaxed">{e.a}</p>}</div>; })}</div></section>
+        <div className="space-y-2">{ERRORS.map(e => { const on = open === e.id; return <div key={e.id} id={e.id} className={"rounded-xl border scroll-mt-24 " + (on ? "border-hou/50 bg-card" : "border-line")}><button onClick={() => setOpen(on ? null : e.id)} className="w-full min-h-[48px] text-left px-4 py-2 flex justify-between items-center gap-2 font-medium"><span>{e.q}</span><Icon n={on ? "Minus" : "Plus"} className="text-mute shrink-0" /></button>{on && <p className="px-4 pb-4 text-[15px] text-fg2 leading-relaxed">{e.a}</p>}</div>; })}</div></section>
       <div className="grid lg:grid-cols-2 gap-6">
         <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Từ điển chuyển đổi ({DICTIONARY.length})</h2>
           <input value={dq} onChange={e => setDq(e.target.value)} placeholder="Gõ tên công cụ ở Blender/Maya/C4D…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
@@ -104,7 +105,7 @@ export function Library() {
       {!pages ? <Card className="p-6 text-sm text-mute">Đang tải… {kb(cat.loaded)}</Card> : (
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-4">
           <Card className="p-3 max-h-[680px] overflow-y-auto thin"><button onClick={() => setSec("all")} className={"w-full text-left px-3 py-2 rounded-lg text-sm flex justify-between " + (sec === "all" ? "bg-hou/15" : "hover:bg-ink")}><span>Tất cả</span><span className="text-mute">{pages.length}</span></button>
-            {DOC_SECTIONS.map(([g, ls]) => <div key={g} className="mt-3"><div className="px-3 text-[11px] font-semibold text-hou mb-1">{g}</div>{ls.filter(([k]) => counts[k]).map(([k, v]) => <button key={k} onClick={() => setSec(k)} className={"w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between gap-2 " + (sec === k ? "bg-hou/15" : "hover:bg-ink text-[#d6d6dc]")}><span className="truncate">{v}</span><span className="text-mute text-xs">{counts[k]}</span></button>)}</div>)}</Card>
+            {DOC_SECTIONS.map(([g, ls]) => <div key={g} className="mt-3"><div className="px-3 text-[11px] font-semibold text-hou mb-1">{g}</div>{ls.filter(([k]) => counts[k]).map(([k, v]) => <button key={k} onClick={() => setSec(k)} className={"w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between gap-2 " + (sec === k ? "bg-hou/15" : "hover:bg-ink text-fg2")}><span className="truncate">{v}</span><span className="text-mute text-xs">{counts[k]}</span></button>)}</div>)}</Card>
           <div>
             <div className="relative"><Icon n="Search" className="w-4 h-4 text-mute absolute left-3 top-3.5" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm tiêu đề hoặc mục con…" className="w-full h-11 pl-9 pr-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" /></div>
             <div className="text-xs text-mute my-2">{list.length.toLocaleString("vi-VN")} trang</div>
@@ -119,15 +120,16 @@ export function Library() {
 
 /* ---------- Cài đặt ---------- */
 export function Settings({ onOnboard }) {
-  const st = useStore(); const [msg, setMsg] = useState(""), [imp, setImp] = useState("");
+  const st = useStore(); const th = useTheme(); const [msg, setMsg] = useState(""), [imp, setImp] = useState("");
   const exportData = () => { try { navigator.clipboard.writeText(JSON.stringify({ done: st.done, quiz: st.quiz, steps: st.steps })); setMsg("Đã chép tiến độ vào clipboard."); } catch (e) { setMsg("Trình duyệt không cho chép."); } };
   const importData = () => { try { const o = JSON.parse(imp); st.set({ done: o.done || {}, quiz: o.quiz || {}, steps: o.steps || {} }); setMsg("Đã nhập tiến độ."); setImp(""); } catch (e) { setMsg("Dữ liệu không hợp lệ."); } };
   const done = Object.values(st.done).filter(Boolean).length;
   return (
     <div className="space-y-8 max-w-3xl">
       <PageHead eyebrow="Cài đặt" title="Cá nhân hóa việc học" />
-      <section><h2 className="font-bold text-lg mb-3">Bạn là ai?</h2><div className="grid gap-2">{PERSONAS.map(p => <button key={p.id} onClick={() => st.set({ persona: p.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border min-h-[60px] " + (st.persona === p.id ? "border-hou bg-hou/10" : "border-line hover:border-[#444]")}><span className={"w-10 h-10 rounded-lg grid place-items-center shrink-0 " + (st.persona === p.id ? "bg-hou text-white" : "bg-card text-mute")}><Icon n={p.icon} className="w-5 h-5" /></span><span><span className="block font-semibold text-sm">{p.label}</span><span className="block text-xs text-mute">{p.desc}</span></span></button>)}</div></section>
-      <section><h2 className="font-bold text-lg mb-3">Lộ trình</h2><div className="grid sm:grid-cols-2 gap-2">{TRACKS.map(t => <button key={t.id} onClick={() => st.set({ track: t.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border " + (st.track === t.id ? "border-hou bg-hou/10" : "border-line hover:border-[#444]")}><Icon n={t.icon} className={"w-5 h-5 " + (st.track === t.id ? "text-hou" : "text-mute")} /><span><span className="block font-semibold text-sm">{t.label}</span><span className="block text-xs text-mute">{lessonsFor(t.id).length} bài</span></span></button>)}</div></section>
+      <section><h2 className="font-bold text-lg mb-3">Giao diện</h2><div className="grid grid-cols-3 gap-2">{[["dark", "Moon", "Tối"], ["light", "Sun", "Sáng"], ["system", "Monitor", "Theo hệ thống"]].map(([v, ic, l]) => <button key={v} onClick={() => th.set(v)} className={"flex flex-col items-center gap-2 p-4 rounded-xl border " + (th.pref === v ? "border-hou bg-hou/10" : "border-line hover:border-line2")}><Icon n={ic} className={"w-6 h-6 " + (th.pref === v ? "text-hou" : "text-mute")} /><span className="text-sm font-medium">{l}</span></button>)}</div></section>
+      <section><h2 className="font-bold text-lg mb-3">Bạn là ai?</h2><div className="grid gap-2">{PERSONAS.map(p => <button key={p.id} onClick={() => st.set({ persona: p.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border min-h-[60px] " + (st.persona === p.id ? "border-hou bg-hou/10" : "border-line hover:border-line2")}><span className={"w-10 h-10 rounded-lg grid place-items-center shrink-0 " + (st.persona === p.id ? "bg-hou text-white" : "bg-card text-mute")}><Icon n={p.icon} className="w-5 h-5" /></span><span><span className="block font-semibold text-sm">{p.label}</span><span className="block text-xs text-mute">{p.desc}</span></span></button>)}</div></section>
+      <section><h2 className="font-bold text-lg mb-3">Lộ trình</h2><div className="grid sm:grid-cols-2 gap-2">{TRACKS.map(t => <button key={t.id} onClick={() => st.set({ track: t.id })} className={"flex items-center gap-3 text-left p-3 rounded-xl border " + (st.track === t.id ? "border-hou bg-hou/10" : "border-line hover:border-line2")}><Icon n={t.icon} className={"w-5 h-5 " + (st.track === t.id ? "text-hou" : "text-mute")} /><span><span className="block font-semibold text-sm">{t.label}</span><span className="block text-xs text-mute">{lessonsFor(t.id).length} bài</span></span></button>)}</div></section>
       <section><h2 className="font-bold text-lg mb-3">Tiến độ</h2>
         <Card className="p-5 space-y-4">
           <p className="text-sm text-mute">Đã học {done}/{LESSONS.length} bài. Tiến độ lưu trên trình duyệt này; chép ra để chuyển sang máy khác.</p>

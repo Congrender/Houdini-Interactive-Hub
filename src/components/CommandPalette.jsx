@@ -62,7 +62,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
           {results.map((r, i) => { const head = r.type !== last; last = r.type; return (
             <Fragment key={r.type + r.id}>
               {head && <div className="px-3 pt-3 pb-1 text-xs font-semibold text-hou flex items-center gap-1.5"><Icon n={ICON[r.type]} className="w-3.5 h-3.5" />{LABEL[r.type]}</div>}
-              <button onMouseEnter={() => setSel(i)} onClick={() => pick(r)} className={"w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 " + (i === sel ? "bg-hou/15 text-white" : "text-[#cfcfd6]")}>
+              <button onMouseEnter={() => setSel(i)} onClick={() => pick(r)} className={"w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 " + (i === sel ? "bg-hou/15 text-fg" : "text-fg2")}>
                 <span className="min-w-0"><span className="block truncate text-sm">{r.title}</span><span className="block truncate text-xs text-mute">{r.sub}</span></span>
                 {i === sel && <Icon n={r.ext ? "ExternalLink" : "CornerDownLeft"} className="w-4 h-4 text-hou shrink-0" />}
               </button>

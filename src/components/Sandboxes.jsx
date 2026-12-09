@@ -9,7 +9,7 @@ function useTicker() {
   return t;
 }
 const SvgBox = ({ children, vb = "0 0 240 180", style }) => <svg viewBox={vb} className="w-full bg-ink rounded-xl border border-line" style={style}>{children}</svg>;
-const Slider = ({ label, value, show, ...p }) => <div><label className="text-sm text-mute block">{label}: <b className="text-white">{show !== undefined ? show : value}</b></label><input type="range" value={value} {...p} /></div>;
+const Slider = ({ label, value, show, ...p }) => <div><label className="text-sm text-mute block">{label}: <b className="text-fg">{show !== undefined ? show : value}</b></label><input type="range" value={value} {...p} /></div>;
 const Two = ({ children }) => <div className="grid sm:grid-cols-[240px_1fr] gap-4 items-center">{children}</div>;
 
 function SandboxPoints() {
@@ -21,7 +21,7 @@ function SandboxPoints() {
     <div className="space-y-3">
       <Slider label="Circle › Divisions (số Points)" value={n} min="3" max="48" onChange={e => setN(+e.target.value)} />
       <label className="flex items-center gap-2 text-sm text-mute cursor-pointer"><input type="checkbox" checked={closed} onChange={e => setClosed(e.target.checked)} className="accent-[#FF4E1B] w-4 h-4" />Primitive kín (closed polygon)</label>
-      <div className="grid grid-cols-4 gap-2 text-center font-mono text-xs">{[["Points", n], ["Vertices", n], ["Prims", 1], ["Detail", 1]].map(([k, v]) => <div key={k} className="bg-ink rounded-lg p-2 border border-line"><div className="text-mute">{k}</div><div className="text-white text-base">{v}</div></div>)}</div>
+      <div className="grid grid-cols-4 gap-2 text-center font-mono text-xs">{[["Points", n], ["Vertices", n], ["Prims", 1], ["Detail", 1]].map(([k, v]) => <div key={k} className="bg-ink rounded-lg p-2 border border-line"><div className="text-mute">{k}</div><div className="text-fg text-base">{v}</div></div>)}</div>
       <p className="text-xs text-mute">Như Geometry Spreadsheet: một polygon có {n} vertex, mỗi vertex trỏ tới một point.</p>
     </div></Two>;
 }
@@ -55,7 +55,7 @@ function SandboxPyro() {
     <div className="space-y-3">
       <Slider label="Voxel Size" value={voxel} show={voxel.toFixed(2)} min=".02" max=".25" step=".01" onChange={e => setVoxel(+e.target.value)} />
       <Slider label="Dissipation" value={diss} show={diss.toFixed(2)} min="0" max=".6" step=".02" onChange={e => setDiss(+e.target.value)} />
-      <div className="font-mono text-xs bg-ink border border-line rounded-lg p-2">Ô lưới ước tính: <span className="text-white">{cost.toLocaleString("vi-VN")}</span> voxel {cost > 200000 && <span className="text-hou">· sẽ rất chậm!</span>}</div>
+      <div className="font-mono text-xs bg-ink border border-line rounded-lg p-2">Ô lưới ước tính: <span className="text-fg">{cost.toLocaleString("vi-VN")}</span> voxel {cost > 200000 && <span className="text-hou">· sẽ rất chậm!</span>}</div>
       <p className="text-xs text-mute">Giảm voxel một nửa → số ô tăng 8 lần.</p></div></Two>;
 }
 function SandboxVex() {
@@ -66,7 +66,7 @@ function SandboxVex() {
     <div className="space-y-3">
       <Slider label="chf('amp')" value={amp} show={amp.toFixed(2)} min="0" max="1" step=".01" onChange={e => setAmp(+e.target.value)} />
       <Slider label="chf('freq')" value={freq} show={freq.toFixed(1)} min=".5" max="8" step=".1" onChange={e => setFreq(+e.target.value)} />
-      <pre className="font-mono text-xs bg-ink border border-line rounded-lg p-2 overflow-x-auto text-[#cfcfd6]">{`@P.y += sin(@P.x * ${freq.toFixed(1)}) * ${amp.toFixed(2)};`}</pre></div></Two>;
+      <pre className="font-mono text-xs bg-ink border border-line rounded-lg p-2 overflow-x-auto text-fg2">{`@P.y += sin(@P.x * ${freq.toFixed(1)}) * ${amp.toFixed(2)};`}</pre></div></Two>;
 }
 function SandboxLight() {
   const [exp, setExp] = useState(0), [angle, setAngle] = useState(40);
@@ -82,7 +82,7 @@ function SandboxChain() {
   const steps = ["Box", "PolyExtrude", "PolyBevel", "Copy to Points", "OUT"]; const [d, setD] = useState(4);
   const shapes = [<rect x="95" y="60" width="50" height="50" fill="#5AA9E6" />, <g><rect x="95" y="60" width="50" height="50" fill="#5AA9E6" /><rect x="105" y="30" width="30" height="30" fill="#7fc0ef" /></g>, <g><rect x="95" y="60" width="50" height="50" rx="8" fill="#5AA9E6" /><rect x="105" y="30" width="30" height="30" rx="6" fill="#7fc0ef" /></g>, <g>{[30, 95, 160].map(x => <g key={x}><rect x={x} y="60" width="50" height="50" rx="8" fill="#5AA9E6" /><rect x={x + 10} y="30" width="30" height="30" rx="6" fill="#7fc0ef" /></g>)}</g>];
   return <div className="grid sm:grid-cols-[1fr_240px] gap-4 items-center">
-    <div className="space-y-2">{steps.map((s, i) => <button key={s} onClick={() => setD(i)} className={"w-full flex items-center justify-between min-h-[40px] px-3 rounded-lg border text-sm font-mono " + (i <= d ? "border-[#3a3a44] bg-ink text-white" : "border-line text-mute")}><span>{s}</span><span className={"w-4 h-6 rounded-sm " + (i === d ? "bg-[#4B8BF5]" : "bg-[#2C2C33]")} /></button>)}
+    <div className="space-y-2">{steps.map((s, i) => <button key={s} onClick={() => setD(i)} className={"w-full flex items-center justify-between min-h-[40px] px-3 rounded-lg border text-sm font-mono " + (i <= d ? "border-line2 bg-ink text-fg" : "border-line text-mute")}><span>{s}</span><span className={"w-4 h-6 rounded-sm " + (i === d ? "bg-[#4B8BF5]" : "bg-[#2C2C33]")} /></button>)}
       <p className="text-xs text-mute">Bấm node để đặt cờ Display (phím R trong Houdini). Viewport chỉ hiện kết quả tới node đó.</p></div>
     <SvgBox vb="0 0 240 140">{shapes[Math.min(d, 3)]}<text x="8" y="132" fill="#9A9AA5" fontSize="10" fontFamily="JetBrains Mono">display: {steps[d]}</text></SvgBox></div>;
 }
@@ -90,7 +90,7 @@ function SandboxPanes() {
   const [p, setP] = useState("net");
   const info = { view: "Scene View: xem và thao tác trực tiếp lên hình 3D (Alt + 1).", net: "Network Editor: nối các node — nơi bạn “lập trình” hình dạng (Alt + 2).", parm: "Parameters: thông số của node đang chọn (Alt + 3)." };
   const box = (k, x, y, w, h, l) => <g onClick={() => setP(k)} style={{ cursor: "pointer" }}><rect x={x} y={y} width={w} height={h} rx="6" fill={p === k ? "#FF4E1B22" : "#1E1E22"} stroke={p === k ? "#FF4E1B" : "#2C2C33"} strokeWidth="2" /><text x={x + 10} y={y + 20} fill={p === k ? "#fff" : "#9A9AA5"} fontSize="11">{l}</text></g>;
-  return <div className="grid sm:grid-cols-[260px_1fr] gap-4 items-center"><SvgBox vb="0 0 260 170">{box("view", 8, 8, 150, 154, "Scene View")}{box("parm", 166, 8, 86, 72, "Parameters")}{box("net", 166, 88, 86, 74, "Network")}</SvgBox><p className="text-sm text-[#cfcfd6]">{info[p]}<br /><span className="text-xs text-mute">Bấm vào từng vùng.</span></p></div>;
+  return <div className="grid sm:grid-cols-[260px_1fr] gap-4 items-center"><SvgBox vb="0 0 260 170">{box("view", 8, 8, 150, 154, "Scene View")}{box("parm", 166, 8, 86, 72, "Parameters")}{box("net", 166, 88, 86, 74, "Network")}</SvgBox><p className="text-sm text-fg2">{info[p]}<br /><span className="text-xs text-mute">Bấm vào từng vùng.</span></p></div>;
 }
 function SandboxVellum() {
   const [stiff, setStiff] = useState(.5), [damp, setDamp] = useState(.3), [quasi, setQuasi] = useState(false), [kick, setKick] = useState(-10);
