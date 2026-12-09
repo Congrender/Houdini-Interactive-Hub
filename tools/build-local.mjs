@@ -29,13 +29,13 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Houdini Interactive Hub</title>
-<meta name="claude:search" content="Ứng dụng nhiều trang tự học Houdini 22.0 bằng tiếng Việt: trang Tổng quan, lộ trình 28 bài có sandbox, bài tập và quiz, 44 trang kiến thức chủ đề, tra cứu hơn 4.700 node với 236 trang giải thích, phím tắt có bàn phím ảo và quiz, tính năng mới Houdini 22, trợ giúp và từ điển. Giao diện tối kiểu phần mềm 3D, màu nhấn cam, cá nhân hóa theo người học và lộ trình, tìm kiếm Ctrl+K.">
+<title>Buddini — Học Houdini nhanh hơn, hiểu sâu hơn</title>
+<meta name="claude:search" content="Buddini — Học Houdini nhanh hơn, hiểu sâu hơn. Ứng dụng nhiều trang tự học Houdini 22.0 bằng tiếng Việt: trang Tổng quan, lộ trình 28 bài có sandbox, bài tập và quiz, 44 trang kiến thức chủ đề, tra cứu hơn 4.700 node với 236 trang giải thích, phím tắt có bàn phím ảo và quiz, tính năng mới Houdini 22, trợ giúp và từ điển. Giao diện tối kiểu phần mềm 3D, màu nhấn cam, cá nhân hóa theo người học và lộ trình, tìm kiếm Ctrl+K.">
 <meta name="theme-color" content="#121214">
 <script>try{var p=localStorage.getItem("houdini-hub-theme")||"system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):p;document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Houdini Hub">
+<meta name="apple-mobile-web-app-title" content="Buddini">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -45,7 +45,7 @@ const html = `<!DOCTYPE html>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-<div id="root"><div style="min-height:100vh;display:grid;place-items:center;color:#9A9AA5;font:15px system-ui;background:#121214"><div style="text-align:center"><img src="icons/icon-192.png" width="72" height="72" alt="" style="display:block;margin:0 auto 14px">Đang tải Houdini Interactive Hub…</div></div></div>
+<div id="root"><div style="min-height:100vh;display:grid;place-items:center;color:#9A9AA5;font:15px system-ui;background:#121214"><div style="text-align:center"><img src="icons/icon-192.png" width="72" height="72" alt="" style="display:block;margin:0 auto 14px">Đang tải Buddini…</div></div></div>
 <script src="assets/app.js"></script>
 </body>
 </html>`;

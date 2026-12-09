@@ -1,6 +1,8 @@
-# Houdini Interactive Hub
+# Buddini
 
-Ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
+**Học Houdini nhanh hơn, hiểu sâu hơn.**
+
+Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
 
 ## Có gì bên trong
 
@@ -51,7 +53,7 @@ tools/       build-local.mjs — build không cần Vite (dùng nội bộ)
 
 ## Bản quyền
 
-Bài học, trang kiến thức và giải thích node do dự án tự biên soạn bằng tiếng Việt. Danh mục node, tên tham số và mục lục trang được trích từ tài liệu Houdini 22.0; nội dung tài liệu đầy đủ thuộc bản quyền **SideFX** và được liên kết tới trang gốc. Houdini là thương hiệu của Side Effects Software Inc. Dự án không liên kết với SideFX.
+Bài học, trang kiến thức và giải thích node do dự án tự biên soạn bằng tiếng Việt. Danh mục node, tên tham số và mục lục trang được trích từ tài liệu Houdini 22.0; nội dung tài liệu đầy đủ thuộc bản quyền **SideFX** và được liên kết tới trang gốc. Houdini là thương hiệu của Side Effects Software Inc. Buddini là dự án độc lập, không liên kết với SideFX.
 
 ## PWA (cài như ứng dụng)
 

@@ -1,9 +1,9 @@
 {
-  "name": "houdini-interactive-hub",
+  "name": "buddini",
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Ứng dụng tự học Houdini 22.0 bằng tiếng Việt — lộ trình, bài học tương tác, tra cứu node, kiến thức chủ đề.",
+  "description": "Buddini — Học Houdini nhanh hơn, hiểu sâu hơn. Ứng dụng tự học Houdini 22.0 bằng tiếng Việt.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

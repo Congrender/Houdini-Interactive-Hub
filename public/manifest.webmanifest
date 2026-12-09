@@ -1,7 +1,7 @@
 {
-  "name": "Houdini Interactive Hub",
-  "short_name": "Houdini Hub",
-  "description": "Tự học Houdini 22.0 bằng tiếng Việt: lộ trình, bài học tương tác, tra cứu node, kiến thức chủ đề.",
+  "name": "Buddini — Học Houdini nhanh hơn, hiểu sâu hơn",
+  "short_name": "Buddini",
+  "description": "Học Houdini nhanh hơn, hiểu sâu hơn. Tự học Houdini 22.0 bằng tiếng Việt: lộ trình, bài học tương tác, tra cứu node, kiến thức chủ đề.",
   "lang": "vi",
   "start_url": "./#tong-quan",
   "scope": "./",

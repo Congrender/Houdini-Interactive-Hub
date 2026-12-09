@@ -33,7 +33,7 @@ function InstallCard() {
 
 function StatusBar() {
   const pwa = usePWA();
-  if (pwa.update) return <div className="bg-hou text-white text-sm px-4 py-2 flex items-center justify-center gap-3"><span>Đã có phiên bản mới của Houdini Hub.</span><button onClick={pwa.applyUpdate} className="underline font-semibold">Cập nhật ngay</button></div>;
+  if (pwa.update) return <div className="bg-hou text-white text-sm px-4 py-2 flex items-center justify-center gap-3"><span>Đã có phiên bản mới của Buddini.</span><button onClick={pwa.applyUpdate} className="underline font-semibold">Cập nhật ngay</button></div>;
   if (!pwa.online) return <div className="bg-[#2a2a31] text-fg2 text-sm px-4 py-2 text-center">Bạn đang offline — các trang đã mở trước đó vẫn dùng được.</div>;
   return null;
 }
@@ -46,7 +46,7 @@ function Sidebar({ route, onNav }) {
     <div className="flex flex-col h-full">
       <a href={href.overview} onClick={onNav} className="flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-line">
         <img src="icons/logo-96.png" alt="" width="40" height="40" className="w-10 h-10 shrink-0 drop-shadow-[0_4px_10px_rgba(255,78,27,.35)]" />
-        <span className="font-bold leading-tight">Houdini<br /><span className="text-xs text-mute font-medium">Interactive Hub · 22.0</span></span>
+        <span className="leading-tight"><span className="block font-extrabold text-[17px] tracking-tight">Buddini</span><span className="block text-[11px] leading-snug text-mute font-medium">Học Houdini nhanh hơn,<br />hiểu sâu hơn</span></span>
       </a>
       <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
         {NAV.map(n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (
@@ -85,8 +85,8 @@ export default function Layout({ route, children, onSearch, onShortcuts }) {
         </header>
         <main className="max-w-[1180px] mx-auto px-4 py-8 fade-in" key={route.page + (route.id || route.slug || "")}>{children}</main>
         <footer className="max-w-[1180px] mx-auto px-4 pb-10 pt-6 border-t border-line text-xs text-mute space-y-1">
-          <p>Nội dung bài học, trang kiến thức và giải thích node do Houdini Interactive Hub biên soạn bằng tiếng Việt. Danh mục node, tham số và mục lục trang được trích từ tài liệu Houdini 22.0.459; nội dung đầy đủ thuộc bản quyền SideFX và mở tại trang gốc.</p>
-          <p>Tiến độ học được lưu trên trình duyệt này.</p>
+          <p>Nội dung bài học, trang kiến thức và giải thích node do Buddini biên soạn bằng tiếng Việt. Danh mục node, tham số và mục lục trang được trích từ tài liệu Houdini 22.0.459; nội dung đầy đủ thuộc bản quyền SideFX và mở tại trang gốc.</p>
+          <p>Tiến độ học được lưu trên trình duyệt này. Buddini là dự án độc lập, không liên kết với SideFX; Houdini là thương hiệu của Side Effects Software Inc.</p>
         </footer>
       </div>
     </div>
