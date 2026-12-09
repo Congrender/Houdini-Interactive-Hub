@@ -240,4 +240,152 @@ export default {
       } },
     ],
   },
+
+  "sop/xform": {
+    overview: [
+      "Transform dịch, xoay, thu phóng và làm xô lệch hình học bằng một ma trận biến đổi, ngay trong không gian của hình (object space). Đây là node bạn sẽ dùng nhiều nhất để đặt vật vào đúng vị trí, hướng và kích thước.",
+      "Mọi phần tử được chọn nhận cùng một phép biến đổi. Muốn mỗi điểm/mảnh biến đổi khác nhau theo thuộc tính, dùng Transform By Attribute hoặc Transform Pieces.",
+      "Phép biến đổi gồm ba lớp, áp dụng theo thứ tự: phép biến đổi phụ (Pre-Transform) chạy trước, rồi đến phép chính (Translate, Rotate, Scale, Shear) quanh tâm xoay (Pivot). Hiểu đơn giản: Pivot là chỗ đặt \"đinh ghim\" để xoay và thu phóng quanh nó; Pre-Transform dùng để căn chỉnh sẵn trước khi biến đổi thật.",
+      "Ngoài vị trí điểm, node còn biến đổi đúng cách các thuộc tính mang ý nghĩa hướng như N (pháp tuyến), v (vận tốc), up, orient — miễn là chúng được đánh dấu là kiểu vector/pháp tuyến/quaternion.",
+      "Lưu ý với VDB: VDB vector được biến đổi giá trị bên trong theo kiểu của nó, nhưng VDB khoảng cách (SDF) thì không — thu phóng SDF xong giá trị khoảng cách sẽ sai tỉ lệ; sửa bằng VDB Combine với A Multiply bằng hệ số thu phóng.",
+    ],
+    terms: [["Pivot / tâm xoay", "Điểm làm gốc cho phép xoay và thu phóng. Mặc định là gốc tọa độ (0,0,0), không phải tâm của vật."], ["Pre-Transform", "Phép biến đổi phụ chạy trước phép chính."], ["Object space", "Hệ tọa độ của chính hình trong mạng SOP, trước khi áp transform của đối tượng /obj."], ["Biến cục bộ ($CEX…)", "Biến dùng trong biểu thức của node: $CEX/$CEY/$CEZ là tâm hình, $XMIN/$YMAX… là biên hộp bao, $SIZEX… là kích thước."]],
+    howto: [
+      { t: "Xoay vật quanh tâm của chính nó", steps: ["Bấm nút Move Pivot to Centroid (tab Pivot Transform) — Pivot Translate được đặt bằng biểu thức tâm hình.", "Giờ Rotate và Scale sẽ xoay/thu phóng quanh tâm vật thay vì quanh gốc tọa độ."] },
+      { t: "Đặt đáy vật chạm mặt đất", steps: ["Ở Translate Y gõ biểu thức -$YMIN.", "Mọi khi hình đổi kích thước, đáy vật vẫn nằm đúng ở Y = 0. (Match Size cũng làm được việc này bằng Justify Y = Min.)"] },
+      { t: "Hoàn tác một phép biến đổi ở cuối chuỗi", steps: ["Ở Transform đầu tiên, gõ tên vào Output Attribute (ví dụ xform) để lưu ma trận.", "Chỉnh sửa hình như bình thường.", "Thêm một Transform khác có cùng tham số rồi bật Invert Transformation — hai node triệt tiêu nhau."] },
+    ],
+    groups: [
+      { t: "Phép biến đổi chính", params: {
+        "Group": "Chỉ biến đổi một phần hình. Để trống là biến đổi toàn bộ.",
+        "Group Type": "Cho biết Group là nhóm điểm, primitive, cạnh hay vertex. Guess from Group tự đoán theo nội dung nhóm.",
+        "Transform Order": "Thứ tự áp dụng Scale (S), Rotate (R), Translate (T). Mặc định SRT: thu phóng, rồi xoay, rồi dịch — vật xoay tại chỗ rồi mới đi tới vị trí mới. Đổi sang TRS thì vật dịch trước rồi xoay quanh pivot, nên sẽ quay theo quỹ đạo tròn.",
+        "Rotate Order": "Thứ tự xoay quanh ba trục (mặc định XYZ). Khi xoay nhiều trục cùng lúc, đổi thứ tự sẽ ra hướng khác — quan trọng khi khớp góc xoay với phần mềm khác.",
+        "Translate": "Dịch hình theo X, Y, Z (mét).",
+        "Rotate": "Xoay quanh các trục X, Y, Z (độ), quanh tâm Pivot.",
+        "Scale": "Thu phóng theo từng trục. 1 là giữ nguyên, 2 là gấp đôi, giá trị âm làm lật hình như gương (và lật cả hướng polygon).",
+        "Shear": "Làm xô lệch hình. Ba số lần lượt: lệch theo X trong mặt phẳng XY, lệch theo X trong mặt phẳng XZ, lệch theo Y trong mặt phẳng YZ.",
+        "Uniform Scale": "Hệ số thu phóng đều cả ba trục, nhân thêm với Scale. Tiện để đổi cỡ tổng thể bằng một con số.",
+      } },
+      { t: "Tâm xoay (Pivot)", params: {
+        "Pivot Translate": "Vị trí tâm mà phép xoay và thu phóng lấy làm gốc. Mặc định 0,0,0 nên nếu vật nằm xa gốc tọa độ, xoay sẽ làm vật \"văng\" theo vòng tròn.",
+        "Pivot Rotate": "Xoay hệ trục đặt tại pivot — dùng để thu phóng hoặc xô lệch theo một hướng nghiêng thay vì theo trục thế giới.",
+        "Move Centroid to Origin": "Nút bấm: tự điền Translate để dời tâm hình về gốc tọa độ.",
+        "Move Pivot to Centroid": "Nút bấm: tự điền Pivot Translate bằng biểu thức tâm hình, để xoay và thu phóng quanh giữa vật.",
+      } },
+      { t: "Biến đổi phụ (Pre-Transform)", note: "Phép phụ được áp dụng trước phép chính. Dùng khi cần căn hình về một hướng chuẩn trước rồi mới biến đổi — ví dụ dựng thẳng mô hình bị nằm nghiêng mà không làm rối các giá trị chính.", params: {
+        "Pre-Transform Order": "Thứ tự dịch/xoay/thu phóng của phép phụ.",
+        "Pre-Rotate Order": "Thứ tự xoay quanh ba trục của phép phụ.",
+        "Pre-Translate": "Lượng dịch của phép phụ.",
+        "Pre-Rotate": "Lượng xoay của phép phụ (độ).",
+        "Pre-Scale": "Thu phóng theo từng trục của phép phụ.",
+        "Pre-Shear": "Xô lệch của phép phụ, ba số theo cùng quy ước với Shear.",
+      } },
+      { t: "Thuộc tính và pháp tuyến", params: {
+        "Attributes": "Danh sách thuộc tính được biến đổi theo, nếu chúng được đánh dấu là kiểu biến đổi được (Position, Vector, Normal, Quaternion, Transform Matrix — đặt bằng Attribute Create). Bỏ tên khỏi danh sách hoặc đặt kiểu None để giữ nguyên thuộc tính đó. Packed primitive chỉ được biến đổi khi P nằm trong danh sách.",
+        "Recompute Point Normals": "Tính lại toàn bộ pháp tuyến thành pháp tuyến point (nếu hình đã có N). Làm mất cạnh cứng của pháp tuyến vertex.",
+        "Recompute Affected Normals": "Chỉ tính lại pháp tuyến của những polygon vừa có điểm bị dời vừa có điểm đứng yên (khi chỉ biến đổi một nhóm). Biến đổi cả hình hoặc cả mảnh liền thì kết quả giống như tắt — pháp tuyến chỉ được xoay theo. Không tác dụng nếu P không bị biến đổi.",
+        "Preserve Normal Length": "Giữ nguyên độ dài pháp tuyến khi thu phóng (mặc định độ dài N có thể đổi theo phép thu phóng không đều).",
+        "Invert Transformation": "Áp dụng phép biến đổi ngược — tức phép hoàn tác. Hai Transform có tham số giống hệt nhau, một cái bật ô này, sẽ triệt tiêu nhau.",
+        "Output Attribute": "Nếu điền tên, node ghi ma trận 4×4 của phép biến đổi vào một thuộc tính detail với tên đó. Dùng để áp lại cùng phép biến đổi ở chỗ khác hoặc đảo ngược nó về sau.",
+        "Combine": "Khi Output Attribute đã tồn tại: quyết định gộp ma trận mới với ma trận cũ thế nào. Post-multiply giống như nối nhiều Transform nối tiếp nhau trong mạng.",
+      } },
+    ],
+  },
+
+  "sop/attribwrangle": {
+    overview: [
+      "Attribute Wrangle chạy một đoạn code VEX để đọc và sửa thuộc tính của hình. Đây là node mạnh và linh hoạt nhất trong SOP: gần như mọi việc các node khác làm được, wrangle đều làm được — thường nhanh hơn, vì VEX chạy song song trên nhiều lõi CPU.",
+      "Nó là phiên bản viết code của Attribute VOP (VOP là dạng nối node). Cần hiểu ngôn ngữ VEX; code sai rất dễ cho kết quả sai mà không báo lỗi rõ ràng.",
+      "Code của bạn được chạy lặp lại cho từng phần tử theo Run Over: mỗi point, mỗi primitive, mỗi vertex, chỉ một lần (Detail), hoặc một số lần tùy ý (Numbers). Bên trong, thuộc tính được truy cập bằng dấu @: @P là vị trí, @Cd là màu, @ptnum là số thứ tự điểm. Ghi vào @ten_moi là tạo thuộc tính mới.",
+      "Đọc thuộc tính từ input khác bằng tiền tố @opinput1_ (ví dụ v@opinput1_P là vị trí điểm cùng số thứ tự trên input thứ hai), hoặc bằng các hàm như point(), nearpoint(), xyzdist().",
+      "Mẹo: bấm chuột giữa lên node để xem thông báo lỗi. Hàm ch(\"ten\") đọc tham số trên chính node — bấm nút bên phải ô code để tự tạo thanh trượt cho các ch() bạn đã viết. Wrangle không dùng biến cục bộ kiểu $F; biểu thức `...` và $F trong ô code luôn bị tính ở frame 1. Dùng @Frame, @Time, @TimeInc thay thế.",
+    ],
+    terms: [["VEX", "Ngôn ngữ lập trình của Houdini cho hình học và shader, cú pháp giống C."], ["@ binding", "Cách gọi thuộc tính trong code. Tiền tố kiểu: f@ số thực, i@ số nguyên, v@ vector, s@ chuỗi, p@ quaternion."], ["Run Over", "Code được lặp cho phần tử nào."], ["ch()", "Hàm đọc giá trị một tham số; tạo thanh trượt bằng nút bên cạnh ô code."]],
+    howto: [
+      { t: "Ví dụ: tô màu theo độ cao", steps: ["Đặt Run Over = Points.", "Gõ: @Cd = fit(@P.y, 0, 2, {0,0,1}, {1,0,0}); — điểm thấp màu xanh, điểm cao màu đỏ."] },
+      { t: "Tạo thanh trượt điều khiển code", steps: ["Viết code có ch(), ví dụ: @P.y += ch(\"amp\") * sin(@P.x * ch(\"freq\"));", "Bấm nút Create spare parameters bên phải ô VEXpression.", "Hai thanh trượt amp và freq xuất hiện bên dưới — kéo để thấy kết quả thay đổi."] },
+      { t: "Xóa điểm theo điều kiện", steps: ["Run Over = Points.", "Gõ: if (rand(@ptnum) < 0.3) removepoint(0, @ptnum); — xóa ngẫu nhiên khoảng 30% số điểm."] },
+    ],
+    groups: [
+      { t: "Code", params: {
+        "Group": "Chỉ chạy code trên phần tử thuộc nhóm này. Để trống là chạy trên tất cả.",
+        "Group Type": "Kiểu phần tử của nhóm: điểm, primitive, vertex hoặc tự đoán.",
+        "Run Over": "Code được lặp cho phần tử nào. Points / Primitives / Vertices: mỗi phần tử chạy một lần, thuộc tính của phần tử đó gắn sẵn vào biến @ để đọc và ghi. Detail (only once): chạy đúng một lần — dùng để tính tổng, tạo điểm mới, đặt thuộc tính chung. Numbers: chạy một số lần cố định không gắn với phần tử; khi đó các biến @ chỉ đọc được thuộc tính detail.",
+        "Number Count": "Khi Run Over = Numbers: số lần chạy. Trong mỗi lần, @numelem là tổng số lần và @elemnum là lần thứ mấy (từ 0 tới @numelem − 1).",
+        "Thread Job Size": "Khi Run Over = Numbers: số lần lặp gom vào một luồng. Lớn hơn hoặc bằng Number Count thì chạy tuần tự trên một luồng; bằng 1 thì mỗi lần một luồng; ở giữa thì chia thành từng gói chạy song song.",
+        "VEXpression": "Ô viết code VEX. Truy cập thuộc tính bằng @ten_thuoc_tinh. Ghi vào một thuộc tính chưa có là tạo mới (hãy ghi rõ kiểu, ví dụ f@mask).",
+        "Attributes to Create": "Chỉ cho phép tạo những thuộc tính có tên khớp mẫu này. Mặc định * cho phép tất cả; thay bằng danh sách tên để tránh vô tình tạo thuộc tính rác do gõ sai. Các biến có sẵn như vtxnum không tạo được và bị bỏ qua.",
+        "Enforce Prototypes": "Bắt buộc khai báo mọi biến @ trước khi dùng, ví dụ: int @ptnum; vector @Cd;. Tránh lỗi gõ nhầm tên (@cd thay vì @Cd) âm thầm tạo ra một thuộc tính mới vô nghĩa — hữu ích khi code dài.",
+        "Standard Variable Names Only": "Một số thuộc tính có ký tự đặc biệt như dấu hai chấm (thường gặp với USD). Bật: tên biến @ dừng tại ký tự lạ đầu tiên. Tắt: chấp nhận cả ký tự đó và tự mã hóa để code vẫn biên dịch được.",
+      } },
+      { t: "Ràng buộc (Bindings)", note: "Phần lớn thời gian để mặc định. Chỉ cần đụng tới khi muốn tên biến trong code khác tên thuộc tính, hoặc khi tối ưu hiệu năng.", params: {
+        "Autobind by Name": "Tự nối thuộc tính với biến có cùng tên. Kiểu được ghép tự động: thuộc tính số nguyên → int, số thực → float/vector/matrix tùy số thành phần, chuỗi → string. Tắt đi để tự khai báo ánh xạ tên ở các dòng bên dưới.",
+        "Attribute Name": "(Khi tắt Autobind) tên thuộc tính trên hình cần nối.",
+        "VEX Parameter": "(Khi tắt Autobind) tên biến trong code tương ứng với thuộc tính đó.",
+        "Autobind Groups by Name": "Tự nối mỗi nhóm với một biến số nguyên có tiền tố group_ (ví dụ nhóm top → @group_top, bằng 1 nếu phần tử thuộc nhóm).",
+        "Group Name": "(Khi tắt Autobind Groups) tên nhóm cần nối.",
+        "Evaluation Node Path": "Node làm gốc khi code gọi ch() với đường dẫn tương đối. Mặc định là chính wrangle; trong HDA thường đặt về gốc asset để ch() đọc tham số trên giao diện asset.",
+        "Export Parameters": "Mẫu tên biến được phép ghi ra (tạo/sửa thuộc tính). Dùng để chặn việc ghi đè một số thuộc tính dù code có ghi vào chúng — thuộc tính vẫn đọc được bình thường.",
+        "Update Normals If Displaced": "Khi chạy trên điểm, code sửa @P nhưng không sửa @N thì pháp tuyến cũ sẽ sai. Bật ô này để Houdini tự cập nhật pháp tuyến point và vertex.",
+        "Attribute to Match": "Thuộc tính (số nguyên hoặc chuỗi, thường là id hay name) dùng để ghép phần tử giữa input đầu và các input khác khi đọc bằng @opinput1_…. Nếu thuộc tính không có ở cả hai input, Houdini ghép theo số thứ tự phần tử.",
+        "Compute Results In Place": "Sửa thẳng trên hình đầu vào thay vì tạo một bản sao — nhanh và đỡ tốn bộ nhớ hơn. Điều kiện: code không được ghi vào thuộc tính mà nó cũng đọc từ input đầu tiên.",
+        "Output Selection Group": "Tên nhóm sẽ được dùng làm vùng chọn cho các công cụ dựng hình phía sau, khi bật cờ highlight của node.",
+        "VEX Precision": "Tính toán bằng số 32-bit hay 64-bit. 64-bit chính xác hơn, nhất là với phép biến đổi ở tọa độ rất lớn. Auto chọn theo độ chính xác ưa thích của hình đầu vào; thuộc tính mới tạo sẽ theo độ chính xác đang chạy. Đổi độ chính xác ưa thích bằng Attribute Cast.",
+      } },
+    ],
+  },
+
+  "sop/blast": {
+    overview: [
+      "Blast xóa phần hình bạn chọn: primitive, điểm, cạnh hoặc breakpoint của NURBS. Nó được thiết kế cho việc chọn trực tiếp trên viewport rồi xóa; còn Delete là công cụ mang tính procedural hơn (xóa theo hướng, theo vùng, theo biểu thức).",
+      "Cách dùng nhanh nhất: chọn phần tử trên viewport rồi nhấn phím Delete — Houdini tự tạo node Blast với nhóm chứa đúng các số thứ tự bạn đã chọn.",
+      "Lưu ý: nhóm chọn bằng tay là danh sách số thứ tự. Nếu topology phía trên thay đổi (đổi số chia, đổi hình), các số đó trỏ sang phần tử khác. Với hình còn thay đổi, nên tạo nhóm bằng quy tắc (Group by bounding, theo hướng pháp tuyến…) rồi gõ tên nhóm vào Blast.",
+      "Bật Delete Non Selected để đảo lại: giữ phần đã chọn và xóa phần còn lại — cách cô lập một bộ phận để làm việc riêng.",
+    ],
+    terms: [["Breakpoint", "Điểm nối giữa các đoạn trên đường/bề mặt NURBS."], ["Nhóm theo số thứ tự", "Nhóm lưu danh sách chỉ số như 0-5 12; dễ \"trượt\" khi topology đổi."]],
+    howto: [
+      { t: "Xóa mặt bằng tay", steps: ["Ở viewport, nhấn 4 (chọn primitive) rồi chọn các mặt.", "Nhấn Delete — node Blast được tạo với Group chứa các mặt vừa chọn."] },
+      { t: "Cô lập một phần để làm việc", steps: ["Chọn phần muốn giữ, nhấn Delete để có Blast.", "Bật Delete Non Selected."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Group": "Phần của hình sẽ bị xóa: tên nhóm hoặc danh sách số thứ tự. Bấm mũi tên bên cạnh để chọn lại trên viewport.",
+        "Group Type": "Kiểu nhóm, quyết định cái gì bị xóa. Guess from Group: tự suy ra theo nội dung nhóm. Breakpoints: xóa điểm ảnh hưởng tới các breakpoint NURBS trong nhóm. Edges: xóa các điểm thuộc cạnh trong nhóm (nên cũng mất các mặt dùng điểm đó). Points: xóa điểm — mọi polygon dùng điểm đó cũng mất theo. Primitives: chỉ xóa primitive, điểm dùng chung với mặt khác vẫn giữ.",
+        "Recompute Normals": "Xóa bớt hình có thể làm pháp tuyến trên phần còn lại không còn đúng (ví dụ mép vừa hở). Bật để tính lại pháp tuyến point cho phù hợp với kết quả.",
+        "Delete Non Selected": "Đảo vùng chọn: giữ phần được chọn, xóa mọi thứ còn lại. Không áp dụng cho nhóm breakpoint.",
+        "Fill Simple Holes": "Vá các lỗ hoàn chỉnh xuất hiện sau khi xóa điểm (lỗ có viền khép kín), rồi dọn các polygon suy biến sinh ra trong lúc xóa. Chỉ hoạt động khi xóa bằng nhóm điểm.",
+        "Delete Unused Groups": "Xóa luôn những nhóm trở nên rỗng sau khi xóa điểm/primitive, cho danh sách nhóm gọn gàng.",
+      } },
+    ],
+  },
+
+  "sop/normal": {
+    overview: [
+      "Normal tính vector pháp tuyến (thuộc tính N) cho bề mặt — hướng vuông góc với mặt tại mỗi chỗ. Pháp tuyến quyết định bề mặt trông mượt hay có cạnh sắc khi render, và cũng là hướng mà nhiều node dùng để đẩy, đặt, xoay vật (Peak, Copy to Points…).",
+      "Node này tính chính xác hơn các node cũ là Facet và Vertex, và tính được cả pháp tuyến vertex cho polygon soup (với điều kiện soup được tạo khi tắt Merge Identical Vertices).",
+      "Ý tưởng cốt lõi là Cusp Angle: ở mỗi cạnh, nếu hai mặt kề nhau gần phẳng (góc lệch nhỏ hơn ngưỡng) thì pháp tuyến được hòa chung để bề mặt trông mượt; nếu gập gắt hơn ngưỡng thì giữ riêng để thành cạnh sắc. Hộp có cạnh vuông 90° → sắc; quả cầu nhiều mặt → mượt.",
+      "Muốn có cả cạnh sắc lẫn vùng mượt thì phải ghi pháp tuyến lên Vertices. Ghi lên Points thì mỗi điểm chỉ có một hướng duy nhất, nên mọi thứ đều mượt.",
+    ],
+    terms: [["Pháp tuyến (normal)", "Vector dài 1, vuông góc với bề mặt."], ["Point normal", "Mỗi điểm một hướng → bề mặt mượt hoàn toàn."], ["Vertex normal", "Mỗi góc của từng polygon một hướng → có thể vừa mượt vừa có cạnh sắc."], ["Cusp", "Tách pháp tuyến tại một cạnh để tạo cạnh sắc."]],
+    howto: [
+      { t: "Mô hình cứng có cạnh sắc, mặt cong mượt", steps: ["Add Normals to = Vertices.", "Cusp Angle khoảng 30–60°: cạnh gập gắt hơn sẽ sắc, mặt cong nhẹ vẫn mượt."] },
+      { t: "Làm giả vát mượt cho mô hình chỉ vát một đường", steps: ["Add Normals to = Points hoặc Vertices.", "Weighting Method = By Face Area — mặt lớn chiếm ưu thế nên dải vát hẹp trông như được bo tròn."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Group": "Phần hình cần tạo hoặc sửa pháp tuyến (nhóm điểm, vertex, primitive hoặc cạnh — tự mở rộng cho khớp Add Normals to). Lưu ý: nếu hình chưa có N, khi ghi lên Vertices node sẽ tính pháp tuyến mượt hoàn toàn cho toàn bộ trước rồi mới tính lại cho nhóm; ghi lên kiểu khác thì nhóm bị bỏ qua và mọi phần tử đều được tính.",
+        "Group Type": "Kiểu của nhóm. Guess from Group tự đoán; nếu mơ hồ thì coi là nhóm primitive.",
+        "overridenormal": "Ô tick bật Override Normal (đổi tên thuộc tính pháp tuyến ghi ra).",
+        "Override Normal": "Tên thuộc tính pháp tuyến cần tạo/sửa. Mặc định N; đổi tên khi muốn lưu một bộ pháp tuyến phụ (ví dụ N_smooth) mà không đè lên N.",
+        "Compute Normals": "Bật để tính pháp tuyến theo các tùy chọn bên dưới. Tắt nếu chỉ muốn chuẩn hóa hoặc đảo pháp tuyến có sẵn.",
+        "Add Normals to": "Ghi pháp tuyến lên đâu. Points: mỗi điểm lấy trung bình hướng của các góc polygon quanh nó, có trọng số theo góc nên chia tam giác không làm đổi kết quả — bề mặt mượt hoàn toàn. Vertices: mỗi góc polygon một hướng; các góc quanh cùng một điểm lệch nhau không quá Cusp Angle thì được hòa chung — vừa mượt vừa giữ cạnh sắc. Primitives: mỗi mặt một hướng (phẳng từng mặt). Detail: một hướng duy nhất cho cả hình, là trung bình pháp tuyến các mặt có trọng số theo diện tích.",
+        "Cusp Angle": "Ngưỡng góc (độ) khi ghi lên Vertices: các mặt quanh một điểm lệch nhau không quá góc này thì pháp tuyến được hòa chung (mượt); lệch nhiều hơn thì tách riêng (cạnh sắc). 0 = mọi cạnh đều sắc, 180 = mọi cạnh đều mượt.",
+        "Weighting Method": "Cách lấy trung bình khi hòa pháp tuyến. By Vertex Angle: chính xác và ổn định nhất, tránh lỗi do polygon rất hẹp, chia tam giác không làm đổi kết quả. Each Vertex Equally: nhanh hơn nhưng kém chính xác, giống cách Facet làm. By Face Area: như trên nhưng mặt càng lớn càng chiếm ưu thế — thường dùng để giả hiệu ứng vát bo tròn khi mô hình chỉ vát một dải phẳng.",
+        "Keep Original Normal Where Computed Normal Is Zero": "Những điểm đứng lẻ (không thuộc mặt nào) chỉ tính ra pháp tuyến bằng 0. Bật ô này để giữ nguyên N cũ trên những điểm đó thay vì xóa thành 0 — hữu ích khi N đang được dùng làm hướng cho điểm rải.",
+        "Make Normals Unit Length": "Chuẩn hóa pháp tuyến có sẵn về độ dài 1. Bị khóa khi bật Compute Normals vì pháp tuyến tính ra đã có độ dài 1.",
+        "Reverse Normals": "Đảo hướng pháp tuyến (nhân −1). Chỉ đảo vector N, không đảo thứ tự vertex của polygon — muốn lật mặt thật thì dùng Reverse.",
+      } },
+    ],
+  },
 };

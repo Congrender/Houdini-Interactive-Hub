@@ -32,6 +32,8 @@ export function paramHelp(key) {
   return m;
 }
 export const FULL_PARAM_NODES = Object.keys(PARAMS_FULL);
+export const BASE_NODE_KEYS = Object.keys({ ...N1, ...N2, ...N3, ...N4 });
+export const EXTRA_NODE_KEYS = Object.keys({ ...N5, ...N6, ...N7, ...N8 });
 export const GLOSSARY = [
   ["Procedural", "Mô tả cách tạo ra kết quả bằng chuỗi bước có tham số, thay vì sửa tay kết quả. Đổi bước đầu, mọi thứ phía sau tự cập nhật."],
   ["Node", "Một bước xử lý trong mạng; nhận dữ liệu từ input, trả kết quả ở output."],

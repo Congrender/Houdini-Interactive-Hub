@@ -5,7 +5,7 @@ import { NodeDemo } from "../components/Sandboxes.jsx";
 import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
-import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, NODE_DEEP, paramHelp, lessonById, guideById, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, NODE_DEEP, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, nodeSlug, nodeUrl, norm } from "../lib/content.js";
 
 const MAP = [
   { id: "obj", key: "OBJ", name: "Object – Cấp đối tượng", x: 60, y: 40, demo: "box", plain: "Thùng chứa ngoài cùng: giữ vị trí, xoay, tỉ lệ; bên trong là mạng SOP tạo hình dáng.", ex: "Geometry “ban_ghe” ở /obj; bấm I hoặc Enter để vào trong.", kids: ["obj/geo", "obj/cam", "obj/null"] },
@@ -65,8 +65,9 @@ export function Nodes() {
   const viCount = Object.keys(NODE_DOCS).length;
   return (
     <div className="space-y-10">
-      <PageHead eyebrow="Node" title="Hệ sinh thái node và danh mục đầy đủ" desc={`Bản đồ các loại mạng, rồi tra cứu ${nodes ? nodes.length.toLocaleString("vi-VN") : "hơn 4.700"} node của Houdini 22.0. ${viCount} node cốt lõi có trang giải thích tiếng Việt; mọi node đều có danh sách tham số.`} />
+      <PageHead eyebrow="Node" title="Hệ sinh thái node và danh mục đầy đủ" desc={`Bản đồ các loại mạng, rồi tra cứu ${nodes ? nodes.length.toLocaleString("vi-VN") : "hơn 4.700"} node của Houdini 22.0. ${viCount} node có trang giải thích tiếng Việt, ${Object.keys(NODE_DEEP).length} node đã có bài giải thích chuyên sâu; mọi node đều có danh sách tham số.`} />
       <NodeMap nodes={nodes} onCtx={id => { setCtx(id); setOnlyVi(false); document.getElementById("danh-muc").scrollIntoView({ behavior: "smooth" }); }} />
+      <DeepPlan nodes={nodes} />
       <section id="danh-muc" className="scroll-mt-24">
         <h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Library" className="w-5 h-5 text-hou" />Danh mục node</h2>
         {!nodes ? <Card className="p-6 text-sm text-mute">{cat.error ? "Không tải được dữ liệu (" + cat.error + ")." : "Đang tải danh mục… " + kb(cat.loaded)}</Card> : <>
@@ -80,12 +81,48 @@ export function Nodes() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-3">{list.slice(0, limit).map(r => { const k = r[0] + "/" + r[1], d = NODE_DOCS[k]; return (
             <a key={k} href={href.node(nodeSlug(k))} className="rounded-xl bg-card border border-line p-3 hover:border-hou flex gap-2.5">
               <span className="w-1.5 rounded-full shrink-0" style={{ background: (CONTEXTS[r[0]] || {}).color }} />
-              <span className="min-w-0"><span className="block text-sm font-semibold truncate">{r[2]} {r[5] && <span className="text-mute text-xs font-normal">v{r[5]}</span>}</span><span className="block text-xs text-mute line-clamp-2 mt-0.5">{d ? d.what : NODE_VI[k] || r[0] + "/" + r[1] + " · " + r[7].length + " tham số"}</span>{d && <span className="inline-block text-[10px] text-hou mt-1">Có trang giải thích</span>}</span>
+              <span className="min-w-0"><span className="block text-sm font-semibold truncate">{r[2]} {r[5] && <span className="text-mute text-xs font-normal">v{r[5]}</span>}</span><span className="block text-xs text-mute line-clamp-2 mt-0.5">{d ? d.what : NODE_VI[k] || r[0] + "/" + r[1] + " · " + r[7].length + " tham số"}</span>{d && <span className="inline-block text-[10px] text-hou mt-1">{NODE_DEEP[k] ? "Giải thích chuyên sâu" : "Có trang giải thích"}</span>}</span>
             </a>); })}</div>
           {list.length > limit && <button onClick={() => setLimit(l => l + 300)} className="mt-3 w-full min-h-[44px] rounded-xl border border-line text-sm text-hou">Hiện thêm ({(list.length - limit).toLocaleString("vi-VN")})</button>}
         </>}
       </section>
     </div>
+  );
+}
+
+
+// Kế hoạch & tiến độ viết giải thích chuyên sâu — số liệu tự tính từ nội dung hiện có.
+function DeepPlan({ nodes }) {
+  const [open, setOpen] = useState(false);
+  const deep = new Set(Object.keys(NODE_DEEP)); const core = new Set(FULL_PARAM_NODES);
+  const cnt = keys => keys.filter(k => deep.has(k)).length;
+  const p2 = BASE_NODE_KEYS.filter(k => !core.has(k));
+  const rest = nodes ? nodes.filter(r => !r[6] && !NODE_DOCS[r[0] + "/" + r[1]]).map(r => r[0] + "/" + r[1]) : [];
+  const phases = [
+    { t: "Giai đoạn 1 · 43 node cốt lõi", d: "Box, Transform, PolyExtrude, Copy to Points, Scatter, Wrangle, VDB, Heightfield… — node dùng hằng ngày.", done: cnt(FULL_PARAM_NODES), total: FULL_PARAM_NODES.length },
+    { t: "Giai đoạn 2 · Các node còn lại của bộ trang gốc", d: "Phần còn lại trong 236 trang đầu tiên: Vellum, Pyro, FLIP, RBD, KineFX, LOP, DOP, COP, TOP…", done: cnt(p2), total: p2.length },
+    { t: "Giai đoạn 3 · 433 trang node bổ sung", d: "Các trang thêm sau: nhóm, thuộc tính, đường cong, UV, VDB, terrain, POP, Karma, Copernicus, CHOP…", done: cnt(EXTRA_NODE_KEYS), total: EXTRA_NODE_KEYS.length },
+    { t: "Giai đoạn 4 · Node chưa có trang tiếng Việt", d: "Chọn lọc theo mức độ phổ biến trong danh mục; mỗi node làm thẳng bản chuyên sâu.", done: cnt(rest), total: rest.length || null },
+    { t: "Giai đoạn 5 · Rà soát bài học và Kiến thức", d: "Đồng bộ 28 bài học và 44 chủ đề Kiến thức theo cách giải thích mới, liên kết sang trang node chuyên sâu.", done: 0, total: null },
+  ];
+  const cur = phases.findIndex(p => !p.total || p.done < p.total);
+  const all = phases.slice(0, 3).reduce((a, p) => [a[0] + p.done, a[1] + p.total], [0, 0]);
+  return (
+    <Card className="p-4 sm:p-5">
+      <button type="button" onClick={() => setOpen(v => !v)} className="w-full flex items-center gap-3 text-left">
+        <Icon n="ListChecks" className="w-5 h-5 text-hou shrink-0" />
+        <div className="flex-1 min-w-0"><div className="font-bold">Kế hoạch giải thích chuyên sâu</div><div className="text-xs text-mute mt-0.5">Đang ở {phases[cur].t.split(" · ")[0].toLowerCase()} · {deep.size} node đã xong · giai đoạn 1–3: {all[0]}/{all[1]}</div></div>
+        <Icon n={open ? "ChevronUp" : "ChevronDown"} className="w-4 h-4 text-mute" />
+      </button>
+      {open && <div className="mt-4 space-y-3">{phases.map((p, i) => { const pct = p.total ? Math.round(p.done / p.total * 100) : 0; const st = p.total && p.done >= p.total ? "Xong" : i === cur ? "Đang làm" : "Chờ"; return (
+        <div key={i} className="rounded-xl border border-line px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-sm flex-1">{p.t}</span><span className={"text-[11px] px-2 py-0.5 rounded-full border " + (st === "Đang làm" ? "border-hou text-hou" : st === "Xong" ? "border-[#3FB950] text-[#3FB950]" : "border-line text-mute")}>{st}</span><span className="text-xs text-mute font-mono">{p.total ? p.done + "/" + p.total.toLocaleString("vi-VN") : "—"}</span></div>
+          <p className="text-xs text-mute mt-1">{p.d}</p>
+          {!!p.total && <div className="h-1.5 rounded-full bg-sunk mt-2 overflow-hidden"><div className="h-full bg-hou rounded-full" style={{ width: Math.max(pct, p.done ? 2 : 0) + "%" }} /></div>}
+        </div>); })}
+        <p className="text-xs text-mute">Đã xong: {[...deep].map(k => k.split("/")[1]).join(", ")}.</p>
+      </div>}
+    </Card>
   );
 }
 
@@ -140,7 +177,7 @@ export function NodeDetail({ slug }) {
           {tip && <div role="tooltip" onClick={() => setTip(null)} className="fixed z-50 max-w-[360px] text-[13px] leading-snug rounded-lg bg-[#1E1E22] text-[#EDEDED] border border-[#3A3A40] shadow-xl px-3 py-2 pointer-events-auto" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 368)), ...(tip.y + 200 > window.innerHeight ? { bottom: window.innerHeight - tip.top + 6 } : { top: tip.y + 6 }) }}>{tip.text}</div>}
           {!r[7].length ? <p className="text-sm text-mute">Không có tham số (node chỉ có input/output).</p> : <div className="space-y-4">{[...groups.entries()].map(([f, ps]) => (
             <div key={f}><div className="text-xs font-semibold text-hou mb-1.5">{f}</div><div className="divide-y divide-line border border-line rounded-xl overflow-hidden">{ps.map((p, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60">{helpOf(p) ? <span className="flex-1 min-w-[45%]"><button type="button" onMouseEnter={e => showTip(e, helpOf(p))} onMouseLeave={() => setTip(t => t && t.pin ? t : null)} onFocus={e => showTip(e, helpOf(p))} onBlur={() => setTip(null)} onClick={e => showTip(e, helpOf(p), true)} className="text-left underline decoration-dotted decoration-mute underline-offset-4 hover:text-hou hover:decoration-hou cursor-help">{p[0]}</button></span> : <span className="flex-1 min-w-[45%]">{p[0]}</span>}{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-fg2 max-w-full truncate" title={p[4]}>{p[4]}</span>}{inline && helpOf(p) && <p className="basis-full text-[13px] leading-snug text-fg2 pt-0.5">{helpOf(p)}</p>}</div>))}</div></div>))}</div>}
+              <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm bg-card/60">{helpOf(p) ? <span className="flex-1 min-w-[45%]"><button type="button" onMouseEnter={e => showTip(e, helpOf(p))} onMouseLeave={() => setTip(t => t && t.pin ? t : null)} onFocus={e => showTip(e, helpOf(p))} onBlur={() => setTip(null)} onClick={e => showTip(e, helpOf(p), true)} className="text-left underline decoration-dotted decoration-mute underline-offset-4 hover:text-hou hover:decoration-hou cursor-help">{p[0]}</button></span> : <span className="flex-1 min-w-[45%]">{p[0]}</span>}{p[1] && <code className={"font-mono text-xs max-w-full truncate " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p[3] && <span className="text-[10px] px-1.5 py-0.5 rounded bg-ink border border-line text-mute">{p[3]}</span>}{p[4] && <span className="font-mono text-xs text-fg2 max-w-full truncate" title={p[4]}>{p[4]}</span>}{inline && helpOf(p) && <p className="basis-full text-[13px] leading-snug text-mute pt-0.5">{helpOf(p)}</p>}</div>))}</div></div>))}</div>}
         </section>
       </article>
       <aside><div className="xl:sticky xl:top-24 space-y-4">
