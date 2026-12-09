@@ -4,6 +4,39 @@
 
 const PRE = "Chỉ dùng khi bật Transform Extruded Front. ";
 
+// Nhóm tham số dùng chung cho nhiều node (CHOP Common/Channel, COP Post Processing).
+const CHOP_COMMON = { t: "Common — thiết lập chung của CHOP", note: "Tab Common có ở hầu hết node CHOP.", params: {
+  "Scope": "Mẫu tên kênh mà node tác động (mặc định * — mọi kênh); kênh không khớp đi qua nguyên vẹn.",
+  "Sample Rate Match": "Khi các ngõ vào khác tốc độ mẫu: Resample At First Input's Rate, Resample At Maximum Rate (mặc định), Resample At Minimum Rate, Error If Rates Differ.",
+  "Units": "Đơn vị hiển thị và nhập các tham số thời gian: Frames, Samples hoặc Seconds.",
+  "Time Slice": "Chỉ tính một lát thời gian quanh frame hiện tại thay vì cả khoảng — nhanh hơn cho dữ liệu chạy trực tiếp (thiết bị, thời gian thực).",
+  "Unload": "Giải phóng dữ liệu kênh khỏi bộ nhớ sau khi dùng (tính lại khi cần).",
+  "Export Prefix": "Đường dẫn gốc dùng khi export kênh sang tham số (mặc định ../.. — hai cấp trên network CHOP).",
+  "Graph Color": "Màu vẽ kênh trong trình xem đồ thị.",
+  "Graph Color Step": "Mức đổi màu giữa các kênh liên tiếp trong đồ thị.",
+} };
+const CHOP_CHANNEL = { t: "Channel — kênh tạo ra", params: {
+  "Channel Name": "Tên kênh tạo ra (mặc định chan1). Có thể tạo nhiều kênh bằng mẫu như t[xyz] hay chan[1-4].",
+  "Channel Range": "Khoảng thời gian của kênh: Use Full Animation Range (trọn timeline), Use Current Frame (chỉ frame hiện tại), Use Start/End (theo Start và End).",
+  "Start": "Thời điểm bắt đầu kênh (khi dùng Start/End).",
+  "End": "Thời điểm kết thúc kênh.",
+  "Sample Rate": "Số mẫu mỗi giây (mặc định 24).",
+  "Extend Left": "Giá trị trước điểm đầu kênh: Hold (giữ giá trị đầu), Slope (kéo dài theo độ dốc), Cycle (lặp), Mirror (lặp phản chiếu), Default Value, Cycle with Offset (lặp và cộng dồn chênh lệch).",
+  "Extend Right": "Giá trị sau điểm cuối kênh — cùng các lựa chọn như Extend Left.",
+  "Default Value": "Giá trị dùng khi Extend là Default Value.",
+} };
+const COP_POST = { t: "Post Processing — hậu xử lý", note: "Các bước được áp đúng theo thứ tự liệt kê; mỗi bước có ô bật kèm giá trị.", params: {
+  "Fold": "Lấy giá trị tuyệt đối (−2 thành 2) — chỉ có tác dụng khi có giá trị âm.",
+  "Complement": "Đảo giá trị x thành 1 − x (đúng nghĩa với khoảng 0–1).",
+  "Bias": "Kéo vùng xám giữa (~0.5) về 0 hoặc về 1; 0.5 là không đổi.",
+  "Gain": "Gom vùng giữa lại và đẩy hai đầu ra xa; 0.5 là không đổi.",
+  "Gamma": "Gamma tổng thể: lớn hơn 1 làm tối, nhỏ hơn 1 làm sáng.",
+  "Contrast": "Nới rộng hoặc thu hẹp dải giá trị quanh 0.5 (khác Noise Contrast áp ngay trong hàm noise).",
+  "Clamp Minimum": "Bật và đặt cận dưới — giá trị nhỏ hơn bị kẹp lại.",
+  "Clamp Maximum": "Bật và đặt cận trên.",
+  "Clamp Maxmimum": "Bật kẹp cận trên (nhãn gốc viết sai chính tả).",
+} };
+
 export default {
   "sop/polyextrude": {
     overview: [
@@ -4175,6 +4208,256 @@ export default {
       "Global Seed": "Hạt ngẫu nhiên chung.",
       "Use Max Points": "Bật giới hạn an toàn số điểm.",
       "Max Points": "Giới hạn tối đa để tránh treo máy khi gõ nhầm; không dùng để đặt số điểm chính xác.",
+    } }],
+  },
+
+  "chop/math": {
+    overview: ["Math CHOP làm phép toán trên kênh: biến đổi từng kênh (đảo dấu, bình phương, căn…), gộp nhiều kênh trong một ngõ vào, hoặc gộp kênh của nhiều CHOP (cộng, nhân, trung bình, min/max…), rồi nhân-cộng và ánh xạ lại khoảng giá trị.", "Thứ tự xử lý: Channel Pre OP → Combine Channels → Combine CHOPs → Channel Post OP → Mult-Add (Pre-Add, Multiply, Post-Add) → Range (From Range → To Range).", "Dùng rất nhiều để: chỉnh biên độ chuyển động lấy từ CHOP khác, đổi khoảng 0–1 sang góc xoay, cộng hai nguồn noise, lấy độ dài vector từ ba kênh tx ty tz."],
+    terms: [["Channel / kênh", "Một dãy giá trị theo thời gian (như một đường animation)."], ["Sample", "Một mẫu giá trị tại một thời điểm."]],
+    howto: [{ t: "Đổi khoảng giá trị", steps: ["Nối kênh nguồn (ví dụ giá trị 0–1).", "Tab Range: From Range = 0, 1; To Range = 0, 360 để ra góc xoay."] }, { t: "Cộng hai nguồn chuyển động", steps: ["Nối hai CHOP vào Math.", "Combine CHOPs = Add, Match By = Channel Name để ghép kênh cùng tên."] }],
+    groups: [{ t: "OP — phép toán", params: {
+      "Channel Pre OP": "Phép toán một ngôi áp lên từng kênh trước: Off, Negate (đảo dấu), Positive (giá trị tuyệt đối), Root (căn bậc hai), Square (bình phương), Inverse (1/x).",
+      "Combine Channels": "Gộp mọi kênh trong mỗi ngõ vào thành một kênh: Off, Add, Subtract, Multiply, Divide, Average, Minimum, Maximum, Length (độ dài vector — ví dụ từ tx ty tz).",
+      "Combine CHOPs": "Gộp kênh tương ứng giữa nhiều CHOP nối vào: cùng các lựa chọn như Combine Channels.",
+      "Channel Post OP": "Phép toán một ngôi áp sau khi gộp: Off, Negate, Positive, Root, Square, Inverse.",
+      "Match By": "Ghép kênh giữa các ngõ vào theo Channel Number (thứ tự) hoặc Channel Name (tên).",
+      "Match Failure": "Khi không ghép được kênh: Error, Warning hoặc Ignore (mặc định).",
+      "Align": "Cách căn các ngõ vào có khoảng thời gian khác nhau: Extend to Min/Max (kéo dài tới khoảng hợp — mặc định), Stretch to Min/Max (co giãn), Shift to Minimum / Shift to Maximum (dịch), Shift to First Interval, Trim to First Interval, Stretch to First Interval (theo khoảng của ngõ vào đầu), Trim to Smallest Interval, Stretch to Smallest Interval (theo khoảng ngắn nhất).",
+    } }, { t: "Mult-Add và Range", params: {
+      "Pre-Add": "Cộng vào trước khi nhân.",
+      "Multiply": "Hệ số nhân (biên độ).",
+      "Post-Add": "Cộng vào sau khi nhân.",
+      "From Range": "Khoảng giá trị gốc (thấp, cao) cần ánh xạ.",
+      "To Range": "Khoảng giá trị đích; From Range được ánh xạ tuyến tính sang khoảng này.",
+    } }, CHOP_COMMON],
+  },
+
+  "chop/noise": {
+    overview: ["Noise CHOP tạo kênh nhiễu ngẫu nhiên mượt theo thời gian — rung máy quay, lắc lư, nhấp nháy đèn, chuyển động tự nhiên. Có thể tạo nhiều kênh cùng lúc (ví dụ t[xyz]) với dạng noise khác nhau cho mỗi kênh.", "Cách dùng phổ biến: tạo Noise CHOP, rồi export sang tham số (hoặc tham chiếu bằng chop()) — ví dụ rung camera bằng cách đưa vào rx, ry.", "Tab Transform cho phép coi các kênh như không gian 3D để dịch/xoay/co giãn trường noise; Constraints ép noise bắt đầu/kết thúc tại giá trị cho trước — tiện để vòng lặp hay nối vào animation."],
+    terms: [["Period", "Chu kỳ — khoảng thời gian giữa các biến thiên chính; lớn thì chậm."], ["Harmonics", "Các lớp noise tần số cao chồng thêm để có chi tiết."]],
+    howto: [{ t: "Rung camera", steps: ["Noise CHOP: Channel Name = r[xy], Period = 0.5, Amplitude = 2.", "Harmonics 2–3 cho rung chi tiết.", "Export hoặc dùng chop(\"../noise1/rx\") trong tham số xoay camera."] }],
+    groups: [{ t: "Noise", params: {
+      "Type": "Kiểu noise: Sparse (mượt, mặc định), Hermite (mượt, nội suy Hermite), Harmonic Summation (cộng các sóng sin hài), Brownian (chuyển động Brown — trôi ngẫu nhiên), Random (ngẫu nhiên từng mẫu, gắt), Alligator.",
+      "Seed": "Hạt ngẫu nhiên — đổi để ra mẫu noise khác; mỗi kênh tự lệch seed.",
+      "Period": "Chu kỳ biến thiên (theo Units) — lớn thì noise chậm và mượt.",
+      "Harmonics": "Số lớp noise chi tiết chồng thêm (0 là chỉ lớp gốc).",
+      "Harmonic Spread": "Tỉ lệ tần số giữa các lớp hài.",
+      "Roughness": "Biên độ tương đối của các lớp hài — cao thì gồ ghề hơn.",
+      "Exponent": "Lũy thừa áp lên kết quả, nhấn mạnh đỉnh hoặc làm phẳng.",
+      "Num of Integrals": "Với Brownian: số lần tích phân — nhiều thì trôi mượt hơn.",
+      "Amplitude": "Biên độ noise.",
+    } }, { t: "Transform — không gian noise", params: {
+      "Transform Order": "Thứ tự áp Scale, Rotate, Translate.",
+      "Rotate Order": "Thứ tự xoay quanh các trục.",
+      "Translate": "Dịch trường noise (dịch trục thời gian/không gian để có biến thể).",
+      "Rotate": "Xoay trường noise.",
+      "Scale": "Co giãn trường noise.",
+      "Pivot": "Tâm xoay và co giãn.",
+    } }, { t: "Constraints — ràng buộc", params: {
+      "Constraint": "Ép noise: None, Start Value (đúng giá trị ở đầu), End Value (ở cuối), Mean Value (giá trị trung bình), Start/End Values (cả hai đầu).",
+      "Starting Value": "Giá trị bắt buộc ở đầu kênh.",
+      "Ending Value": "Giá trị bắt buộc ở cuối kênh.",
+      "Mean Value": "Giá trị trung bình bắt buộc.",
+      "Normalize": "Chuẩn hóa biên độ để Amplitude phản ánh đúng biên độ thực tế.",
+    } }, CHOP_CHANNEL, CHOP_COMMON],
+  },
+
+  "chop/wave": {
+    overview: ["Wave CHOP tạo kênh dạng sóng lặp lại: sin, tam giác, vuông, xung, răng cưa (ramp), Gauss hoặc theo biểu thức. Dùng cho chuyển động tuần hoàn: lắc, nhấp nháy, nhịp đập, con lắc.", "Giá trị = Offset + Amplitude × sóng(thời gian/Period + Phase), có thể thêm Bias (lệch dạng sóng), Decay (tắt dần) và Ramp Slope (đi lên/xuống dần)."],
+    terms: [["Period", "Thời gian một chu kỳ sóng."], ["Phase", "Độ lệch pha — dịch sóng theo phần chu kỳ (0–1)."]],
+    howto: [{ t: "Con lắc tắt dần", steps: ["Type = Sine, Period = 2, Amplitude = 30.", "Decay Rate > 0 để biên độ giảm dần.", "Dùng kênh làm góc xoay rz."] }],
+    groups: [{ t: "Waveform — dạng sóng", params: {
+      "Type": "Dạng sóng: Constant, Sine, Gaussian (một nhịp hình chuông), Triangle, Ramp (răng cưa), Square, Pulse (xung đơn), Expression (theo biểu thức).",
+      "Period": "Chu kỳ sóng (theo Units).",
+      "Phase": "Độ lệch pha, tính bằng phần chu kỳ.",
+      "Bias": "Lệch dạng sóng về một phía (ví dụ sóng tam giác thành răng cưa, xung vuông rộng/hẹp).",
+      "Offset": "Cộng thêm vào giá trị sóng (nâng/hạ đường giữa).",
+      "Amplitude": "Biên độ sóng.",
+      "Decay Rate": "Tốc độ tắt dần biên độ theo thời gian (0 là không tắt).",
+      "Ramp Slope": "Cộng thêm một độ dốc tuyến tính theo thời gian.",
+      "Expression": "Biểu thức tạo sóng khi Type = Expression.",
+    } }, CHOP_CHANNEL, CHOP_COMMON],
+  },
+
+  "cop/blend": {
+    overview: ["Blend (Copernicus) trộn layer tiền cảnh (fg) lên layer hậu cảnh (bg) theo một chế độ hòa trộn giống Photoshop: Over, Add, Multiply, Screen, Overlay, Soft Light, Hue… Đây là node composite cơ bản nhất của COP.", "Space quyết định pixel nào của fg khớp với pixel nào của bg: theo ảnh, theo cửa sổ dữ liệu, theo pixel, hoặc theo camera 3D (World). Mask điều khiển mức trộn và kênh RGBA nào bị ảnh hưởng.", "Với layer có alpha, bật Alpha Compositing để áp quy tắc ghép alpha thay vì xử lý từng kênh độc lập."],
+    terms: [["fg / bg", "Layer tiền cảnh (đặt lên) và hậu cảnh (nền)."], ["Data window", "Vùng thực sự chứa dữ liệu của layer."], ["Display window", "Khung hiển thị chuẩn của ảnh."], ["Signature", "Kiểu layer (Mono, RGB, RGBA, UV, ID…)."]],
+    howto: [{ t: "Phủ texture bẩn lên màu", steps: ["bg = màu nền, fg = texture bẩn.", "Mode = Multiply, chỉnh Mask để giảm cường độ.", "Bật Alpha Compositing nếu fg là mono muốn nhân đều mọi kênh."] }],
+    groups: [{ t: "Thiết lập", params: {
+      "Signature": "Kiểu layer node nhận và xuất (mặc định auto — tự theo đầu vào).",
+      "Space": "Cách khớp pixel fg và bg: Image (theo tọa độ ảnh 2D, bỏ qua biến đổi 3D), Texture (kéo hai cửa sổ dữ liệu trùng khít), Pixel (theo display window ở không gian pixel — pixel cùng cỡ), World (chiếu fg qua camera của bg — giống viewport 3D; mặc định).",
+      "Border": "Cách lấy mẫu ngoài biên layer: Auto (theo thuộc tính của layer), Constant (trong suốt), Clamp (kéo dài mép), Mirror, Wrap (lặp), Clip.",
+      "Filter": "Bộ lọc lấy mẫu khi phải nội suy: Point, Bilinear, Box (mặc định), Bartlett, Catmull-Rom, Mitchell, B-spline.",
+      "Mask": "Mức trộn giá trị mới với giá trị gốc (1 = lấy hoàn toàn giá trị mới); có thể nối layer mask.",
+      "Channel Scope": "Các kênh R, G, B, A được áp hiệu ứng (nút bật/tắt từng kênh cạnh Mask).",
+    } }, { t: "Chế độ hòa trộn", params: {
+      "Mode": "Blend (thay bg bằng fg), Over (fg đè lên bg theo alpha), Under (fg nằm dưới bg), Add, Subtract, Multiply, Divide, Screen (cộng bão hòa — làm sáng), Hypot (độ dài vector hai giá trị), Difference (hiệu tuyệt đối), Exclusion (giống Difference nhưng tương phản thấp), Sharpen (tăng tương phản bg quanh giá trị fg), Maximum, Minimum, Overlay (Multiply hoặc Screen tùy bg dưới/trên 0.5), SoftLight (tương phản mềm), HardLight (Multiply/Screen tùy fg), Dodge (làm sáng), Burn (làm tối), Hue, Saturation, Luminosity, Color (thay thành phần tương ứng của bg bằng của fg).",
+      "Alpha Compositing": "Bật: áp quy tắc ghép alpha (layer mono được coi như đục alpha = 1, nhân đều mọi kênh). Tắt: mỗi kênh kể cả alpha xử lý độc lập.",
+      "Swap FG and BG": "Đổi vai trò fg và bg — dùng cho phép không giao hoán (Subtract, Divide, Over…).",
+      "Compare Lengths": "Với Maximum/Minimum: so độ dài vector thay vì so từng thành phần — giữ vector mạnh/yếu nhất.",
+      "Clip by Data Window": "Cắt sắc theo cửa sổ dữ liệu của fg — fg không lan ra ngoài vùng của nó.",
+      "Crop to Content": "Cắt layer kết quả về hợp của cửa sổ dữ liệu fg (đã biến đổi) và bg.",
+    } }],
+  },
+
+  "cop/file": {
+    overview: ["File (Copernicus) nạp ảnh, chuỗi ảnh hoặc video vào mạng COP — điểm khởi đầu để đọc texture, ảnh render, plate quay. Cũng có thể lấy ảnh từ một clone hoặc từ Live Render LOP.", "Mỗi file có thể chứa nhiều AOV (lớp như C, N, depth trong EXR). Bấm Add AOVs from File để node tự liệt kê các AOV và tạo một ngõ ra cho mỗi AOV, với kiểu kênh và độ chính xác riêng.", "Hỗ trợ token trong tên file: $F hoặc <F> cho số frame, <UDIM> cho ô UDIM, <LAYER> để nạp nhiều file cùng lúc (mỗi tên AOV thay vào <LAYER>)."],
+    terms: [["AOV", "Một lớp dữ liệu trong file ảnh (màu, normal, độ sâu…)."], ["UDIM", "Ô texture đánh số 1001, 1002…"], ["OCIO", "OpenColorIO — hệ quản lý không gian màu."]],
+    howto: [{ t: "Nạp EXR nhiều lớp", steps: ["File Name trỏ tới file .exr.", "Bấm Add AOVs from File để tạo ngõ ra cho từng AOV.", "Đặt Channel Type đúng (RGB cho màu, Mono cho depth, ID cho crypto/ID).", "Bật Raw cho dữ liệu không phải màu (normal, position)."] }],
+    groups: [{ t: "Nguồn", params: {
+      "Source": "Nguồn ảnh: File (từ đĩa), Clone (từ Clone Control Panel), Live Render (từ một Live Render LOP).",
+      "File Name": "Đường dẫn ảnh/chuỗi ảnh/video; hỗ trợ $F, <F>, <UDIM>, <LAYER>.",
+      "Clone Name": "Tên clone cần nạp khi Source = Clone.",
+      "Clone ID": "Mã phiên của clone (node tự điền).",
+      "Clone Menu": "Menu chọn clone có sẵn.",
+      "Live Render LOP": "Đường dẫn tới Live Render LOP khi Source = Live Render.",
+      "Start": "Bắt đầu phiên live render.",
+      "Stop": "Dừng phiên live render.",
+      "Reload Image": "Nạp lại ảnh từ đĩa.",
+    } }, { t: "Thời gian và UDIM", params: {
+      "Video Timing": "Cách tính số frame cho chuỗi <F> hoặc video: Start Frame (bắt đầu phát tại một frame) hoặc Frame Number (hiển thị đúng một frame — có thể viết biểu thức).",
+      "Video Start Frame": "Frame mà chuỗi/video bắt đầu phát.",
+      "Video Frame": "Frame của chuỗi/video được hiển thị (với Frame Number).",
+      "UDIM": "Bật và đặt số UDIM thay cho token <UDIM> (nếu không, dùng UDIM của ngữ cảnh).",
+    } }, { t: "Xử lý dữ liệu", params: {
+      "Border": "Cách xử lý ngoài biên: Default (theo thiết lập mạng COP), Constant (trong suốt), Clamp, Mirror, Wrap.",
+      "Missing Data": "Khi thiếu frame/AOV: Report Message (báo lỗi/cảnh báo) hoặc Use Color (thay bằng màu cố định).",
+      "Missing Color": "Màu thay thế cho dữ liệu thiếu.",
+      "Incoming Colorspace": "Cách hiểu màu: OpenColorIO (theo quy tắc OCIO) hoặc Raw (mọi AOV coi như dữ liệu thô).",
+      "Pre-multiplication": "Raw (giữ nguyên) hoặc Premultiply if Needed (nhân màu với alpha cho định dạng lưu chưa nhân như PNG, TGA).",
+      "Load Camera": "Đọc camera từ metadata của file (worldToCamera, worldToNDC) để đặt biến đổi và camera cho layer.",
+      "Display Window from Input": "Dùng display window của ngõ vào để pixel tương ứng 1:1 (texture 2k to gấp đôi 1k). Tắt thì mọi file được đóng khung cùng cỡ trong không gian ảnh.",
+    } }, { t: "AOV", params: {
+      "Add AOVs from File": "Tự đọc file và thêm các AOV mới tìm thấy (Ctrl+click để làm lại danh sách).",
+      "Enable": "Bật/tắt AOV này.",
+      "File AOV": "Tên AOV trong file (C là màu chính; nếu không có, nạp AOV đầu tiên).",
+      "Channel Type": "Kiểu kênh: Mono, UV, RGB, RGBA, ID (số nguyên).",
+      "Precision": "Độ chính xác: Default (32-bit hoặc theo mạng), File (theo file), 8-bit, 16-bit, 32-bit.",
+      "Raw": "Bật: nạp giá trị nguyên như trong file, không chuyển không gian màu (dùng cho normal, position, mask). Tắt: chuyển về không gian làm việc tuyến tính theo OCIO.",
+    } }],
+  },
+
+  "cop/fractalnoise": {
+    overview: ["Fractal Noise (Copernicus) tạo vân noise fractal 2D: cùng một hàm noise được lấy mẫu ở tần số tăng dần rồi cộng lại — ra mây, khói, vân đá, nhiễu TV, mask bẩn. Tọa độ lấy mẫu là tọa độ ảnh (dùng Fractal Noise 3D nếu muốn theo tọa độ thế giới).", "Thứ tự: hàm noise (Noise Type, Element Size) → các lớp fractal → Noise Contrast → Amplitude và Center → Post Processing.", "Mặc định noise lặp liền mạch (Tile Size) — tiện làm texture tileable. Bật 3D Noise + Animate để noise biến đổi theo thời gian, Loop Length để có vòng lặp liền."],
+    terms: [["Octave", "Một lớp noise; mỗi lớp tần số cao hơn lớp trước."], ["Lacunarity", "Hệ số tăng tần số giữa các lớp."], ["Tileable", "Lặp liền mạch khi ghép cạnh nhau."]],
+    howto: [{ t: "Mask bẩn tileable", steps: ["Noise Type = Perlin, Fractal Type = Terrain.", "Element Size 0.2–0.5, Max Octaves 6.", "Post Processing: bật Contrast và Clamp 0–1."] }],
+    groups: [{ t: "Kiểu layer", params: {
+      "Signature": "Kiểu layer xuất ra (Mono, RGB…).",
+      "Type Info": "Bật và đặt thông tin kiểu cho layer (None, Color, Position, Vector, Signed Normal, Offset Normal, Texture Coordinate, ID, Mask, SDF, Height) — giúp các node sau hiểu dữ liệu.",
+    } }, { t: "Range — khoảng giá trị", params: {
+      "Amplitude": "Nhân giá trị noise (trước khi cộng Center).",
+      "Center": "Tâm của khoảng giá trị ra (dịch giá trị).",
+      "Noise Contrast": "Tương phản áp trong hàm noise trước Amplitude/Center — làm vân gắt hơn mà không vượt 0–1.",
+    } }, { t: "Pattern — vân", params: {
+      "Noise Type": "Hàm noise gốc: Torus (simplex 4D trên xuyến — tuần hoàn tự nhiên, mặc định), Perlin, Worley Cellular F1 (tế bào), Worley Cellular F2-F1 (đường viền tế bào), White (Random) (mỗi ô một giá trị ngẫu nhiên), Alligator, Sparse Convolution (mượt hơn Perlin).",
+      "Per Component": "Mỗi kênh màu một noise riêng; tắt thì kết quả xám.",
+      "Metric": "Với Worley: cách đo khoảng cách — Euclidean (tròn), Manhattan (thoi), Chebyshev (vuông).",
+      "Jitter": "Với Worley: mức xê dịch ngẫu nhiên của điểm tế bào (trên 1 có thể lỗi).",
+      "Element Size": "Kích thước hạt noise theo tọa độ ảnh.",
+      "Element Size Type": "Chế độ Per-Component Controls để chỉnh tỉ lệ riêng từng trục.",
+      "Element Scale": "Tỉ lệ hạt theo X/Y (noise kéo dài).",
+      "Offset": "Dịch toàn bộ noise.",
+      "Tile Size": "Bật và đặt kích thước một ô lặp — noise lặp liền theo kích thước này (các tham số như Element Size, Lacunarity bị làm tròn để lặp được). Ảnh không vuông nên đặt theo tỉ lệ khung.",
+    } }, { t: "3D Noise — thời gian", params: {
+      "3D Noise": "Lấy noise trong không gian 3D: hai chiều là ảnh, chiều thứ ba điều khiển bằng các tham số dưới.",
+      "Animate": "Tự đưa thời gian vào chiều thứ ba — noise biến đổi theo thời gian.",
+      "Pulse Length": "Độ dài nhịp (giây) theo chiều thứ ba — nhỏ thì đổi nhanh.",
+      "Time Offset": "Cộng thêm vào thời gian.",
+      "Time Scale": "Nhân thời gian — lớn thì đổi nhanh.",
+      "Loop Length (sec)": "Bật và đặt số giây để noise lặp lại liền mạch.",
+    } }, { t: "Fractal", params: {
+      "Fractal Type": "Cách cộng các lớp: None, Sharp (mặc định), Dampened (dập bớt), Terrain (mượt kiểu địa hình), Hybrid Terrain (mượt nhưng sắc ở đỉnh — đá).",
+      "Max Octaves": "Số lớp tối đa.",
+      "Lacunarity": "Hệ số tăng tần số mỗi lớp (làm tròn thành số nguyên khi lặp tile).",
+      "Roughness": "Hệ số biên độ giữa các lớp — cao thì gồ ghề hơn.",
+      "Octave Offset": "Độ dịch của mỗi lớp (tránh các lớp trùng gốc).",
+    } }, COP_POST],
+  },
+
+  "cop/ramp": {
+    overview: ["Ramp (Copernicus) tạo ảnh dải màu chuyển (gradient) theo đường ramp: ngang, dọc, tỏa tròn hoặc đồng tâm. Dùng làm mask chuyển, nền gradient, hay ánh xạ giá trị.", "Có thể lặp nhiều chu kỳ, dịch pha, và chọn cách đặt: theo khung hiển thị (có tâm và góc xoay) hoặc theo hai điểm đầu–cuối."],
+    terms: [["Gradient", "Dải chuyển giá trị/màu."]],
+    howto: [{ t: "Mask chuyển dọc", steps: ["Signature = Mono, Type = Vertical.", "Chỉnh ramp: đen ở dưới, trắng ở trên.", "Dùng làm Mask cho Blend."] }],
+    groups: [{ t: "Ramp", params: {
+      "Signature": "Mono (ramp đơn sắc) hoặc RGB (ramp màu).",
+      "Type": "Hướng ramp: Horizontal, Vertical, Radial (theo góc quanh tâm), Concentric (vòng tròn đồng tâm).",
+      "Number of Cycles": "Số lần ramp lặp trên khung.",
+      "Phase": "Dịch pha ramp.",
+      "Outside Range": "Ngoài khoảng 0–1: Clamp at End (giữ giá trị đầu/cuối), Repeat (lặp), Mirror (lặp phản chiếu).",
+      "Size Method": "Framed to Display (theo khung hiển thị, dùng Center và Rotation) hoặc Two Points (từ Start Position tới End Position).",
+      "Center": "Tâm ramp (Framed to Display).",
+      "Rotation": "Góc xoay ramp.",
+      "Start Position": "Điểm đầu ramp (Two Points).",
+      "End Position": "Điểm cuối ramp.",
+      "Ramp": "Đường ramp màu (RGB) hoặc đơn sắc (Mono) quyết định giá trị dọc dải.",
+    } }],
+  },
+
+  "cop/remap": {
+    overview: ["Remap (Copernicus) ánh xạ lại giá trị pixel: từ khoảng vào (Input Min–Max) sang khoảng ra (Output Min–Max), có thể uốn bằng ramp; hoặc tạo ngưỡng (threshold) để ra mask đen–trắng.", "Nút Compute Range tự đo giá trị nhỏ nhất/lớn nhất của ảnh để điền khoảng vào — tiện với dữ liệu như độ sâu, độ cao có khoảng lạ."],
+    terms: [["Threshold", "Ngưỡng — giá trị vượt ngưỡng thành 1, còn lại 0."]],
+    howto: [{ t: "Chuẩn hóa ảnh độ cao", steps: ["Operation = Remap, bấm Compute Range.", "Output Min/Max = 0, 1.", "Dùng Ramp để chỉnh đường cong tông."] }],
+    groups: [{ t: "Remap", params: {
+      "Signature": "Kiểu layer (auto — theo đầu vào).",
+      "Mask": "Mức trộn kết quả với giá trị gốc (và kênh áp dụng).",
+      "Channel Scope": "Các kênh R, G, B, A được áp.",
+      "Operation": "Remap (ánh xạ khoảng) hoặc Threshold (tạo ngưỡng).",
+      "Compute Range": "Đo min/max của ảnh và điền vào Input Min/Max.",
+      "Threshold When": "Điều kiện ra 1: Greater, Greater or Equal, Less, Less or Equal so với ngưỡng.",
+      "Threshold": "Giá trị ngưỡng.",
+      "Width": "Độ rộng vùng chuyển mềm quanh ngưỡng (0 là sắc).",
+      "Input Min": "Cận dưới khoảng vào.",
+      "Input Max": "Cận trên khoảng vào.",
+      "Output Min": "Giá trị ra ứng với Input Min.",
+      "Output Max": "Giá trị ra ứng với Input Max.",
+      "Outside Range": "Giá trị ngoài khoảng vào: Clamp at End, Repeat, Extend (ngoại suy tuyến tính).",
+      "Use Ramp": "Dùng ramp để uốn ánh xạ thay vì tuyến tính.",
+      "Ramp": "Đường cong ánh xạ (trục ngang: vị trí trong khoảng vào; dọc: vị trí trong khoảng ra).",
+    } }],
+  },
+
+  "cop/worleynoise": {
+    overview: ["Worley Noise (Copernicus) tạo vân tế bào (cellular) 2D: mỗi pixel nhận khoảng cách tới điểm tế bào gần nhất trên lưới có xê dịch ngẫu nhiên. Ra vân đá lát, vảy, bọt, da, vết nứt, đốm.", "Lưới có thể vuông hoặc lục giác; thước đo khoảng cách đổi hình tế bào (tròn, thoi, vuông). Round Border làm tròn đường biên giữa các tế bào. Mặc định lặp liền (Tile Size)."],
+    terms: [["Cell / tế bào", "Vùng gần một điểm hạt giống nhất."], ["Jitter", "Mức lệch ngẫu nhiên của điểm khỏi lưới đều."]],
+    howto: [{ t: "Vân đá lát", steps: ["Lattice Type = Hexagonal, Jitter 0.6.", "Round Border > 0 cho viền mềm.", "Post Processing: Complement để tâm sáng, Gamma để chỉnh độ dày khe."] }],
+    groups: [{ t: "Pattern", params: {
+      "Set Type Info": "Bật đặt thông tin kiểu cho layer.",
+      "Type Info": "Kiểu dữ liệu của layer (None, Color, Mask, Height, SDF…).",
+      "Element Size": "Kích thước tế bào theo tọa độ ảnh.",
+      "Element Size Type": "Chế độ Per-Component Controls cho kích thước.",
+      "Element Scale": "Tỉ lệ tế bào theo X/Y.",
+      "Jitter": "Mức xê dịch ngẫu nhiên điểm tế bào (0 là lưới đều; trên 1 có thể lỗi).",
+      "Jitter Type": "Chế độ Per-Component Controls cho jitter.",
+      "Jitter Scale": "Jitter riêng theo X/Y.",
+      "Lattice Type": "Grid (lưới vuông) hoặc Hexagonal (lưới đơn hình → tế bào lục giác).",
+      "Metric": "Thước đo khoảng cách: Euclidean (tròn), Manhattan (thoi), Chebyshev (vuông).",
+      "Round Border": "Làm mượt đường biên giữa các tế bào (chỉ với Euclidean).",
+      "Offset": "Dịch toàn bộ noise.",
+      "Do Tiling": "Bật lặp liền mạch.",
+      "Tile Size": "Kích thước ô lặp.",
+    } }, COP_POST],
+  },
+
+  "cop/rasterizesetup": {
+    overview: ["Rasterize Setup chuẩn bị hình học (SOP) trước khi Rasterize Geometry COP vẽ nó thành ảnh. Camera mặc định của layer là khối lập phương bán kính 1 tại gốc, nên cần căn và co giãn hình cho vừa.", "Node có thể trải hình ra không gian UV (để nướng texture theo UV), xoay sang Z-up để vẽ nhìn từ trên xuống, co hình vừa hộp đích, thêm normal và thuộc tính độ sâu chuẩn hóa."],
+    terms: [["Rasterize", "Vẽ hình học thành ảnh điểm."], ["Bake", "Nướng thuộc tính bề mặt thành texture."]],
+    howto: [{ t: "Nướng thuộc tính ra texture theo UV", steps: ["Space = UVs, UV Attribute = uv.", "Bật Flatten UV Z Values nếu uv là float3.", "Nối vào Rasterize Geometry COP để vẽ thuộc tính."] }],
+    groups: [{ t: "Không gian và căn chỉnh", params: {
+      "Space": "Position (giữ nguyên P) hoặc UVs (tách theo đường nối UV, chép uv vào P, ánh xạ 0–1 sang −1–1 của camera).",
+      "Orientation": "Y-Up (giữ nguyên) hoặc Z-Up (xoay cho trục Z cũ hướng lên — vẽ nhìn từ trên xuống).",
+      "Fit From": "Căn hình vào không gian camera: No Fitting, Bounding Box (theo hộp bao của hình), Reference Box (theo hộp tham chiếu cố định — ổn định khi hình animate).",
+      "Reference Size": "Kích thước hộp tham chiếu.",
+      "Reference Position": "Tâm hộp tham chiếu.",
+      "Target Position": "Tâm hộp đích.",
+      "Target Size": "Kích thước hộp đích (mặc định 2 = khối camera).",
+      "Scale to Fit": "Co giãn đều cho vừa hộp đích; tắt thì chỉ dịch.",
+      "Fit Depth": "Bật và đặt khoảng chiều sâu mà hình được ép vào (không ảnh hưởng hai trục kia).",
+    } }, { t: "Thuộc tính", params: {
+      "UV Attribute": "Thuộc tính uv (point hoặc vertex) để trải.",
+      "Add Normals If Needed": "Thêm normal nếu chưa có (Rasterize Geometry không tự tính).",
+      "Flatten UV Z Values": "Đặt thành phần Z của uv float3 về 0 — tránh lỗi khi Space = UVs.",
+      "Add Depth": "Bật và đặt tên thuộc tính độ sâu chuẩn hóa (1 gần camera, 0 xa nhất) — tiện làm mask.",
+      "Original Position": "Tên thuộc tính lưu vị trí gốc trước khi trải/căn (mặc định origP) — để vẽ vị trí thật.",
     } }],
   },
 };
