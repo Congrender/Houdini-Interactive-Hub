@@ -388,4 +388,326 @@ export default {
       } },
     ],
   },
+
+  "sop/box": {
+    overview: [
+      "Box tạo một hình hộp sáu mặt — từ khối lập phương đến hộp chữ nhật. Đây thường là điểm xuất phát cho dựng hình hard-surface: tòa nhà, đồ nội thất, khối thử nghiệm.",
+      "Box có một chức năng ẩn rất tiện: nối một hình bất kỳ vào input của nó, Box sẽ tự tạo hộp bao khít hình đó (giống node Bound). Dùng để đo kích thước, làm proxy va chạm, hoặc làm lồng điều khiển cho Lattice.",
+      "Primitive Type quyết định cấu trúc bên trong: Polygon chỉ có 6 mặt tứ giác (nhẹ nhất); Polygon Mesh chia mỗi mặt thành lưới ô nhỏ theo Axis Divisions (cần khi muốn biến dạng hay subdivide); các kiểu NURBS/Bezier tạo bề mặt cong toán học.",
+      "Lưu ý: Center và Rotate của Box biến đổi quanh tâm hộp, khác với Transform mặc định xoay quanh gốc tọa độ.",
+    ],
+    terms: [["Polygon Mesh", "Nhiều polygon nhỏ rời nhau tạo thành mặt hộp — sửa, xóa từng ô được."], ["Mesh primitive", "Một primitive duy nhất dạng lưới có UV tự nhiên, không tách rời được từng ô. Thường nên dùng Polygon Mesh thay vì Mesh."], ["Lattice", "Lồng điểm bao quanh vật dùng để biến dạng vật đó."]],
+    howto: [
+      { t: "Đặt hộp vào cảnh", steps: ["Bấm công cụ Box ở tab Create.", "Rê chuột vào viewport (giữ Alt để không bám mặt phẳng dựng).", "Click để đặt, hoặc nhấn Enter để đặt ở gốc tọa độ. Ctrl + click lên công cụ trên shelf cũng đặt ngay ở gốc."] },
+      { t: "Tạo hộp bao cho một vật", steps: ["Nối vật vào input của Box.", "Bật Oriented Bounding Box nếu muốn hộp xoay theo hướng của vật thay vì thẳng theo trục thế giới."] },
+    ],
+    groups: [
+      { t: "Cấu trúc", params: {
+        "Primitive Type": "Kiểu hình học tạo ra. Polygon: 6 mặt tứ giác. Polygon Mesh: mỗi mặt chia thành lưới polygon nhỏ theo Axis Divisions. Mesh: một primitive lưới duy nhất có UV sẵn nhưng không tách được (thường nên chọn Polygon Mesh). NURBS / Bezier: sáu mặt cong toán học. Points: chỉ có điểm, không có mặt. Primitive: lấp đầy bằng các khối lục diện (hexahedra) — như những khối lập phương có thể bóp méo tám góc.",
+        "Connectivity": "Cách nối điểm trên mỗi mặt (không dùng cho kiểu Polygon). Rows / Columns / Rows & Cols: chỉ tạo đường thẳng theo hàng, cột hoặc cả hai thay vì mặt. Triangles: chia mặt thành tam giác. Quadrilaterals: tứ giác (mặc định). Alternating Triangles: mỗi ô tứ giác chia đôi thành hai tam giác, đường chéo đổi hướng xen kẽ. Reverse Triangles: như trên nhưng mọi đường chéo cùng hướng. Kiểu tam giác/tứ giác bị bỏ qua với NURBS và Bezier.",
+        "Consolidate Corner Points": "Gộp các điểm trùng ở góc và cạnh để sáu mặt dính liền thành một khối kín. Tắt thì mỗi mặt có điểm riêng, có thể tách rời nhau.",
+      } },
+      { t: "Kích thước và vị trí", params: {
+        "Size": "Kích thước hộp theo X, Y, Z (mét).",
+        "Center": "Vị trí tâm hộp. Mẹo: đặt Center Y bằng nửa Size Y để đáy hộp nằm đúng trên mặt đất.",
+        "Rotate": "Xoay hộp quanh tâm của chính nó (độ).",
+        "Uniform Scale": "Hệ số thu phóng đều cả ba chiều, nhân với Size.",
+      } },
+      { t: "Chia ô", params: {
+        "Axis Divisions": "Số ô chia theo mỗi trục, khi Primitive Type là Polygon Mesh hoặc Mesh. Chia nhiều để sau đó biến dạng (Bend, Mountain) cho mượt.",
+        "Axis Orders": "Bậc của bề mặt theo mỗi trục khi là NURBS/Bezier — bậc cao thì bề mặt cong mượt hơn.",
+        "Use Divisions": "Bật để tạo lưới điểm bên trong hộp (dùng với kiểu Polygon, Points hoặc Primitive) — chủ yếu để làm lồng cho node Lattice.",
+        "Divisions": "Số điểm theo mỗi trục của lưới khi bật Use Divisions. Nếu chỉ muốn chia bề mặt mà không có điểm bên trong, dùng Axis Divisions với kiểu Polygon Mesh.",
+        "Enforcement Bars": "Khi bật Divisions với kiểu Polygon: thêm các đường chéo nối giữa các điểm của lưới, giúp lồng lattice cứng cáp hơn.",
+      } },
+      { t: "Hộp bao và pháp tuyến", params: {
+        "Oriented Bounding Box (points only)": "Chỉ dùng khi có hình nối vào input: tạo hộp bao xoay theo hướng của hình thay vì thẳng theo trục thế giới. Thuật toán dựa trên điểm nên không hoạt động với primitive cầu hay packed geometry — hãy Convert sang polygon trước.",
+        "Add Vertex Normals": "Thêm pháp tuyến vertex để mặt hộp phẳng và cạnh sắc rõ khi hiển thị/render (không bị loang mượt qua các góc).",
+      } },
+    ],
+  },
+
+  "sop/sphere": {
+    overview: [
+      "Sphere tạo hình cầu hoặc elip với nhiều kiểu hình học khác nhau. Mỗi kiểu có phân bố mặt khác nhau, nên chọn đúng kiểu quan trọng hơn bạn nghĩ.",
+      "Polygon (kiểu khối 20 mặt chia nhỏ) cho các tam giác đều nhau phủ khắp mặt cầu — hợp cho mô phỏng, scatter đều. Polygon Mesh xếp ô theo kinh tuyến/vĩ tuyến như quả địa cầu, có UV tự nhiên nhưng ô dồn dày ở hai cực. Primitive là hình cầu toán học siêu nhẹ, không có lưới (hợp làm vật va chạm hoặc hạt).",
+      "Nhập ba bán kính khác nhau sẽ được hình elip. Nếu nối một hình vào input, Sphere tự tính bán kính để bao quanh hình đó (cầu bao).",
+    ],
+    terms: [["Cực (pole)", "Hai điểm trên cùng và dưới cùng nơi các kinh tuyến hội tụ."], ["Rational / perfect", "Bề mặt NURBS có trọng số đặc biệt để tròn tuyệt đối về toán học."], ["Imperfect", "NURBS không có trọng số — gần tròn, nhẹ hơn, dễ chỉnh điểm hơn."]],
+    howto: [
+      { t: "Cầu đều để scatter hoặc mô phỏng", steps: ["Primitive Type = Polygon.", "Tăng Frequency đến khi đủ mịn (mỗi bậc tăng số tam giác nhanh)."] },
+      { t: "Cầu có UV để dán texture", steps: ["Primitive Type = Polygon Mesh.", "Chỉnh Rows/Columns; bật Triangular Poles để hai cực là tam giác sạch."] },
+    ],
+    groups: [
+      { t: "Cấu trúc", params: {
+        "Primitive Type": "Kiểu hình học: Primitive (cầu toán học, không có lưới, rất nhẹ), Polygon (tam giác đều từ khối 20 mặt chia nhỏ), Polygon Mesh (lưới kinh/vĩ tuyến), Mesh, NURBS, Bezier.",
+        "Connectivity": "Cách nối điểm với kiểu lưới. Rows / Columns / Rows & Cols: chỉ tạo đường (polygon hở) theo vĩ tuyến, kinh tuyến hoặc cả hai. Triangles: lưới tam giác. Quads: tứ giác. Alternating Triangles: tam giác có đường chéo đổi hướng xen kẽ.",
+      } },
+      { t: "Kích thước và vị trí", params: {
+        "Radius": "Bán kính theo X, Y, Z. Ba giá trị khác nhau tạo hình elip. Khi bạn kéo chuột tạo cầu trên viewport, bán kính X lấy theo khoảng kéo, còn Y và Z co giãn theo tỉ lệ với X.",
+        "Center": "Vị trí tâm cầu. Được cập nhật khi click/kéo trên viewport.",
+        "Rotate": "Xoay cầu quanh tâm.",
+        "Uniform Scale": "Thu phóng đều.",
+        "Orientation": "Trục mà hai cực của cầu thẳng hàng theo (X, Y hoặc Z). Quan trọng với kiểu lưới vì nó quyết định hướng của kinh tuyến và UV.",
+      } },
+      { t: "Độ mịn", params: {
+        "Frequency": "Mật độ tam giác của kiểu Polygon — cao thì tròn mịn hơn. Chỉ dùng cho kiểu Polygon.",
+        "Rows": "Số hàng (vĩ tuyến) của cầu lưới hoặc NURBS/Bezier không hoàn hảo. Hàng tương ứng hướng V. Càng nhiều hàng và cột cầu càng tròn; NURBS/Bezier cần ít nhất (bậc − 1) hàng.",
+        "Columns": "Số cột (kinh tuyến), tương ứng hướng U.",
+        "U Order": "Bậc spline theo hướng U của NURBS/Bezier, từ 2 (tuyến tính, gãy khúc) đến 11. Mặc định bậc 4 (bậc ba — cubic).",
+        "V Order": "Bậc spline theo hướng V.",
+        "Imperfect": "Tạo NURBS/Bezier không có trọng số (non-rational). Cầu hoàn hảo tròn tuyệt đối nhưng có cấu trúc điểm cố định, nặng hơn và khó chỉnh điểm. Trong dựng hình, cầu không hoàn hảo thường là lựa chọn tốt hơn — chỉ tắt ô này khi thật sự cần độ tròn tuyệt đối.",
+      } },
+      { t: "Cực và hộp bao", params: {
+        "Unique Points per Pole": "Với cầu lưới: mỗi kinh tuyến có điểm riêng tại cực (nhiều điểm chồng nhau). Tắt (mặc định) thì các điểm đó được gộp thành một điểm chung.",
+        "Accurate Bounds": "Khi dùng Sphere để tạo cầu bao cho hình ở input: tính cầu bao chính xác hơn (chậm hơn).",
+        "Triangular Poles": "Với cầu Polygon Mesh: các ô ở hai cực thực chất là tứ giác bị suy biến (hai điểm trùng nhau). Bật để biến chúng thành tam giác sạch.",
+      } },
+    ],
+  },
+
+  "sop/grid": {
+    overview: [
+      "Grid tạo một mặt phẳng hình chữ nhật chia thành lưới hàng × cột. Nó là nền tảng cho rất nhiều thứ: mặt đất, mặt nước, tấm vải cho Vellum, nền để scatter, hoặc lưới điểm để copy vật lên.",
+      "Mặt phẳng có thể là polygon, lưới, NURBS/Bezier, chỉ các đường kẻ (polygon hở), hoặc chỉ có điểm.",
+      "Số Rows và Columns là số điểm theo mỗi chiều, không phải số ô: 10 × 10 điểm cho ra 9 × 9 ô.",
+    ],
+    terms: [["Rows / Columns", "Số điểm theo mỗi chiều của lưới."], ["Orientation", "Mặt phẳng chứa lưới: ZX là nằm ngang (mặt đất), XY là đứng quay mặt về camera mặc định."]],
+    howto: [
+      { t: "Tấm vải cho Vellum", steps: ["Grid với Rows/Columns khoảng 50–100 để đủ chi tiết.", "Connectivity = Triangles hoặc Alternating Triangles giúp vải gấp nếp tự nhiên hơn tứ giác."] },
+      { t: "Lưới điểm để copy vật", steps: ["Primitive Type = Points.", "Nối vào input 2 của Copy to Points."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Primitive Type": "Kiểu hình học. Polygon, Polygon Mesh, Mesh, NURBS, Bezier tạo mặt; Points chỉ tạo điểm rời ở đúng các vị trí lẽ ra là đỉnh lưới.",
+        "Connectivity": "Chỉ dùng cho polygon và lưới. Rows / Columns / Rows & Cols: chỉ tạo đường kẻ ngang, dọc hoặc cả hai (polygon hở). Triangles: tam giác. Quads: tứ giác (mặc định). Alternating Triangles: mỗi ô chia đôi thành hai tam giác, đường chéo đổi hướng xen kẽ. Reverse Triangles: đường chéo cùng một hướng.",
+        "Orientation": "Mặt phẳng chứa lưới: ZX (nằm ngang), XY hoặc YZ (đứng).",
+        "Size": "Chiều rộng và chiều dài của lưới (mét).",
+        "Center": "Vị trí tâm lưới.",
+        "Rotate": "Xoay lưới quanh tâm.",
+        "Rows": "Số hàng điểm.",
+        "Columns": "Số cột điểm.",
+        "U Order": "Bậc bề mặt NURBS/Bezier theo hướng U.",
+        "V Order": "Bậc bề mặt NURBS/Bezier theo hướng V.",
+        "End-point interpolate in U": "Kéo bề mặt NURBS chạm tới tận các điểm điều khiển ở hai đầu theo hướng U (nếu tắt, bề mặt hụt vào bên trong).",
+        "End-point interpolate in V": "Như trên, theo hướng V.",
+      } },
+    ],
+  },
+
+  "sop/tube": {
+    overview: [
+      "Tube tạo hình ống, trụ, nón hoặc chóp — mở hoặc có nắp hai đầu. Đặt bán kính một đầu bằng 0 để có hình nón; giảm Columns xuống 3 hoặc 4 để có lăng trụ tam giác hay khối vuông, kết hợp bán kính đỉnh 0 để thành kim tự tháp.",
+      "Radius gồm hai giá trị: bán kính đáy và bán kính đỉnh. Radius Scale nhân chung cả hai.",
+    ],
+    terms: [["End caps / nắp", "Mặt đóng hai đầu ống."], ["Columns", "Số cạnh quanh chu vi ống."]],
+    howto: [
+      { t: "Tạo hình nón", steps: ["Đặt một trong hai giá trị Radius bằng 0.", "Bật End Caps nếu cần đáy kín."] },
+      { t: "Cột trụ hard-surface có cạnh sắc", steps: ["Primitive Type = Polygon, bật End Caps.", "Bật Add Vertex Normals để mép nắp sắc khi render."] },
+    ],
+    groups: [
+      { t: "Cấu trúc", params: {
+        "Primitive Type": "Kiểu hình học tạo ra: Primitive (ống toán học nhẹ), Polygon, Polygon Mesh, Mesh, NURBS, Bezier…",
+        "Connectivity": "Cách nối điểm trên thân ống: hàng, cột, tam giác, tứ giác…",
+        "Orientation": "Trục dọc chính của ống: X, Y hoặc Z.",
+        "End Caps": "Đóng hai đầu ống bằng nắp.",
+        "Consolidate Corner Points": "Cho nắp dùng chung điểm với thân ống để khối liền mạch. Chỉ có khi bật End Caps và kiểu là Polygon hoặc Polygon Soup.",
+        "Add Vertex Normals": "Thêm pháp tuyến vertex để mép giữa nắp và thân sắc rõ.",
+      } },
+      { t: "Kích thước", params: {
+        "Center": "Vị trí tâm ống so với gốc của đối tượng.",
+        "Rotate": "Xoay ống quanh tâm.",
+        "Radius": "Bán kính đáy và đỉnh. Khác nhau thì thành ống côn; một giá trị bằng 0 thì thành nón.",
+        "Radius Scale": "Hệ số nhân chung cho cả hai bán kính.",
+        "Height": "Chiều cao ống.",
+      } },
+      { t: "Độ mịn", params: {
+        "Rows": "Số vòng chia dọc thân ống — cần nhiều khi muốn uốn cong ống sau đó.",
+        "Columns": "Số cạnh quanh chu vi: 3 = lăng trụ tam giác, 4 = khối vuông, càng nhiều càng tròn.",
+        "U Order": "Bậc NURBS/Bezier theo hướng U.",
+        "V Order": "Bậc NURBS/Bezier theo hướng V.",
+        "Imperfect": "Tạo bề mặt xấp xỉ bằng điểm không có trọng số — nhẹ và dễ chỉnh hơn bản tròn tuyệt đối.",
+      } },
+    ],
+  },
+
+  "sop/attribcreate": {
+    overview: [
+      "Attribute Create thêm thuộc tính mới hoặc sửa thuộc tính có sẵn mà không cần viết code. Thuộc tính có thể là số thực, số nguyên, vector, chuỗi, hoặc mảng.",
+      "Điều cần nắm là Type Qualifier: nó cho Houdini biết một vector mang ý nghĩa gì — vị trí, hướng, pháp tuyến, màu, quaternion. Nhờ đó khi bạn Transform hình, vận tốc được xoay theo, pháp tuyến được biến đổi đúng, còn màu thì giữ nguyên.",
+      "Một node có thể tạo nhiều thuộc tính (bấm dấu + để thêm dòng). Lưu ý: các dòng đều đọc từ hình đầu vào, nên dòng sau không thể dùng giá trị của dòng trước.",
+      "Với phần tử ngoài Group, thuộc tính vẫn được tạo nhưng nhận giá trị Default; phần tử trong nhóm nhận giá trị Value.",
+      "Node này hỗ trợ biến cục bộ HScript ($PT, $TX, $CEX…) trong ô Value. Ngày nay phần lớn người dùng viết một dòng trong Attribute Wrangle thay thế, nhưng Attribute Create vẫn hữu ích khi cần đặt đúng Type Qualifier hoặc tạo thuộc tính rỗng cho chắc.",
+    ],
+    terms: [["Class", "Cấp lưu thuộc tính: point, vertex, primitive hoặc detail (toàn hình)."], ["Type Qualifier", "Ý nghĩa của thuộc tính số, quyết định cách nó bị biến đổi."], ["Biến cục bộ", "Biến kiểu $TÊN dùng trong biểu thức HScript, ví dụ $PT là số điểm hiện tại."]],
+    howto: [
+      { t: "Tạo mask mặc định 0, riêng một nhóm bằng 1", steps: ["Name = mask, Class = Point, Type = Float.", "Gõ tên nhóm vào Group.", "Default = 0, Value = 1."] },
+      { t: "Tạo vector vận tốc biến đổi đúng khi xoay hình", steps: ["Name = v, Type = Float, Size = 3.", "Type Qualifier = Vector (hoặc để Guess from Name — tên v được tự hiểu là vector)."] },
+    ],
+    groups: [
+      { t: "Chung", params: {
+        "Group": "Chỉ phần tử trong nhóm này được ghi giá trị Value; phần tử khác nhận Default.",
+        "Group Type": "Kiểu phần tử của nhóm.",
+        "Encode Invalid Attribute Names": "Nếu tên chứa ký tự không hợp lệ (tên hợp lệ chỉ gồm chữ, số, dấu gạch dưới và không bắt đầu bằng số): bật thì mã hóa tên để giữ nguyên thông tin, lấy lại tên gốc bằng hàm decode(); tắt (mặc định) thì báo cảnh báo và thay ký tự lạ bằng dấu gạch dưới. Hữu ích khi đặt tên theo mã asset có ký tự đặc biệt.",
+        "Enable": "Bật/tắt riêng dòng thuộc tính này.",
+      } },
+      { t: "Định nghĩa thuộc tính", params: {
+        "Name": "Tên thuộc tính, ví dụ mask, pscale, Cd.",
+        "Existing Name": "Cách xử lý khi thuộc tính cùng tên đã tồn tại mà định nghĩa khác: báo lỗi và giữ nguyên; báo cảnh báo và chỉ ghi đè giá trị; thay thế hoàn toàn bằng định nghĩa mới; hoặc dùng kiểu, kích thước, độ chính xác \"tốt hơn\" giữa hai bên (số thực tốt hơn số nguyên; chuỗi và số không tương thích nên định nghĩa mới thắng).",
+        "Create Variable Mapping": "Tạo biến cục bộ HScript cho thuộc tính này để dùng trong biểu thức ở các node cũ.",
+        "Local Variable": "Tên biến cục bộ. Để trống thì lấy tên thuộc tính viết hoa. Thêm hậu tố để lấy từng thành phần: X/Y/Z với vector, 1/2/3… với float nhiều thành phần (đánh số từ 1). Ví dụ thuộc tính vector abc cho $ABCX, $ABCY, $ABCZ.",
+        "Class": "Lưu ở cấp nào: Point, Vertex, Primitive hay Detail.",
+        "Save to Info Block": "Với thuộc tính detail: ghi giá trị vào phần đầu file .bgeo để đọc nhanh mà không cần nạp cả file (File SOP chế độ Info Load hoặc lệnh gstat).",
+        "Type": "Float, Integer, String hoặc Dictionary, có thể là mảng. Mục Vector chỉ để tương thích ngược — tương đương Float + qualifier Vector. Với mảng: mỗi phần tử có số lượng giá trị tùy ý, không đặt được Default/Value, và Size là số thành phần mỗi phần tử mảng (Size 3 = mảng vector).",
+        "Type Qualifier": "Ý nghĩa của thuộc tính float, quyết định cách nó bị biến đổi. Guess from Name: tên N → Normal, Cd → Color, v hoặc up → Vector, còn lại None. None: không xử lý đặc biệt. Position: biến đổi như một vị trí. Vector: chỉ xoay/thu phóng, không dịch. Normal: biến đổi theo quy tắc pháp tuyến. Color: màu, không bị biến đổi. Quaternion / Transform Matrix: biến đổi như phép xoay/ma trận. Texture Coordinate: tọa độ UV — hiện trong menu UV của viewport UV, nhiều node xử lý đường nối đặc biệt.",
+        "Precision": "Độ chính xác lưu trữ (16/32/64-bit). Xem Attribute Cast để biết thêm.",
+        "Size": "Số thành phần: 1 cho số đơn, 3 cho vector, 4 cho quaternion hay màu có alpha.",
+        "Default": "Giá trị mặc định — phần tử ngoài Group nhận giá trị này.",
+      } },
+      { t: "Giá trị", params: {
+        "Write Values": "Tắt nếu chỉ muốn đảm bảo thuộc tính tồn tại mà không ghi đè giá trị đang có.",
+        "Allow Local Vars": "Tắt để không dùng biến cục bộ trong ô Value — nhanh hơn chút với hình rất nhỏ.",
+        "Value": "Giá trị số ghi lên phần tử trong nhóm; có thể là biểu thức HScript, ví dụ $PT * 0.1.",
+        "String": "Giá trị khi Type là String.",
+      } },
+    ],
+  },
+
+  "sop/attribpromote": {
+    overview: [
+      "Attribute Promote chuyển một thuộc tính từ cấp này sang cấp khác: point → primitive, primitive → point, point → detail, vertex → point…",
+      "Khi chuyển, thường nhiều phần tử nguồn ứng với một phần tử đích (một polygon có nhiều điểm), nên bạn phải chọn cách gộp: trung bình, lớn nhất, nhỏ nhất, tổng, phần tử đầu… Ví dụ: tính chiều cao trung bình mỗi mảnh, hoặc tìm điểm cao nhất của cả hình bằng cách promote lên detail với Maximum.",
+      "Vector được gộp riêng từng thành phần. Với thuộc tính chuỗi dạng index: Average thành trung vị, Sum thành nối chuỗi, các phép số học khác quay về First Match.",
+      "Phân biệt: Attribute Promote đổi cấp trong cùng một hình (một input). Muốn lấy thuộc tính từ hình khác thì dùng Attribute Transfer (theo vị trí gần) hoặc Attribute Copy (cùng topology).",
+    ],
+    terms: [["Promote / demote", "Chuyển lên cấp cao hơn (point → detail) hoặc xuống cấp thấp hơn."], ["Piece", "Nhóm phần tử có cùng giá trị một thuộc tính, ví dụ cùng name."]],
+    howto: [
+      { t: "Mỗi mảnh vỡ một màu trung bình", steps: ["Original Name = Cd, Original Class = Point, New Class = Primitive.", "Bật Use Piece Attribute với name, Promotion Method = Average."] },
+      { t: "Lấy độ cao lớn nhất của cả hình", steps: ["Tạo thuộc tính height = @P.y trên điểm.", "Promote height từ Point lên Detail với Maximum.", "Bật Output Index Attribute để biết điểm nào cao nhất."] },
+    ],
+    groups: [
+      { t: "Tham số", params: {
+        "Original Name": "Tên thuộc tính cần chuyển, ví dụ Cd. Có thể là mẫu hoặc danh sách cách nhau dấu cách như * hoặc Cd pscale.",
+        "Original Class": "Cấp hiện tại của thuộc tính: point, primitive, detail hoặc vertex.",
+        "New Class": "Cấp đích. Phải khác Original Class, trừ khi dùng Piece Attribute (nếu không node chỉ báo cảnh báo và không làm gì).",
+        "Use Piece Attribute": "Bật để gộp theo từng mảnh thay vì theo từng phần tử đích.",
+        "Piece Attribute": "Thuộc tính số nguyên hoặc chuỗi ở cấp đích dùng để chia mảnh: các phần tử có cùng giá trị thuộc một mảnh. Promotion Method tính trên mọi phần tử nguồn của mảnh và ghi kết quả cho tất cả phần tử của mảnh. Mỗi phần tử nguồn chỉ được tính một lần dù được nhiều phần tử đích tham chiếu, và được xếp theo số thứ tự (nên First Match lấy phần tử có số nhỏ nhất). Ở chế độ này cấp nguồn có thể trùng cấp đích — ví dụ tính trung bình thuộc tính trên từng mảnh.",
+        "Promotion Method": "Cách gộp nhiều giá trị thành một. Maximum / Minimum: lớn nhất / nhỏ nhất. Average: trung bình cộng. Mode: giá trị xuất hiện nhiều nhất (nếu hòa thì lấy giá trị nhỏ hơn). Median: giá trị ở giữa (số chẵn phần tử thì lấy giá trị lớn hơn trong hai giá trị giữa). Sum: tổng. Sum of Squares: tổng các bình phương. Root Mean Square: căn bậc hai của trung bình các bình phương. First Match / Last Match: giá trị đầu tiên / cuối cùng (với point → primitive là điểm của vertex đầu / cuối). Array of All: tạo thuộc tính mảng chứa tất cả giá trị. Unique Values: như Array of All nhưng bỏ trùng lặp.",
+        "Output Index Attribute": "Bật để ghi lại phần tử nguồn nào đã cho ra giá trị (chỉ với Minimum, Maximum, First Match, Last Match, Mode).",
+        "Index Attribute": "Tên thuộc tính chứa số thứ tự đó — ví dụ promote lên detail với Maximum sẽ ghi số của điểm có giá trị lớn nhất.",
+        "Change New Name": "Tắt thì thuộc tính mới giữ nguyên tên gốc; bật để đặt tên khác.",
+        "New Name": "Tên mới. Nếu Original Name là mẫu, tên mới cũng phải là mẫu tương ứng — ví dụ mẫu instance* với tên mới my*instance biến instancepoint thành mypointinstance.",
+        "Delete Original": "Xóa thuộc tính gốc sau khi chuyển. Lưu ý một số trường hợp (như vertex → point cùng tên) luôn xóa thuộc tính gốc; muốn giữ thì đặt tên mới.",
+      } },
+    ],
+  },
+
+  "sop/attribtransfer": {
+    overview: [
+      "Attribute Transfer chép thuộc tính từ hình ở input 2 (nguồn) sang hình ở input 1 (đích) dựa trên khoảng cách: mỗi phần tử đích lấy giá trị từ các phần tử nguồn ở gần nó. Vì dựa trên vị trí nên hai hình có topology khác hẳn nhau vẫn chép được.",
+      "Cách nội suy theo cấp: point lấy theo khoảng cách giữa điểm đích và điểm nguồn; primitive lấy theo khoảng cách giữa tâm các primitive; vertex được chiếu lên vị trí gần nhất trên bề mặt nguồn rồi nội suy; detail chỉ đơn giản được chép sang.",
+      "Ứng dụng phổ biến: tô màu/mask lên vật khi một vật khác chạm vào, chép pháp tuyến từ mesh mượt sang mesh thô, hiệu ứng lan theo vật di chuyển. Mẹo: nối cùng một hình vào cả hai input để làm mờ (blur) thuộc tính trên bề mặt.",
+      "Nếu hai hình cùng topology, Attribute Copy nhanh hơn nhiều. Nếu chỉ đổi cấp thuộc tính trong cùng một hình, dùng Attribute Promote.",
+    ],
+    terms: [["Kernel", "Hàm trọng số theo khoảng cách: nguồn càng gần càng ảnh hưởng nhiều."], ["Nearest neighbor", "Lấy đúng giá trị của phần tử gần nhất, không trộn."]],
+    howto: [
+      { t: "Cú pháp danh sách thuộc tính", steps: ["Để trống hoặc * : chép tất cả thuộc tính có thể.", "Thêm ^ trước tên để loại trừ, ví dụ * ^N.", "Nếu tên đầu tiên có ^, mọi thuộc tính không liệt kê đều được chép (trừ cái bị loại); nếu không có ^, chỉ chép đúng những cái được liệt kê."] },
+      { t: "Mask lan khi vật chạm vào", steps: ["Trên vật tác động, tạo @Cd = {1,0,0}.", "Nối bề mặt đích vào input 1, vật tác động vào input 2, chỉ chép Cd.", "Chỉnh Distance Threshold và Blend Width cho vùng chuyển mềm."] },
+    ],
+    groups: [
+      { t: "Nhóm", params: {
+        "Source Group": "Chỉ lấy giá trị từ phần này của hình nguồn (input 2).",
+        "Source Group Type": "Kiểu phần tử của Source Group.",
+        "Destination Group": "Chỉ ghi giá trị lên phần này của hình đích (input 1).",
+        "Destination Group Type": "Kiểu phần tử của Destination Group.",
+      } },
+      { t: "Thuộc tính", params: {
+        "Enable Detail": "Bật chép thuộc tính detail.",
+        "Detail": "Danh sách thuộc tính detail của nguồn cần chép.",
+        "Enable Primitives": "Bật chép thuộc tính primitive.",
+        "Primitives": "Danh sách thuộc tính primitive cần chép.",
+        "Enable Points": "Bật chép thuộc tính point.",
+        "Points": "Danh sách thuộc tính point cần chép (theo cú pháp *, ^ ở hướng dẫn trên).",
+        "Enable Vertices": "Bật chép thuộc tính vertex.",
+        "Vertices": "Danh sách thuộc tính vertex cần chép.",
+        "Copy Local Variables": "Chép cả các biến cục bộ gắn với thuộc tính được chép.",
+        "Allow P Attribute": "Cho phép mẫu trong Points khớp cả vị trí P (tức là kéo điểm đích về vị trí nguồn). Mặc định P bị bỏ qua dù khớp mẫu.",
+      } },
+      { t: "Điều kiện trộn (Conditions)", note: "Các tham số này quyết định giá trị nguồn được trộn và lọc thế nào trước khi ghi lên đích.", params: {
+        "Kernel Function": "Hàm trọng số theo khoảng cách (cùng họ với kernel của metaball): thường phần tử nguồn càng gần càng có trọng số lớn. Uniform Model trộn đều theo Uniform Bias.",
+        "Kernel Radius": "Bán kính suy giảm của kernel. Gần 0 thì giống lấy phần tử gần nhất; lớn dần thì các nguồn được trộn gần như đều nhau (mượt, nhòe hơn).",
+        "Max Sample Count": "Số phần tử nguồn tối đa được trộn cho mỗi phần tử đích. Bằng 1 là lấy đúng phần tử gần nhất.",
+        "threshold": "Ô tick bật Distance Threshold.",
+        "Distance Threshold": "Chỉ xét nguồn nằm trong khoảng cách này. Nếu không có nguồn nào trong phạm vi, giá trị đích giữ nguyên. Tắt đi thì không loại nguồn nào theo khoảng cách.",
+        "Blend Width": "Thêm một dải bên ngoài Distance Threshold nơi ảnh hưởng của nguồn giảm dần: giá trị nguồn được hòa với giá trị đích cũ theo kernel (dùng Blend Width làm bán kính). Ngoài Threshold + Blend Width thì đích giữ nguyên — đây là cách tạo rìa chuyển mềm.",
+        "Uniform Bias": "Khi Kernel Function là Uniform Model: hệ số trộn của nguồn; đích nhận 1 − Uniform Bias.",
+      } },
+    ],
+  },
+
+  "sop/fuse": {
+    overview: [
+      "Fuse bắt dính (snap) các điểm lại với nhau hoặc vào một lưới 3D, rồi tùy chọn gộp (fuse) chúng thành một điểm. Ứng dụng: hàn các mảnh mesh rời thành khối liền, dọn điểm trùng, làm tròn tọa độ cho game.",
+      "Phân biệt hai bước: snap chỉ dời điểm tới vị trí mới (vẫn là nhiều điểm chồng nhau); fuse là thay các điểm chồng nhau bằng một điểm duy nhất được tất cả vertex dùng chung — lúc đó mesh mới thật sự liền.",
+      "Điểm được chia vai: điểm truy vấn (query, bị dời) và điểm đích (target, được bám vào). Chỉ có một input thì cả hai vai cùng từ input đó; nối thêm input 2 thì input 1 là truy vấn, input 2 là đích (và không bị sửa).",
+      "Lưu ý: fuse nhiều đường thẳng nối đuôi nhau vẫn để lại nhiều primitive riêng. Muốn thành một đường duy nhất, thêm node Join với Only Connected.",
+    ],
+    terms: [["Snap", "Dời điểm tới vị trí đích."], ["Fuse / hàn", "Gộp các điểm trùng vị trí thành một điểm dùng chung."], ["Query / Target", "Điểm bị dời / điểm được bám vào."], ["Degenerate primitive", "Primitive suy biến, ví dụ polygon chỉ còn 2 đỉnh."]],
+    howto: [
+      { t: "Hàn điểm đã chọn (công cụ Fuse)", steps: ["Chọn các điểm cần gộp.", "Bấm công cụ Fuse ở tab Polygon.", "Chỉnh Snap Distance nếu còn điểm chưa gộp."] },
+      { t: "Chỉ dồn điểm về một chỗ mà không gộp (công cụ Snap)", steps: ["Chọn các điểm.", "Bấm công cụ Snap ở tab Polygon (Fuse với Fuse Snapped Points tắt)."] },
+      { t: "Hàn hai nửa đối xứng", steps: ["Đặt Target Group là các điểm ở đường nối của một nửa.", "Bật Modify Target để cả hai bên cùng dịch vào giữa."] },
+    ],
+    groups: [
+      { t: "Chung", params: {
+        "Group": "Điểm truy vấn — những điểm sẽ bị dời.",
+        "Target Group": "Khi bật: các điểm đích mà điểm truy vấn được bám vào. Khi tắt: nhóm truy vấn cũng là nhóm đích (và hoạt động như Modify Target bật). Có input 2 thì nhóm này thuộc input 2. Không dùng ở chế độ Grid.",
+        "Modify Target": "Tắt: điểm đích đứng yên và giá trị của nó được chép sang điểm truy vấn (bám vào hình có sẵn). Bật: cả hai bên đều bị sửa và giá trị được nội suy (ví dụ hàn hai nửa gương). Không áp dụng khi có input 2 vì hình đó không bị sửa.",
+        "Position Attribute": "Thuộc tính dùng làm vị trí để so khoảng cách (mặc định P). Có thể là point, vertex, primitive ở input 1; thêm detail ở input 2. Nếu ở input 1 đó không phải thuộc tính point thì không gộp được (chỉ điểm mới gộp được).",
+      } },
+      { t: "Bắt dính (Snap)", params: {
+        "Snap To": "Cách quyết định điểm bám vào đâu. Near Points: bám vào điểm đích trong Snap Distance. Grid: bám vào các mắt lưới 3D. Specified Points: bám vào điểm đích được chỉ định trong Target Points Attribute.",
+        "Using": "Với Near Points. Least Target Point Number: bám vào điểm đích có số thứ tự nhỏ nhất trong phạm vi — đảm bảo sau khi gộp không còn hai điểm nào nằm trong Snap Distance của nhau. Closest Target Point: bám vào điểm đích gần nhất — tốt hơn khi ghép các mảnh rời.",
+        "Use Snap Distance": "Bật giới hạn khoảng cách bắt dính.",
+        "Snap Distance": "Khoảng cách tối đa để hai điểm được bắt dính. Đặt nhỏ thôi (ví dụ 0.001) để không vô tình gộp điểm không liên quan.",
+        "Target Points Attribute": "Với Specified Points: thuộc tính số nguyên trên điểm truy vấn ghi số thứ tự phần tử đích cần bám vào. Chỉ bắt dính khi số đó tồn tại ở hình đích.",
+        "Target Class": "Cấp mà Target Points Attribute trỏ tới — nên trùng với cấp của thuộc tính vị trí trên hình đích.",
+        "Snap Positions": "Có thực sự dời điểm tới vị trí đích hay không.",
+        "Output Positions": "Cách tính vị trí khi nhiều điểm bắt dính vào nhau: Average Value (trung bình), Least / Greatest Point Number (vị trí của điểm có số nhỏ / lớn nhất), Maximum / Minimum Value, Mode, Median (theo từng thành phần), Sum, Sum of Squares, Root Mean Square, Weighted Average / Weighted Sum (theo Weight Attribute), Minimum / Maximum Weight (vị trí của điểm có trọng số nhỏ / lớn nhất).",
+        "Weight Attribute": "Thuộc tính trọng số (trên hình đích, cùng cấp với vị trí) dùng cho các chế độ có chữ Weight.",
+        "Radius Attribute": "Mỗi điểm có bán kính riêng: hai điểm được bắt dính nếu khoảng cách giữa hai quả cầu bán kính đó nằm trong Snap Distance.",
+        "Match Attribute": "Chỉ cho bắt dính những điểm thỏa điều kiện so sánh thuộc tính này (số thực, số nguyên hoặc chuỗi).",
+        "Match Condition": "Equal Attribute Values: phải bằng nhau — hàn bên trong từng mảnh, không hàn giữa các mảnh. Unequal Attribute Values: phải có ít nhất một điểm khác giá trị — hàn giữa các mảnh, không hàn bên trong mảnh.",
+        "Match Tolerance": "Mức chênh cho phép mà vẫn coi là bằng nhau, với Match Attribute số thực.",
+      } },
+      { t: "Lưới (Grid)", params: {
+        "Grid Type": "Cách định kích thước lưới: Grid Spacing (khoảng cách giữa các đường lưới), Grid Lines (số đường lưới trên mỗi đơn vị), Power of 2 Grid Lines (số đường lưới theo lũy thừa của 2).",
+        "Grid Spacing": "Số đơn vị giữa hai đường lưới.",
+        "Grid Lines": "Số đường lưới trên mỗi đơn vị.",
+        "Grid Power 2": "Như Grid Lines nhưng nhập số mũ của 2: 7 nghĩa là 128 đường, 9 là 512.",
+        "Grid Offset": "Độ lệch lưới so với gốc tọa độ, từ 0 đến 1.",
+        "Grid Rounding": "Hướng làm tròn: Nearest (mắt lưới gần nhất), Down (mắt lưới có mọi thành phần không lớn hơn vị trí điểm), Up (mọi thành phần không nhỏ hơn).",
+        "Use Grid Tolerance": "Bật giới hạn khoảng cách dời về lưới.",
+        "Grid Tolerance": "Khoảng dời tối đa — điểm xa lưới hơn mức này giữ nguyên.",
+      } },
+      { t: "Gộp điểm (Fuse)", params: {
+        "Fuse Snapped Points": "Thay các điểm đã bắt dính vào cùng một chỗ bằng một điểm duy nhất, nối với mọi vertex của các điểm cũ. Đây là bước làm mesh liền thật sự.",
+        "Keep Fused Points": "Giữ lại những điểm lẽ ra bị xóa sau khi gộp (thành điểm lẻ không còn vertex).",
+        "Remove Repeated Vertices and Degenerate Primitives": "Xóa các vertex liên tiếp trỏ cùng một điểm trong polygon/đường cong, rồi xóa primitive suy biến (polygon kín còn ≤ 2 đỉnh, đường cong còn ≤ 1 đỉnh).",
+        "Remove Unused Points from Degenerate Primitives": "Xóa các điểm không còn vertex nào sau khi primitive suy biến bị xóa.",
+        "Remove All Unused Points": "Xóa mọi điểm không còn vertex nối vào.",
+      } },
+      { t: "Thuộc tính và nhóm đầu ra", params: {
+        "Recompute Affected Normals": "Tính lại pháp tuyến của các polygon có dùng điểm đã gộp.",
+        "Create Snapped Points Group": "Bật tạo nhóm chứa các điểm đã bắt dính.",
+        "Snapped Points Group": "Tên nhóm điểm đã bắt dính vào điểm khác.",
+        "Create Snapped Destination Attribute": "Bật tạo thuộc tính ghi điểm đích.",
+        "Snapped Destination Attribute": "Tên thuộc tính point chứa số thứ tự điểm đã được bám vào, −1 nếu không bắt dính.",
+        "Output Values": "Cách tính giá trị thuộc tính mới cho điểm sau khi bắt dính (chỉ nội suy trên điểm đích, trừ khi bật Modify Target). Các lựa chọn giống Output Positions, thêm Concatenate (nối chuỗi/mảng, gộp dictionary, với số thì tạo thuộc tính mảng chứa mọi giá trị) và Concatenate in Weight Order (nối theo thứ tự trọng số tăng dần).",
+        "Point Attributes": "Các thuộc tính point được gộp theo Output Values sau khi hàn.",
+        "Group Propagation": "Cách quyết định điểm đã gộp thuộc nhóm nào: Least / Greatest Point Number (theo điểm có số nhỏ / lớn nhất), Union (thuộc nhóm nếu bất kỳ điểm nào thuộc), Intersect (chỉ khi tất cả đều thuộc), Most Common (khi hơn nửa số điểm thuộc).",
+        "Point Group Names": "Các nhóm điểm được cập nhật theo Group Propagation.",
+      } },
+    ],
+  },
 };
