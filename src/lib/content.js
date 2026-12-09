@@ -14,6 +14,8 @@ import N6 from "../content/nodes6.js";
 import N7 from "../content/nodes7.js";
 import N8 from "../content/nodes8.js";
 import PARAMS_FULL from "../content/params-full.js";
+import NODE_DEEP from "../content/node-deep.js";
+export { NODE_DEEP };
 import { ALL } from "../content/meta.js";
 export * from "../content/misc.js";
 export { ALL };
@@ -26,6 +28,7 @@ export function paramHelp(key) {
   const m = {};
   for (const [l, v] of (NODE_DOCS[key] || {}).params || []) m[l.trim().toLowerCase()] = v;
   for (const [l, v] of Object.entries(PARAMS_FULL[key] || {})) m[l.trim().toLowerCase()] = v;
+  for (const g of (NODE_DEEP[key] || {}).groups || []) for (const [l, v] of Object.entries(g.params)) m[l.trim().toLowerCase()] = v;
   return m;
 }
 export const FULL_PARAM_NODES = Object.keys(PARAMS_FULL);
