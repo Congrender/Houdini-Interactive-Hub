@@ -83974,4 +83974,697 @@ export default {
       "Mix": "Mức trộn."
     } }],
   },
+
+  "vop/mtlxover": {
+    overview: ["MaterialX Over: comp A trên B.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fg": "Lớp trên (foreground).",
+      "Bg": "Lớp dưới (background).",
+      "Mix": "Mức trộn."
+    } }],
+  },
+  "vop/mtlxoverlay": {
+    overview: ["MaterialX Overlay: hoà trộn overlay.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Fg": "Lớp trên (foreground).",
+      "Bg": "Lớp dưới (background).",
+      "Mix": "Mức trộn."
+    } }],
+  },
+  "vop/mtlxplus": {
+    overview: ["MaterialX Plus: hoà trộn cộng.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Fg": "Lớp trên (foreground).",
+      "Bg": "Lớp dưới (background).",
+      "Mix": "Mức trộn."
+    } }],
+  },
+  "vop/mtlxpremult": {
+    overview: ["MaterialX Premultiply: nhân màu với alpha.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxscreen": {
+    overview: ["MaterialX Screen: hoà trộn screen.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Fg": "Lớp trên (foreground).",
+      "Bg": "Lớp dưới (background).",
+      "Mix": "Mức trộn."
+    } }],
+  },
+  "vop/mtlxposition": {
+    overview: ["MaterialX Position: trả vị trí.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Space": "Không gian tính: local hay world (hoặc hệ màu)."
+    } }],
+  },
+  "vop/mtlxpower": {
+    overview: ["MaterialX Power: luỹ thừa.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input 1": "Giá trị vào thứ nhất.",
+      "Input 2": "Giá trị vào thứ hai."
+    } }],
+  },
+  "vop/mtlxsafepower": {
+    overview: ["MaterialX Safe Power: luỹ thừa an toàn với số âm.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input 1": "Giá trị vào thứ nhất.",
+      "Input 2": "Giá trị vào thứ hai."
+    } }],
+  },
+  "vop/mtlxreflect": {
+    overview: ["MaterialX Reflect: vector phản xạ.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào.",
+      "Normal": "Vector pháp tuyến."
+    } }],
+  },
+  "vop/mtlxrefract": {
+    overview: ["MaterialX Refract: vector khúc xạ.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ior": "Chiết suất.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Normal": "Vector pháp tuyến."
+    } }],
+  },
+  "vop/mtlxrgbtohsv": {
+    overview: ["MaterialX RGB to HSV.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxrotate2d": {
+    overview: ["MaterialX Rotate 2D: xoay vector 2D.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào.",
+      "Amount": "Lượng."
+    } }],
+  },
+  "vop/mtlxrotate3d": {
+    overview: ["MaterialX Rotate 3D: xoay vector 3D quanh trục.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Axis": "Trục xoay.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Amount": "Lượng."
+    } }],
+  },
+  "vop/mtlxroughness_anisotropy": {
+    overview: ["MaterialX Roughness Anisotropy: đổi nhám + dị hướng thành nhám hai trục.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Anisotropy": "Dị hướng tán xạ."
+    } }],
+  },
+  "vop/mtlxroughness_dual": {
+    overview: ["MaterialX Roughness Dual: tạo nhám hai trục.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave."
+    } }],
+  },
+  "vop/mtlxround": {
+    overview: ["MaterialX Round: làm tròn.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsign": {
+    overview: ["MaterialX Sign: dấu của số.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsin": {
+    overview: ["MaterialX Sine.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxtan": {
+    overview: ["MaterialX Tangent (hàm tan).", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsqrt": {
+    overview: ["MaterialX Square Root.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsmoothstep": {
+    overview: ["MaterialX Smooth Step: bước mượt giữa low và high.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Low": "Giá trị thấp.",
+      "High": "Giá trị cao."
+    } }],
+  },
+  "vop/mtlxsubtract": {
+    overview: ["MaterialX Subtract.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input 1": "Giá trị vào thứ nhất.",
+      "Input 2": "Giá trị vào thứ hai."
+    } }],
+  },
+  "vop/mtlxtangent": {
+    overview: ["MaterialX Tangent: trả vector tangent.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Space": "Không gian tính: local hay world (hoặc hệ màu).",
+      "Index": "Chỉ số."
+    } }],
+  },
+  "vop/mtlxtexcoord": {
+    overview: ["MaterialX Texture Coordinate: trả UV.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Index": "Chỉ số."
+    } }],
+  },
+  "vop/mtlxsheen_bsdf": {
+    overview: ["MaterialX Sheen BSDF: ánh vải.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Weight": "Trọng số.",
+      "Color": "Màu.",
+      "Normal": "Vector pháp tuyến.",
+      "Mode": "Chế độ."
+    } }],
+  },
+  "vop/mtlxsubsurface_bsdf": {
+    overview: ["MaterialX Subsurface BSDF: tán xạ dưới bề mặt.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Anisotropy": "Dị hướng tán xạ.",
+      "Weight": "Trọng số.",
+      "Color": "Màu.",
+      "Radius": "Bán kính.",
+      "Normal": "Vector pháp tuyến."
+    } }],
+  },
+  "vop/mtlxthin_film_bsdf": {
+    overview: ["MaterialX Thin Film BSDF: màng mỏng ngũ sắc.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ior": "Chiết suất.",
+      "Thickness": "Độ dày màng (nm)."
+    } }],
+  },
+  "vop/mtlxtiledcircles": {
+    overview: ["MaterialX Tiled Circles: lưới hình tròn.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Staggered": "Lệch hàng.",
+      "Texture Coord": "Toạ độ texture.",
+      "Uvtiling": "Số lần lặp theo UV.",
+      "Uvoffset": "Lệch UV.",
+      "Size": "Kích thước."
+    } }],
+  },
+  "vop/mtlxrec709_display_to_lin_rec709": {
+    overview: ["MaterialX Rec.709 Display to Linear Rec.709.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsrgb_displayp3_to_lin_rec709": {
+    overview: ["MaterialX sRGB Display P3 to Linear Rec.709.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsrgb_texture_to_lin_rec709": {
+    overview: ["MaterialX sRGB Texture to Linear Rec.709.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxseparate2": {
+    overview: ["MaterialX Separate 2: tách vector/màu thành thành phần.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxseparate3c": {
+    overview: ["MaterialX Separate 3: tách vector/màu thành thành phần.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxseparate3v": {
+    overview: ["MaterialX Separate 3: tách vector/màu thành thành phần.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxseparate4c": {
+    overview: ["MaterialX Separate 4: tách vector/màu thành thành phần.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxseparate4v": {
+    overview: ["MaterialX Separate 4: tách vector/màu thành thành phần.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxplace2d": {
+    overview: ["MaterialX Place 2D dời, xoay, scale UV quanh pivot.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Offset": "Độ dịch.",
+      "Rotate": "Góc xoay (độ).",
+      "Texture Coord": "Toạ độ texture.",
+      "Pivot": "Điểm xoay.",
+      "Operation Order": "Thứ tự áp dịch/xoay/scale UV."
+    } }],
+  },
+  "vop/mtlxpoint_light": {
+    overview: ["MaterialX Point Light: đèn điểm.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Decay Rate": "Tốc độ suy giảm.",
+      "Position": "Vị trí lấy mẫu.",
+      "Color": "Màu.",
+      "Intensity": "Cường độ."
+    } }],
+  },
+  "vop/mtlxspot_light": {
+    overview: ["MaterialX Spot Light: đèn spot.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Decay Rate": "Tốc độ suy giảm.",
+      "Inner Angle": "Góc trong.",
+      "Outer Angle": "Góc ngoài.",
+      "Position": "Vị trí lấy mẫu.",
+      "Direction": "Hướng.",
+      "Color": "Màu.",
+      "Intensity": "Cường độ."
+    } }],
+  },
+  "vop/mtlxramp": {
+    overview: ["MaterialX Ramp (Houdini): dải màu tới 10 mốc.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Interpolation": "Nội suy.",
+      "Num Intervals": "Số mốc dùng.",
+      "Texture Coord": "Toạ độ texture.",
+      "Type": "Kiểu.",
+      "Interval 1": "Vị trí mốc 1 trên ramp.",
+      "Color 1": "Màu tại mốc 1.",
+      "Interval 2": "Vị trí mốc 2 trên ramp.",
+      "Color 2": "Màu tại mốc 2.",
+      "Interval 3": "Vị trí mốc 3 trên ramp.",
+      "Color 3": "Màu tại mốc 3.",
+      "Interval 4": "Vị trí mốc 4 trên ramp.",
+      "Color 4": "Màu tại mốc 4.",
+      "Interval 5": "Vị trí mốc 5 trên ramp.",
+      "Color 5": "Màu tại mốc 5.",
+      "Interval 6": "Vị trí mốc 6 trên ramp.",
+      "Color 6": "Màu tại mốc 6.",
+      "Interval 7": "Vị trí mốc 7 trên ramp.",
+      "Color 7": "Màu tại mốc 7.",
+      "Interval 8": "Vị trí mốc 8 trên ramp.",
+      "Color 8": "Màu tại mốc 8.",
+      "Interval 9": "Vị trí mốc 9 trên ramp.",
+      "Color 9": "Màu tại mốc 9.",
+      "Interval 10": "Vị trí mốc 10 trên ramp.",
+      "Color 10": "Màu tại mốc 10."
+    } }],
+  },
+  "vop/mtlxramp4": {
+    overview: ["MaterialX Ramp 4 nội suy 4 góc.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Valuetl": "Góc trên trái.",
+      "Valuetr": "Góc trên phải.",
+      "Valuebl": "Góc dưới trái.",
+      "Valuebr": "Góc dưới phải.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Texture Coord": "Toạ độ texture."
+    } }],
+  },
+  "vop/mtlxramp_gradient": {
+    overview: ["MaterialX Ramp Gradient: một đoạn chuyển giữa hai mốc.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "X": "Vị trí.",
+      "Interpolation": "Nội suy.",
+      "Interval Num": "Chỉ số đoạn.",
+      "Num Intervals": "Số đoạn.",
+      "Interval 1": "Vị trí mốc 1 trên ramp.",
+      "Interval 2": "Vị trí mốc 2 trên ramp.",
+      "Color 1": "Màu tại mốc 1.",
+      "Color 2": "Màu tại mốc 2.",
+      "Prev Color": "Màu prev."
+    } }],
+  },
+  "vop/mtlxramplr": {
+    overview: ["MaterialX Ramp Left-Right: chuyển ngang.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Valuel": "Giá trị trái.",
+      "Valuer": "Giá trị phải.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Texture Coord": "Toạ độ texture."
+    } }],
+  },
+  "vop/mtlxramptb": {
+    overview: ["MaterialX Ramp Top-Bottom: chuyển dọc.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Valuet": "Giá trị trên.",
+      "Valueb": "Giá trị dưới.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Texture Coord": "Toạ độ texture."
+    } }],
+  },
+  "vop/mtlxrandomcolor": {
+    overview: ["MaterialX Random Color: màu ngẫu nhiên theo seed.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Hue Low": "Hue thấp.",
+      "Hue High": "Hue cao.",
+      "Saturation Low": "Bão hoà thấp.",
+      "Saturation High": "Bão hoà cao.",
+      "Brightness Low": "Độ sáng thấp.",
+      "Brightness High": "Độ sáng cao.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Seed": "Hạt giống ngẫu nhiên."
+    } }],
+  },
+  "vop/mtlxrandomfloat": {
+    overview: ["MaterialX Random Float: số ngẫu nhiên theo seed.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Minimum": "Nhỏ nhất.",
+      "Maximum": "Lớn nhất.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Seed": "Hạt giống ngẫu nhiên."
+    } }],
+  },
+  "vop/mtlxrange": {
+    overview: ["MaterialX Range: remap có gamma và kẹp.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Inlow": "Ngưỡng dưới vào.",
+      "Inhigh": "Ngưỡng trên vào.",
+      "Outlow": "Ngưỡng dưới ra.",
+      "Outhigh": "Ngưỡng trên ra.",
+      "Gamma": "Gamma.",
+      "Doclamp": "Kẹp kết quả.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxremap": {
+    overview: ["MaterialX Remap: ánh xạ khoảng giá trị.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Inlow": "Ngưỡng dưới vào.",
+      "Inhigh": "Ngưỡng trên vào.",
+      "Outlow": "Ngưỡng dưới ra.",
+      "Outhigh": "Ngưỡng trên ra.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxsaturate": {
+    overview: ["MaterialX Saturate chỉnh độ bão hoà.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Luma Coeffs": "Hệ số độ sáng.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Amount": "Lượng."
+    } }],
+  },
+  "vop/mtlxsplitlr": {
+    overview: ["MaterialX Split Left-Right: chia trái/phải tại một vị trí.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Left": "Giá trị trái.",
+      "Right": "Giá trị phải.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Center": "Tâm.",
+      "Texture Coord": "Toạ độ texture."
+    } }],
+  },
+  "vop/mtlxsplittb": {
+    overview: ["MaterialX Split Top-Bottom: chia trên/dưới.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Top": "Giá trị trên.",
+      "Bottom": "Giá trị dưới.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Center": "Tâm.",
+      "Texture Coord": "Toạ độ texture."
+    } }],
+  },
+  "vop/mtlxstandard_surface_to_gltf_pbr": {
+    overview: ["MaterialX Standard Surface to glTF PBR đổi tham số Standard Surface sang glTF.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Coat": "Lớp phủ.",
+      "Sheen": "Sheen.",
+      "Base Color": "Màu base.",
+      "Coat Roughness": "Nhám lớp phủ.",
+      "Transmission Color": "Màu transmission.",
+      "Emission Color": "Màu emission.",
+      "Base": "Trọng số base.",
+      "Metalness": "Độ kim loại.",
+      "Specular Anisotropy": "Dị hướng specular.",
+      "Specular Rotation": "Xoay dị hướng.",
+      "Specular Roughness": "Nhám specular.",
+      "Specular Ior": "Chiết suất specular.",
+      "Transmission": "Truyền qua.",
+      "Transmission Depth": "Độ sâu truyền qua.",
+      "Transmission Dispersion": "Tán sắc.",
+      "Sheen Roughness": "Nhám sheen.",
+      "Emission": "Phát sáng.",
+      "Thin Walled": "Thành mỏng.",
+      "Thin Film Thickness": "Độ dày màng mỏng.",
+      "Thin Film Ior": "Chiết suất màng mỏng.",
+      "Specular": "Phần phản xạ gương.",
+      "Specular Color": "Màu specular.",
+      "Sheen Color": "Màu sheen.",
+      "Coat Color": "Màu coat.",
+      "Normal": "Vector pháp tuyến.",
+      "Tangent": "Vector tangent.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+  "vop/mtlxstandard_surface_to_UsdPreviewSurface": {
+    overview: ["MaterialX Standard Surface to UsdPreviewSurface đổi sang UsdPreviewSurface.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Coat": "Lớp phủ.",
+      "Subsurface": "Tán xạ dưới bề mặt.",
+      "Base Color": "Màu base.",
+      "Coat Roughness": "Nhám lớp phủ.",
+      "Subsurface Color": "Màu subsurface.",
+      "Emission Color": "Màu emission.",
+      "Base": "Trọng số base.",
+      "Metalness": "Độ kim loại.",
+      "Specular Roughness": "Nhám specular.",
+      "Specular Ior": "Chiết suất specular.",
+      "Emission": "Phát sáng.",
+      "Specular": "Phần phản xạ gương.",
+      "Specular Color": "Màu specular.",
+      "Coat Color": "Màu coat.",
+      "Opacity": "Độ đục.",
+      "Normal": "Vector pháp tuyến."
+    } }],
+  },
+  "vop/mtlxsurface": {
+    overview: ["MaterialX Surface ghép BSDF + EDF thành surface shader.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Bsdf": "BSDF.",
+      "Edf": "EDF.",
+      "Thin Walled": "Thành mỏng.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+  "vop/mtlxsurface_unlit": {
+    overview: ["MaterialX Surface Unlit: bề mặt không chịu ánh sáng.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transmission Color": "Màu transmission.",
+      "Emission Color": "Màu emission.",
+      "Emission": "Màu phát.",
+      "Transmission": "Truyền qua.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+  "vop/mtlxsurfacematerial": {
+    overview: ["MaterialX Surface Material: vật liệu cuối gồm surface, mặt sau, displacement.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Surfaceshader": "Surface shader.",
+      "Backsurfaceshader": "Shader mặt sau.",
+      "Displacementshader": "Shader dời."
+    } }],
+  },
+  "vop/mtlxswitch": {
+    overview: ["MaterialX Switch chọn một trong các cổng vào.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Which": "Chỉ số cổng chọn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input 1": "Giá trị vào thứ nhất.",
+      "Input 2": "Giá trị vào thứ hai.",
+      "Input 3": "Giá trị vào thứ 3.",
+      "Input 4": "Giá trị vào thứ 4.",
+      "Input 5": "Giá trị vào thứ 5.",
+      "Input 6": "Giá trị vào thứ 6.",
+      "Input 7": "Giá trị vào thứ 7.",
+      "Input 8": "Giá trị vào thứ 8.",
+      "Input 9": "Giá trị vào thứ 9.",
+      "Input 10": "Giá trị vào thứ 10."
+    } }],
+  },
+  "vop/mtlxswizzle": {
+    overview: ["MaterialX Swizzle sắp lại thành phần (vd. \"zyx\").", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channels": "Chuỗi kênh.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/mtlxthin_surface": {
+    overview: ["MaterialX Thin Surface: bề mặt mỏng hai mặt khác nhau.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Front Bsdf": "BSDF mặt trước.",
+      "Front Edf": "EDF mặt trước.",
+      "Back Bsdf": "BSDF mặt sau.",
+      "Back Edf": "EDF mặt sau.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+
+  "vop/mtlxoutside": {
+    overview: ["MaterialX Outside: giữ giá trị bên ngoài mặt nạ.", "Node MaterialX chuẩn (mtlx), chạy được trong Karma và các renderer hỗ trợ MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Mask": "Mặt nạ."
+    } }],
+  },
 };
