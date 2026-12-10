@@ -17574,7 +17574,7 @@ export default {
     terms: [["Transition", "Chuyển trạng thái có pha trộn clip."]],
     howto: [{"t": "Đi sang chạy", "steps": ["Input State = walk, Output State = run.", "Group = nhóm được kích hoạt (trigger).", "Duration 0.3 giây."]}],
     groups: [{ t: "Tham số", note: "Menu cạnh nhiều tham số chọn thời điểm ghi giá trị: Set Initial (chỉ lúc tạo), Set Always (mọi bước — để animate), Set Never, Use Default.", params: {
-      "Use group": "Chỉ tác động lên nhóm hạt chỉ định.",
+      "Use Group": "Chỉ tác động lên nhóm hạt chỉ định.",
       "Use VEXpressions": "Bật đoạn VEX để chỉnh lực (tab chính) hoặc noise (tab Noise) theo từng hạt.",
       "Random Seed": "Hạt ngẫu nhiên.",
       "Group": "Agent được xét chuyển.",
@@ -17948,7 +17948,7 @@ export default {
     terms: [["Dynamic resize", "Hộp mô phỏng thay đổi kích thước theo nội dung."], ["Padding", "Khoảng đệm quanh nội dung."]],
     howto: [{"t": "Giới hạn hộp khói", "steps": ["Reference Field = density, Field Cutoff nhỏ.", "Clamp to Maximum Size = Manual, đặt Size.", "Padding đủ để khói không chạm biên."]}],
     groups: [{ t: "Tham số", note: "Menu cạnh nhiều tham số chọn thời điểm ghi giá trị: Set Initial (chỉ lúc tạo), Set Always (mọi bước — để animate), Set Never, Use Default.", params: {
-      "SOP Path": "Đường dẫn SOP khi nguồn là SOP.",
+      "Sop Path": "Đường dẫn SOP khi nguồn là SOP.",
       "Tracker Address": "Địa chỉ tracker khi mô phỏng phân tán.",
       "Tracker Port": "Cổng tracker.",
       "Job Name": "Tên job phân tán.",
