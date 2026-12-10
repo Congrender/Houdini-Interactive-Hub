@@ -149,7 +149,7 @@ export function NodeDetail({ slug }) {
         <header>
           <a href={href.nodes} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />Node · <span style={{ color: C.color }}>{C.label || r[0]}</span></a>
           <h1 className="text-[28px] sm:text-[38px] font-extrabold leading-[1.1] tracking-tight [overflow-wrap:anywhere]">{r[2]}</h1>
-          <div className="flex flex-wrap items-center gap-2 mt-3"><code className="font-mono text-sm text-mute">{key}</code>{r[5] && <Tag>Phiên bản {r[5]}</Tag>}{r[4] && <Tag>Có từ H{r[4]}</Tag>}{r[6] ? <Tag color="#E5484D">Bản cũ / deprecated</Tag> : null}</div>
+          <div className="flex flex-wrap items-center gap-2 mt-3"><code className="font-mono text-sm text-mute break-all">{key}</code>{r[5] && <Tag>Phiên bản {r[5]}</Tag>}{r[4] && <Tag>Có từ H{r[4]}</Tag>}{r[6] ? <Tag color="#E5484D">Bản cũ / deprecated</Tag> : null}</div>
           <div className="flex flex-wrap gap-2 mt-4">
             <button onClick={() => { try { navigator.clipboard.writeText(r[1].replace(/-[\d.]*$/, "")); setCopied(true); setTimeout(() => setCopied(false), 1200); } catch (e) {} }} className="min-h-[40px] px-3 rounded-xl border border-line text-sm flex items-center gap-1.5 hover:border-hou"><Icon n={copied ? "Check" : "Copy"} />{copied ? "Đã chép" : "Chép tên để gõ trong Tab menu"}</button>
             <a href={nodeUrl(key)} target="_blank" rel="noopener" className="min-h-[40px] px-3 rounded-xl border border-hou/50 text-hou text-sm flex items-center gap-1.5">Tài liệu gốc SideFX<Icon n="ExternalLink" className="w-3.5 h-3.5" /></a>
