@@ -78629,4 +78629,797 @@ export default {
       "Row 3 Column 3": "Phần tử hàng 3, cột 3."
     } }],
   },
+
+  "vop/floattomatx2": {
+    overview: ["Floats to Matrix2 ghép 4 số thành ma trận 2×2.", ""],
+    terms: [["Cổng vào", "fval11, fval12, fval21, fval22."], ["Cổng ra", "matx2."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fval11, fval12, fval21.", "Lấy kết quả ở cổng matx2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Row 1 Column 1": "Phần tử hàng 1, cột 1.",
+      "Row 1 Column 2": "Phần tử hàng 1, cột 2.",
+      "Row 2 Column 1": "Phần tử hàng 2, cột 1.",
+      "Row 2 Column 2": "Phần tử hàng 2, cột 2."
+    } }],
+  },
+  "vop/floattovec": {
+    overview: ["Floats to Vector ghép 3 số thành vector.", ""],
+    terms: [["Cổng vào", "fval1, fval2, fval3."], ["Cổng ra", "vec."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fval1, fval2, fval3.", "Lấy kết quả ở cổng vec."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Component 1": "Thành phần thứ 1.",
+      "Component 2": "Thành phần thứ 2.",
+      "Component 3": "Thành phần thứ 3."
+    } }],
+  },
+  "vop/floattovec2": {
+    overview: ["Floats to Vector2 ghép 2 số thành vector2.", ""],
+    terms: [["Cổng vào", "fval1, fval2."], ["Cổng ra", "vec2."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fval1, fval2.", "Lấy kết quả ở cổng vec2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Component 1": "Thành phần thứ 1.",
+      "Component 2": "Thành phần thứ 2."
+    } }],
+  },
+  "vop/floccus": {
+    overview: ["Floccus tạo noise mây vón cục kiểu floccus cho volume.", ""],
+    terms: [["Cổng vào", "P, coverage, elementsize, elementscale, offset, offsetv, densitycutoff, dowispydetails, wispynoisetype, wispystrength…."], ["Cổng ra", "noise."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, coverage, elementsize.", "Lấy kết quả ở cổng noise."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Offset": "Độ dịch.",
+      "Noise Type": "Loại noise gốc.",
+      "P": "Vị trí lấy mẫu.",
+      "Element Scale": "Tỉ lệ phần tử.",
+      "Density Cutoff": "Ngưỡng mật độ.",
+      "Wispy Details": "Chi tiết sợi mảnh.",
+      "Wispy Strength": "Độ mạnh sợi mảnh.",
+      "Add Worley Details": "Thêm chi tiết Worley.",
+      "Blend": "Trộn chi tiết.",
+      "Erosion": "Xói mòn rìa.",
+      "Lacunarity": "Hệ số tăng tần số giữa octave.",
+      "Distortion": "Méo.",
+      "Stretch": "Kéo giãn.",
+      "Do Droop": "Bật rủ xuống.",
+      "Droop": "Lượng rủ.",
+      "Droop Direction": "Hướng rủ.",
+      "Fold": "Gập noise.",
+      "Do Gamma": "Bật gamma.",
+      "Gamma": "Gamma.",
+      "Do Contrast": "Bật tương phản.",
+      "Contrast": "Tương phản.",
+      "Coverage": "Độ phủ.",
+      "Element Size": "Cỡ phần tử.",
+      "Element Size Scale": "Tỉ lệ cỡ phần tử.",
+      "Max Octaves": "Số octave tối đa.",
+      "Rotation": "Góc xoay.",
+      "Up Vector": "Vector hướng lên."
+    } }],
+  },
+  "vop/floor": {
+    overview: ["Floor làm tròn xuống.", ""],
+    terms: [["Cổng vào", "val."], ["Cổng ra", "floor."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val.", "Lấy kết quả ở cổng floor."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/flownoise": {
+    overview: ["Flow Noise tạo noise trôi theo pha flow, có chu kỳ.", ""],
+    terms: [["Cổng vào", "pos, period, flow."], ["Cổng ra", "noise."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng pos, period, flow.", "Lấy kết quả ở cổng noise."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Position": "Vị trí lấy mẫu."
+    } }],
+  },
+  "vop/foamy": {
+    overview: ["Foamy tạo pattern bọt (ren và tua) có thể biến đổi theo thời gian.", ""],
+    terms: [["Cổng vào", "pos, lace, tend, offset, time, inc, octs, low, high, holes."], ["Cổng ra", "foam."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng pos, lace, tend.", "Lấy kết quả ở cổng foam."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Offset": "Độ dịch.",
+      "Lace Frequency": "Tần số ren.",
+      "Tendril Frequency": "Tần số tua.",
+      "Foam Evolution": "Độ biến đổi bọt.",
+      "Increment": "Bước biến đổi.",
+      "Base": "Mức nền.",
+      "Edge": "Mức viền.",
+      "Holes": "Lỗ trống.",
+      "Max Octaves": "Số octave tối đa."
+    } }],
+  },
+  "vop/for": {
+    overview: ["For Loop (cũ) lặp mạng con theo biến đếm.", "Nay dùng Block Begin/End For."],
+    terms: [["Cổng vào", "i, end, step, next."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng i, end, step."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Test": "Phép so sánh dừng.",
+      "Integer Initial Value": "Giá trị đầu (int).",
+      "Integer End Value": "Giá trị cuối (int).",
+      "Integer Step Size": "Bước (int).",
+      "Float Initial Value": "Giá trị đầu (float).",
+      "Float End Value": "Giá trị cuối (float).",
+      "Float Step Size": "Bước (float).",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/forpoints": {
+    overview: ["For Each Point (cũ) lặp qua điểm trong mạng VOP cũ.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/frac": {
+    overview: ["Fraction trả phần lẻ của số.", ""],
+    terms: [["Cổng vào", "val."], ["Cổng ra", "fraction."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val.", "Lấy kết quả ở cổng fraction."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/fractus": {
+    overview: ["Fractus tạo noise mây xé vụn kiểu fractus.", ""],
+    terms: [["Cổng vào", "P, elementsize, elementscale, offset, offsetv, rough, maxoctave, rotation, upvector, wispynoisetype…."], ["Cổng ra", "noise."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, elementsize, elementscale.", "Lấy kết quả ở cổng noise."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Offset": "Độ dịch.",
+      "Noise Type": "Loại noise gốc.",
+      "P": "Vị trí lấy mẫu.",
+      "Element Scale": "Tỉ lệ phần tử.",
+      "Wispy Strength": "Độ mạnh sợi mảnh.",
+      "Billowy Details": "Chi tiết cuộn phồng.",
+      "Billowy Strength": "Độ mạnh cuộn phồng.",
+      "Add Worley Details": "Thêm chi tiết Worley.",
+      "Blend": "Trộn chi tiết.",
+      "Erosion": "Xói mòn rìa.",
+      "Lacunarity": "Hệ số tăng tần số giữa octave.",
+      "Distortion": "Méo.",
+      "Stretch": "Kéo giãn.",
+      "Do Droop": "Bật rủ xuống.",
+      "Droop": "Lượng rủ.",
+      "Droop Direction": "Hướng rủ.",
+      "Fold": "Gập noise.",
+      "Do Gamma": "Bật gamma.",
+      "Gamma": "Gamma.",
+      "Do Contrast": "Bật tương phản.",
+      "Contrast": "Tương phản.",
+      "Coverage": "Độ phủ.",
+      "Element Size": "Cỡ phần tử.",
+      "Element Size Scale": "Tỉ lệ cỡ phần tử.",
+      "Max Octaves": "Số octave tối đa.",
+      "Rotation": "Góc xoay.",
+      "Up Vector": "Vector hướng lên."
+    } }],
+  },
+  "vop/fresnel": {
+    overview: ["Fresnel tính hệ số phản xạ/khúc xạ theo góc và chiết suất.", ""],
+    terms: [["Cổng vào", "nI, nN, eta."], ["Cổng ra", "kr, kt, R, T."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nI, nN, eta.", "Lấy kết quả ở cổng kr, kt."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Index Of Refraction": "Chiết suất."
+    } }],
+  },
+  "vop/fromndc": {
+    overview: ["From NDC đổi toạ độ NDC (0–1 màn hình) về không gian camera.", ""],
+    terms: [["Cổng vào", "ndc."], ["Cổng ra", "pos."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng ndc.", "Lấy kết quả ở cổng pos."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "NDC Position": "Toạ độ NDC."
+    } }],
+  },
+  "vop/fromndcgeo": {
+    overview: ["From NDC (Geometry) đổi NDC về world theo một camera.", ""],
+    terms: [["Cổng vào", "ndc, camera."], ["Cổng ra", "P."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng ndc, camera.", "Lấy kết quả ở cổng P."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "NDC Position": "Toạ độ NDC.",
+      "Camera": "Camera."
+    } }],
+  },
+  "vop/frompolar": {
+    overview: ["From Polar đổi toạ độ cực (u, v, bán kính) sang xyz.", ""],
+    terms: [["Cổng vào", "u, v, radius."], ["Cổng ra", "xyz."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng u, v, radius.", "Lấy kết quả ở cổng xyz."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "U coordinate": "Toạ độ u.",
+      "V coordinate": "Toạ độ v.",
+      "Input Space": "Đơn vị u, v.",
+      "Radius": "Bán kính."
+    } }],
+  },
+  "vop/frontface": {
+    overview: ["Front Face lật pháp tuyến cho quay về phía camera.", ""],
+    terms: [["Cổng vào", "I, N."], ["Cổng ra", "frontN."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng I, N.", "Lấy kết quả ở cổng frontN."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Normalize Output Vector": "Chuẩn hoá vector ra.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/fur": {
+    overview: ["Fur (procedural) sinh lông lúc render từ skin, guide, clump.", "Hệ lông Mantra cũ."],
+    terms: [["Cổng vào", "skin, guides, clumps, partinglines, expandbounds, group, type, segs, length, seed…."], ["Cổng ra", "geometry."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng skin, guides, clumps.", "Lấy kết quả ở cổng geometry."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Skin": "Geometry da.",
+      "Guides": "Curve dẫn.",
+      "Clumps": "Geometry clump.",
+      "Parting Lines": "Đường rẽ ngôi.",
+      "Expand Bounds": "Nới khung bao.",
+      "Primitive Type": "Polygon hay NURBS.",
+      "Segments": "Số đoạn mỗi sợi.",
+      "Length": "Chiều dài.",
+      "Density": "Mật độ.",
+      "Display Ratio": "Tỉ lệ hiển thị.",
+      "Guide Radius": "Bán kính ảnh hưởng guide.",
+      "Clump Radius": "Bán kính clump.",
+      "Remove Unclumped Hairs": "Bỏ sợi không thuộc clump.",
+      "Remove Unguided Hairs": "Bỏ sợi không có guide.",
+      "Parting Radius": "Bán kính rẽ ngôi.",
+      "Skin Shader": "Shader trên da.",
+      "Skin Attribute Class": "Lớp thuộc tính da.",
+      "Skin Attributes": "Thuộc tính lấy từ da.",
+      "Set Hair ID": "Gán id sợi.",
+      "Guide Shader": "Shader guide.",
+      "Guide Attribute Class": "Lớp thuộc tính guide.",
+      "Guide Attributes": "Thuộc tính lấy từ guide.",
+      "Group": "Nhóm áp dụng.",
+      "Seed": "Hạt giống ngẫu nhiên.",
+      "Use Closest Clump": "Bật để dùng closest clump.",
+      "Bounding Box": "Cách xác định khung bao.",
+      "SOP Bounds": "SOP dùng làm khung bao.",
+      "Min Bounds": "Góc nhỏ khung bao.",
+      "Max Bounds": "Góc lớn khung bao."
+    } }],
+  },
+  "vop/furguideglobal": {
+    overview: ["Fur Guide Global Variables: biến vào của shader guide lông.", ""],
+    terms: [["Cổng ra", "P, width, hairdist, bound_clumproot, clumproot, clumpP, hairid, hairroot, furdensity, N…."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng P, width."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/furguideoutput": {
+    overview: ["Fur Guide Output Variables: biến ra của shader guide lông.", ""],
+    terms: [["Cổng vào", "P, width."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, width."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/furskinglobal": {
+    overview: ["Fur Skin Global Variables: biến vào của shader da lông.", ""],
+    terms: [["Cổng ra", "hairid, hairroot, furdensity, N, uv, matx."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng hairid, hairroot."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/furskinoutput": {
+    overview: ["Fur Skin Output Variables: biến ra của shader da lông.", ""],
+    terms: [["Cổng vào", "furdensity."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng furdensity."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/furrows": {
+    overview: ["Furrows dời bề mặt tạo rãnh song song.", ""],
+    terms: [["Cổng vào", "nN, u, freq, offset, blur, scale, sshear, tshear, absolute."], ["Cổng ra", "dispP, dispN, amount."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nN, u, freq.", "Lấy kết quả ở cổng dispP, dispN."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Offset": "Độ dịch.",
+      "Frequency": "Tần số.",
+      "S Shear": "Trượt s.",
+      "T Shear": "Trượt t.",
+      "Compute Absolute Wave Value": "Lấy trị tuyệt đối sóng.",
+      "Blur": "Độ mờ."
+    } }],
+  },
+  "vop/fuzzyand": {
+    overview: ["Fuzzy And lấy nhỏ nhất của các giá trị mờ.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "input1."], ["Cổng ra", "fzval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input1.", "Lấy kết quả ở cổng fzval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/fuzzyor": {
+    overview: ["Fuzzy Or lấy lớn nhất của các giá trị mờ.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "input1."], ["Cổng ra", "fzval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input1.", "Lấy kết quả ở cổng fzval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/fuzzynot": {
+    overview: ["Fuzzy Not trả 1 − giá trị mờ.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "fzval."], ["Cổng ra", "_fzval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fzval.", "Lấy kết quả ở cổng _fzval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/fuzzydefuzz": {
+    overview: ["Fuzzy Defuzz đổi kết quả mờ về một số rõ.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "elsemin1, elsemax2, fuzzyset3."], ["Cổng ra", "crispval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng elsemin1, elsemax2, fuzzyset3.", "Lấy kết quả ở cổng crispval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Minimum Value": "Giá trị nhỏ nhất.",
+      "Maximum Value": "Giá trị lớn nhất.",
+      "Presets": "Hình dạng hàm thành viên mẫu.",
+      "Reverse Preset": "Đảo hình mẫu.",
+      "Membership (Else)": "Hàm thành viên khi không luật nào đúng.",
+      "Number of Samples": "Số mẫu rời rạc của hàm.",
+      "Interpolation": "Nội suy.",
+      "Range": "Miền giá trị.",
+      "Position 1": "Điểm khống chế 1.",
+      "Position 2": "Điểm khống chế 2.",
+      "Position 3": "Điểm khống chế 3.",
+      "Position 4": "Điểm khống chế 4.",
+      "Defuzz Method": "Cách giải mờ.",
+      "Aggregation Method": "Cách gộp đầu vào.",
+      "Override Crisp Range": "Đặt lại miền giá trị rõ.",
+      "Toggle Else Value": "Bật giá trị Else."
+    } }],
+  },
+  "vop/fuzzyinference": {
+    overview: ["Fuzzy Inference áp luật suy diễn mờ lên tập đầu ra.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "fzval1."], ["Cổng ra", "fzinfval, fuzzyset."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fzval1.", "Lấy kết quả ở cổng fzinfval, fuzzyset."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fuzzy Set Name": "Tên tập mờ.",
+      "Minimum Value": "Giá trị nhỏ nhất.",
+      "Maximum Value": "Giá trị lớn nhất.",
+      "Presets": "Hình dạng hàm thành viên mẫu.",
+      "Reverse Preset": "Đảo hình mẫu.",
+      "Membership Function": "Đường cong hàm thành viên.",
+      "Number of Samples": "Số mẫu rời rạc của hàm.",
+      "Interpolation": "Nội suy.",
+      "Range": "Miền giá trị.",
+      "Position 1": "Điểm khống chế 1.",
+      "Position 2": "Điểm khống chế 2.",
+      "Position 3": "Điểm khống chế 3.",
+      "Position 4": "Điểm khống chế 4.",
+      "Inference Function": "Cách suy diễn."
+    } }],
+  },
+  "vop/fuzzyinferencemirror": {
+    overview: ["Fuzzy Inference Mirror suy diễn mờ có tập đối xứng.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "fzval1, fzmirrorval2."], ["Cổng ra", "fuzzyval1, fuzzyset2, fuzzyval3, fuzzyset4."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng fzval1, fzmirrorval2.", "Lấy kết quả ở cổng fuzzyval1, fuzzyset2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fuzzy Set Name": "Tên tập mờ.",
+      "Mirrored Fuzzy Set Name": "Tên tập mờ đối xứng.",
+      "Combined Fuzzy Set Name": "Tên tập gộp.",
+      "Minimum": "Giá trị nhỏ nhất của miền.",
+      "Maximum": "Giá trị lớn nhất của miền.",
+      "Presets": "Hình dạng hàm thành viên mẫu.",
+      "Reverse Preset": "Đảo hình mẫu.",
+      "Membership Function": "Đường cong hàm thành viên.",
+      "Membership Function Mirrored": "Hàm thành viên đối xứng.",
+      "Membership Function Combined": "Hàm thành viên gộp.",
+      "Mirrored": "Bật đối xứng.",
+      "Combine Mirror": "Gộp với bản đối xứng.",
+      "Number of Samples": "Số mẫu rời rạc của hàm.",
+      "Interpolation": "Nội suy.",
+      "Range": "Miền giá trị.",
+      "Position 1": "Điểm khống chế 1.",
+      "Position 2": "Điểm khống chế 2.",
+      "Position 3": "Điểm khống chế 3.",
+      "Position 4": "Điểm khống chế 4.",
+      "Inference Function": "Cách suy diễn."
+    } }],
+  },
+  "vop/fuzzyinput": {
+    overview: ["Fuzzy Input đổi giá trị rõ thành mức thành viên tập mờ.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "crispval1, crisprange2."], ["Cổng ra", "fuzzyval1, fuzzyset2."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng crispval1, crisprange2.", "Lấy kết quả ở cổng fuzzyval1, fuzzyset2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fuzzy Set Name": "Tên tập mờ.",
+      "Mirrored Fuzzy Set Name": "Tên tập mờ đối xứng.",
+      "Combined Fuzzy Set Name": "Tên tập gộp.",
+      "Minimum": "Giá trị nhỏ nhất của miền.",
+      "Maximum": "Giá trị lớn nhất của miền.",
+      "Presets": "Hình dạng hàm thành viên mẫu.",
+      "Reverse Preset": "Đảo hình mẫu.",
+      "Membership Function": "Đường cong hàm thành viên.",
+      "Membership Function Mirrored": "Hàm thành viên đối xứng.",
+      "Membership Function Combined": "Hàm thành viên gộp.",
+      "Mirrored": "Bật đối xứng.",
+      "Combine Mirror": "Gộp với bản đối xứng.",
+      "Number of Samples": "Số mẫu rời rạc của hàm.",
+      "Interpolation": "Nội suy.",
+      "Range": "Miền giá trị.",
+      "Position 1": "Điểm khống chế 1.",
+      "Position 2": "Điểm khống chế 2.",
+      "Position 3": "Điểm khống chế 3.",
+      "Position 4": "Điểm khống chế 4.",
+      "Sample Importance": "Độ quan trọng mẫu.",
+      "Sample Importance Mirrored": "Độ quan trọng mẫu đối xứng.",
+      "Sample Importance Combined": "Độ quan trọng mẫu gộp."
+    } }],
+  },
+  "vop/fuzzysenseobs": {
+    overview: ["Fuzzy Obstacle Sense cảm nhận vật cản phía trước agent.", "Logic mờ cho crowd: tính mức độ đúng (0–1) thay vì đúng/sai."],
+    terms: [["Cổng vào", "geo, P, v, up, particlescale, ndist, samples, fovhorizontal, maxtime, singlesided."], ["Cổng ra", "outctimes."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng geo, P, v.", "Lấy kết quả ở cổng outctimes."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Particle Scale": "Tỉ lệ hạt.",
+      "Max Distance": "Khoảng tối đa.",
+      "Samples": "Số tia.",
+      "Horizontal FOV": "Góc nhìn ngang.",
+      "Max Collision Time": "Thời gian va chạm tối đa.",
+      "Single Sided": "Chỉ một mặt."
+    } }],
+  },
+  "vop/gain": {
+    overview: ["Gain đẩy giá trị 0–1 về giữa hoặc ra hai đầu.", ""],
+    terms: [["Cổng vào", "val, amount."], ["Cổng ra", "gain."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val, amount.", "Lấy kết quả ở cổng gain."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Gain": "Độ gain.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/gather": {
+    overview: ["Gather bắn tia và gom kết quả trong vòng lặp shader.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ray Category": "Loại tia.",
+      "Import #": "Biến lấy về #."
+    } }],
+  },
+  "vop/genericshader": {
+    overview: ["Generic Shader gọi một shader theo tên.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Shader Name": "Tên shader."
+    } }],
+  },
+  "vop/geometryvopglobal": {
+    overview: ["Geometry VOP Global Parameters: biến vào của mạng VOP geometry.", ""],
+    terms: [["Cổng ra", "P, v, force, life, age, id, Cd, N, Time, Timeinc…."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng P, v."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/geometryvopoutput": {
+    overview: ["Geometry VOP Output Variables: biến ra của mạng VOP geometry.", ""],
+    terms: [["Cổng vào", "P, v, force, Cd, N."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, v, force."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/getattrib": {
+    overview: ["Get Attribute đọc giá trị thuộc tính từ geometry.", ""],
+    terms: [["Cổng vào", "file, atype, attrib, i1, i2."], ["Cổng ra", "success, adata."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, atype, attrib.", "Lấy kết quả ở cổng success, adata."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Point or Primitive": "Số điểm hoặc primitive.",
+      "Vertex": "Số vertex.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Attribute Class": "Lớp thuộc tính (detail, point, primitive, vertex).",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/getblurP": {
+    overview: ["Get Blur Position trả vị trí tại thời điểm trong màn trập (motion blur).", ""],
+    terms: [["Cổng vào", "time."], ["Cổng ra", "blurP."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng time.", "Lấy kết quả ở cổng blurP."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Time": "Thời gian."
+    } }],
+  },
+  "vop/getdictelement": {
+    overview: ["Get Dictionary Element đọc giá trị theo khoá.", ""],
+    terms: [["Cổng vào", "dict, key, defaultvalue."], ["Cổng ra", "value."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng dict, key, defaultvalue.", "Lấy kết quả ở cổng value."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Key": "Khoá.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Default Value": "Giá trị mặc định."
+    } }],
+  },
+  "vop/getelement": {
+    overview: ["Get Element đọc phần tử mảng theo chỉ số.", ""],
+    terms: [["Cổng vào", "array, index, defaultvalue."], ["Cổng ra", "value."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng array, index, defaultvalue.", "Lấy kết quả ở cổng value."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Index": "Chỉ số.",
+      "Default Value": "Giá trị mặc định."
+    } }],
+  },
+  "vop/getlayerexport": {
+    overview: ["Get Layer Export đọc biến xuất từ một layer shader.", ""],
+    terms: [["Cổng vào", "layer, name, defaultvalue."], ["Cổng ra", "value, found, index."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng layer, name, defaultvalue.", "Lấy kết quả ở cổng value, found."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Name": "Tên.",
+      "Default Value": "Giá trị mặc định."
+    } }],
+  },
+  "vop/getobjxform": {
+    overview: ["Get Object Transform lấy ma trận của object.", ""],
+    terms: [["Cổng vào", "object."], ["Cổng ra", "xform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng object.", "Lấy kết quả ở cổng xform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Object Name": "Đường dẫn object."
+    } }],
+  },
+  "vop/getprimid": {
+    overview: ["Get Primitive ID trả số primitive đang shading.", ""],
+    terms: [["Cổng ra", "id."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng id."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/getptextureid": {
+    overview: ["Get PTexture ID trả id ptex của mặt.", ""],
+    terms: [["Cổng ra", "id."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng id."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/gettransformchannels": {
+    overview: ["Get Transform Channels đọc kênh transform trong CHOP VOP.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Index": "Input.",
+      "Channel Index": "Kênh.",
+      "Sample Index": "Mẫu."
+    } }],
+  },
+  "vop/gingham": {
+    overview: ["Gingham tạo pattern vải ca rô gingham.", ""],
+    terms: [["Cổng vào", "checksize, blur, s, t."], ["Cổng ra", "amount."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng checksize, blur, s.", "Lấy kết quả ở cổng amount."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Checker Size": "Cỡ ô.",
+      "Blur": "Độ mờ."
+    } }],
+  },
+  "vop/glass": {
+    overview: ["Glass là shader kính đơn giản.", ""],
+    terms: [["Cổng vào", "P, N, eta, rbias, rough, dcolor, scolor, rcolor, tcolor, envmap…."], ["Cổng ra", "color, opacity, alpha."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, eta.", "Lấy kết quả ở cổng color, opacity."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Index Of Refraction": "Chiết suất.",
+      "Reflection Bias": "Lệch phản xạ.",
+      "Diffuse Color": "Màu diffuse.",
+      "Specular Color": "Màu specular.",
+      "Reflection Color": "Màu reflection.",
+      "Refraction Color": "Màu refraction.",
+      "Environment Map": "Map môi trường.",
+      "Environment Color": "Màu environment."
+    } }],
+  },
+  "vop/glassshader": {
+    overview: ["Glass Shader là shader kính vật lý có hấp thụ.", ""],
+    terms: [["Cổng vào", "N, rough, ior, reflcolor, refrcolor, attenenable, attencolor, attendensity, fakecausticenable, fakecaustictransmit…."], ["Cổng ra", "layer, F."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng N, rough, ior.", "Lấy kết quả ở cổng layer, F."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "IOR": "Chiết suất — quyết định độ phản xạ Fresnel và độ bẻ cong khi khúc xạ (nước 1.33, kính 1.5).",
+      "Enable": "Bật.",
+      "Transmission Tint": "Màu bóng đổ qua vật trong suốt (fake caustics).",
+      "Attenuation Density": "Mật độ hấp thụ.",
+      "Shadow": "Bóng.",
+      "Reflect Color": "Màu reflect.",
+      "Refract Color": "Màu refract.",
+      "Color": "Màu."
+    } }],
+  },
+  "vop/global": {
+    overview: ["Global Variables cung cấp các biến toàn cục (P, N, Cf…) của context.", ""],
+    terms: [["Cổng ra", "Cf, Of, Af, P, Pz, I, dPds, dPdt, N, Ng…."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng Cf, Of."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Context Type": "Context.",
+      "Output A Single Variable": "Chỉ xuất một biến.",
+      "Variable Name": "Tên biến."
+    } }],
+  },
+  "vop/glow": {
+    overview: ["Glow tạo quầng sáng quanh điểm.", ""],
+    terms: [["Cổng vào", "P, Eye, Cf, Of, Af, incolor, outcolor, corecolor, corebright, coresize…."], ["Cổng ra", "color, alpha."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, Eye, Cf.", "Lấy kết quả ở cổng color, alpha."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Core Brightness": "Độ sáng lõi.",
+      "Core Size": "Cỡ lõi.",
+      "Inner Size": "Cỡ vòng trong.",
+      "Outer Size": "Cỡ vòng ngoài.",
+      "Density": "Mật độ.",
+      "Inner Color": "Màu inner.",
+      "Outer Color": "Màu outer.",
+      "Core Color": "Màu core."
+    } }],
+  },
+  "vop/gradient3d": {
+    overview: ["Gradient 3D lấy gradient của ảnh 3D (i3d).", ""],
+    terms: [["Cổng vào", "image3d, channel, pos, filter, width."], ["Cổng ra", "i3dval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng image3d, channel, pos.", "Lấy kết quả ở cổng i3dval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "Filter Type": "Bộ lọc khử răng cưa.",
+      "Filter Width": "Độ rộng lọc.",
+      "3D Image": "File i3d.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Position": "Vị trí lấy mẫu."
+    } }],
+  },
+  "vop/grandom": {
+    overview: ["Gaussian Random trả số ngẫu nhiên phân phối chuẩn.", ""],
+    terms: [["Cổng vào", "seed, sigma."], ["Cổng ra", "nrand."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng seed, sigma.", "Lấy kết quả ở cổng nrand."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Std Deviation": "Độ lệch chuẩn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/grandomuv": {
+    overview: ["Gaussian Random UV trả số ngẫu nhiên chuẩn từ hai số đều.", ""],
+    terms: [["Cổng vào", "u, v, sigma."], ["Cổng ra", "nrand."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng u, v, sigma.", "Lấy kết quả ở cổng nrand."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "U Random": "Số ngẫu nhiên u.",
+      "V Random": "Số ngẫu nhiên v.",
+      "Std Deviation": "Độ lệch chuẩn."
+    } }],
+  },
+  "vop/hair": {
+    overview: ["Hair là shader tóc đơn giản.", ""],
+    terms: [["Cổng vào", "N, s, haircolor, speccolor, rough, width, scale."], ["Cổng ra", "clr, amount."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng N, s, haircolor.", "Lấy kết quả ở cổng clr, amount."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Hair Width": "Độ dày.",
+      "Bump Scale": "Tỉ lệ bump.",
+      "Hair Color": "Màu hair.",
+      "Specular Color": "Màu specular."
+    } }],
+  },
+  "vop/hairdiff": {
+    overview: ["Hair Diffuse tính khuếch tán cho sợi tóc.", ""],
+    terms: [["Cổng vào", "nN, Kd, diff."], ["Cổng ra", "clr, illum, f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nN, Kd, diff.", "Lấy kết quả ở cổng clr, illum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Diffuse Intensity": "Cường độ khuếch tán.",
+      "Diffuse Color": "Màu diffuse."
+    } }],
+  },
+  "vop/hairnormal": {
+    overview: ["Hair Normal tính pháp tuyến cho sợi tóc.", ""],
+    terms: [["Cổng vào", "nI, tang, ss, bow."], ["Cổng ra", "hairNn."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nI, tang, ss.", "Lấy kết quả ở cổng hairNn."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Do Rounding": "Làm tròn tiết diện."
+    } }],
+  },
+  "vop/hairspec": {
+    overview: ["Hair Specular tính phản xạ cho sợi tóc.", ""],
+    terms: [["Cổng vào", "nN, nI, nT, Ks, spec, rough."], ["Cổng ra", "clr, illum, f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nN, nI, nT.", "Lấy kết quả ở cổng clr, illum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Specular Intensity": "Cường độ specular.",
+      "Specular Color": "Màu specular."
+    } }],
+  },
+  "vop/halo": {
+    overview: ["Halo tạo quầng sương quanh điểm.", ""],
+    terms: [["Cổng vào", "P, Eye, Cf, Of, Af, fcolor, fdensity, fptsize."], ["Cổng ra", "clr, alpha."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, Eye, Cf.", "Lấy kết quả ở cổng clr, alpha."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fog Density": "Mật độ sương.",
+      "Fog Point Size": "Cỡ điểm.",
+      "Fog Color": "Màu fog."
+    } }],
+  },
+
+  "vop/generalfresnel": {
+    overview: ["General Fresnel tính Fresnel có màng mỏng và kiểu tính.", ""],
+    terms: [["Cổng vào", "N, I, fres_enable, thinfilm, fres_style, iorin, iorout, fresnel."], ["Cổng ra", "kr, kt, R, T, eta."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng N, I, fres_enable.", "Lấy kết quả ở cổng kr, kt."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Thin Film": "Màng mỏng.",
+      "Fresnel Blending": "Trộn lớp theo Fresnel.",
+      "Fresnel Style": "Kiểu tính Fresnel.",
+      "Inside IOR": "Chiết suất phía trong.",
+      "Outside IOR": "Chiết suất phía ngoài."
+    } }],
+  },
+  "vop/hairmodel": {
+    overview: ["Hair Model là BSDF tóc (phản xạ chính, lấp lánh, truyền qua).", ""],
+    terms: [["Cổng vào", "P, N, I, tip, conserveenergy, rounding_enable, r_enable, r_int, r_clr, r_size…."], ["Cổng ra", "Cf, Of, F."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, I.", "Lấy kết quả ở cổng Cf, Of."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Reflection Intensity": "Cường độ phản xạ chính.",
+      "Reflection Size": "Độ rộng highlight chính.",
+      "Reflection Shift": "Dịch highlight chính dọc sợi.",
+      "Primary Component": "Nhãn thành phần chính.",
+      "Reflection Quality": "Chất lượng phản xạ.",
+      "Glint Intensity": "Cường độ ánh lấp lánh.",
+      "Glint Size": "Độ rộng ánh lấp lánh.",
+      "Glint Shift": "Dịch ánh lấp lánh.",
+      "Secondary Component": "Nhãn thành phần phụ.",
+      "Transmit Lights": "Truyền ánh đèn qua sợi.",
+      "Transmit Objects": "Truyền vật thể qua sợi.",
+      "Transmission Intensity": "Cường độ truyền qua.",
+      "Transmission Quality": "Chất lượng truyền.",
+      "Transmission Size": "Độ rộng truyền.",
+      "Transmission Shift": "Dịch truyền.",
+      "Transmission Component": "Nhãn thành phần truyền.",
+      "Min Shadow Intensity": "Bóng tối thiểu.",
+      "Max Shadow Intensity": "Bóng tối đa.",
+      "Enable Fake Rounding": "Bật để dùng fake rounding.",
+      "Enable Primary Reflection": "Bật để dùng primary reflection.",
+      "Reflection Color": "Màu reflection.",
+      "Enable Secondary Reflection": "Bật để dùng secondary reflection.",
+      "Enable Transmission": "Bật để dùng transmission.",
+      "Transmission Color": "Màu transmission.",
+      "Opacity": "Độ đục.",
+      "Enable Fake Caustics": "Bật để dùng fake caustics.",
+      "Conserve Energy": "Bảo toàn năng lượng giữa các thành phần.",
+      "Reflect Lights": "Phản xạ đèn.",
+      "Reflect Objects": "Phản xạ vật thể."
+    } }],
+  },
+  "vop/hairshader": {
+    overview: ["Hair Shader là shader tóc vật lý dựng từ Hair Model.", ""],
+    terms: [["Cổng vào", "P, N, I, tip, conserveenergy, rounding_enable, r_enable, r_int, r_clr, r_size…."], ["Cổng ra", "layer, F, Of."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, I.", "Lấy kết quả ở cổng layer, F."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Reflection Intensity": "Cường độ phản xạ chính.",
+      "Reflection Size": "Độ rộng highlight chính.",
+      "Reflection Shift": "Dịch highlight chính dọc sợi.",
+      "Primary Component": "Nhãn thành phần chính.",
+      "Reflection Quality": "Chất lượng phản xạ.",
+      "Glint Intensity": "Cường độ ánh lấp lánh.",
+      "Glint Size": "Độ rộng ánh lấp lánh.",
+      "Glint Shift": "Dịch ánh lấp lánh.",
+      "Secondary Component": "Nhãn thành phần phụ.",
+      "Transmit Lights": "Truyền ánh đèn qua sợi.",
+      "Transmit Objects": "Truyền vật thể qua sợi.",
+      "Transmission Intensity": "Cường độ truyền qua.",
+      "Transmission Quality": "Chất lượng truyền.",
+      "Transmission Size": "Độ rộng truyền.",
+      "Transmission Shift": "Dịch truyền.",
+      "Transmission Component": "Nhãn thành phần truyền.",
+      "Min Shadow Intensity": "Bóng tối thiểu.",
+      "Max Shadow Intensity": "Bóng tối đa.",
+      "Enable Fake Rounding": "Bật để dùng fake rounding.",
+      "Enable Primary Reflection": "Bật để dùng primary reflection.",
+      "Reflection Color": "Màu reflection.",
+      "Enable Secondary Reflection": "Bật để dùng secondary reflection.",
+      "Enable Transmission": "Bật để dùng transmission.",
+      "Transmission Color": "Màu transmission.",
+      "Opacity": "Độ đục.",
+      "Enable Fake Caustics": "Bật để dùng fake caustics.",
+      "Conserve Energy": "Bảo toàn năng lượng giữa các thành phần.",
+      "Reflect Lights": "Phản xạ đèn.",
+      "Reflect Objects": "Phản xạ vật thể."
+    } }],
+  },
 };
