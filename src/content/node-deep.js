@@ -79355,6 +79355,8 @@ export default {
     terms: [["Cổng vào", "P, N, I, tip, conserveenergy, rounding_enable, r_enable, r_int, r_clr, r_size…."], ["Cổng ra", "Cf, Of, F."]],
     howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, I.", "Lấy kết quả ở cổng Cf, Of."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transmission Color": "Màu transmission.",
+      "Opacity Scale": "Hệ số nhân độ đục.",
       "Reflection Intensity": "Cường độ phản xạ chính.",
       "Reflection Size": "Độ rộng highlight chính.",
       "Reflection Shift": "Dịch highlight chính dọc sợi.",
@@ -79378,7 +79380,6 @@ export default {
       "Reflection Color": "Màu reflection.",
       "Enable Secondary Reflection": "Bật để dùng secondary reflection.",
       "Enable Transmission": "Bật để dùng transmission.",
-      "Transmission Color": "Màu transmission.",
       "Opacity": "Độ đục.",
       "Enable Fake Caustics": "Bật để dùng fake caustics.",
       "Conserve Energy": "Bảo toàn năng lượng giữa các thành phần.",
@@ -79391,6 +79392,8 @@ export default {
     terms: [["Cổng vào", "P, N, I, tip, conserveenergy, rounding_enable, r_enable, r_int, r_clr, r_size…."], ["Cổng ra", "layer, F, Of."]],
     howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, I.", "Lấy kết quả ở cổng layer, F."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transmission Color": "Màu transmission.",
+      "Opacity Scale": "Hệ số nhân độ đục.",
       "Reflection Intensity": "Cường độ phản xạ chính.",
       "Reflection Size": "Độ rộng highlight chính.",
       "Reflection Shift": "Dịch highlight chính dọc sợi.",
@@ -79414,7 +79417,6 @@ export default {
       "Reflection Color": "Màu reflection.",
       "Enable Secondary Reflection": "Bật để dùng secondary reflection.",
       "Enable Transmission": "Bật để dùng transmission.",
-      "Transmission Color": "Màu transmission.",
       "Opacity": "Độ đục.",
       "Enable Fake Caustics": "Bật để dùng fake caustics.",
       "Conserve Energy": "Bảo toàn năng lượng giữa các thành phần.",
