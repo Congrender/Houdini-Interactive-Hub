@@ -51826,4 +51826,33 @@ export default {
       "Post-Render Script Language": "Ngôn ngữ."
     } }],
   },
+
+  "dop/rop_dop": {
+    overview: ["ROP Output Driver (DOP) xuất sim DOP ra file theo dải frame.", "Dùng trong ROP network."],
+    terms: [["ROP", "Render Output."]],
+    howto: [{"t": "Xuất", "steps": ["Chọn Valid Frame Range.", "Thêm script nếu cần."]}],
+    groups: [{ t: "Tham số", note: "Nhiều tham số DOP có menu bên cạnh: Set Initial (chỉ frame đầu), Set Always (mọi frame), Set Never, Use Default.", params: {
+      "DOP Path": "Đường dẫn DOP.",
+      "Save to Disk": "Ghi file.",
+      "Save to Disk in Background": "Ghi nền.",
+      "Start/End/Inc": "Khoảng frame.",
+      "Render with Take": "Take dùng.",
+      "Output File": "Đường dẫn file.",
+      "Output Every Sim Frame Using $SF": "Ghi mỗi bước mô phỏng ($SF).",
+      "Create Intermediate Directories": "Tự tạo thư mục.",
+      "Initialize Simulation OPs": "Reset mô phỏng trước.",
+      "Alfred Style Progress": "In tiến độ kiểu Alfred.",
+      "Compress .sim Files": "Kiểu nén.",
+      "Controls...": "Mở cài đặt render.",
+      "Valid Frame Range": "Frame hiện tại hay dải.",
+      "Pre-Render Script": "Script chạy trước render.",
+      "Pre-Render Script Language": "Hscript hay Python.",
+      "Pre-Frame Script": "Script trước mỗi frame.",
+      "Pre-Frame Script Language": "Ngôn ngữ.",
+      "Post-Frame Script": "Script sau mỗi frame.",
+      "Post-Frame Script Language": "Ngôn ngữ.",
+      "Post-Render Script": "Script sau render.",
+      "Post-Render Script Language": "Ngôn ngữ."
+    } }],
+  },
 };
