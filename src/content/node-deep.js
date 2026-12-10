@@ -79424,4 +79424,768 @@ export default {
       "Reflect Objects": "Phản xạ vật thể."
     } }],
   },
+
+  "vop/hasinput": {
+    overview: ["Has Input kiểm tra node VOP có input được nối không (COP/CHOP VOP).", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Index": "Input cần kiểm tra."
+    } }],
+  },
+  "vop/haskey": {
+    overview: ["Has Key kiểm tra dictionary có khoá không.", ""],
+    terms: [["Cổng vào", "dict, key."], ["Cổng ra", "exists."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng dict, key.", "Lấy kết quả ở cổng exists."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Key": "Khoá."
+    } }],
+  },
+  "vop/hasmetadata": {
+    overview: ["Has Metadata kiểm tra input ảnh có metadata tên đó không.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Index": "Input.",
+      "Metadata Name": "Tên metadata."
+    } }],
+  },
+  "vop/hextile": {
+    overview: ["Hex Tile chia mặt phẳng thành ô lục giác, trả id và toạ độ trong ô.", ""],
+    terms: [["Cổng vào", "s, t, swidth, twidth, soff, toff."], ["Cổng ra", "id, ss, tt."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng s, t, swidth.", "Lấy kết quả ở cổng id, ss."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "S Width": "Bề rộng theo s.",
+      "T Width": "Bề rộng theo t.",
+      "S Offset": "Dịch theo s.",
+      "T Offset": "Dịch theo t."
+    } }],
+  },
+  "vop/hilownoise": {
+    overview: ["Hi-Lo Noise tạo noise hai tầng có sứt mẻ cho displacement.", ""],
+    terms: [["Cổng vào", "P, freq, amp, chip."], ["Cổng ra", "freqP, amount."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, freq, amp.", "Lấy kết quả ở cổng freqP, amount."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Frequency": "Tần số.",
+      "Amplitude": "Biên độ.",
+      "Chip Amount": "Lượng sứt."
+    } }],
+  },
+  "vop/hmatxgetcompon": {
+    overview: ["Get Matrix4 Component lấy một phần tử ma trận 4×4.", ""],
+    terms: [["Cổng vào", "hmatx."], ["Cổng ra", "fval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hmatx.", "Lấy kết quả ở cổng fval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Row": "Hàng.",
+      "Column": "Cột.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Matrix": "Ma trận."
+    } }],
+  },
+  "vop/hmatxsetcompon": {
+    overview: ["Set Matrix4 Component gán một phần tử ma trận 4×4.", ""],
+    terms: [["Cổng vào", "hmatx, fval."], ["Cổng ra", "newhmatx."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hmatx, fval.", "Lấy kết quả ở cổng newhmatx."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Matrix": "Ma trận vào.",
+      "Row": "Hàng.",
+      "Column": "Cột."
+    } }],
+  },
+  "vop/hmatxtofloat": {
+    overview: ["Matrix4 to Floats tách ma trận 4×4 thành 16 số.", ""],
+    terms: [["Cổng vào", "hmatx."], ["Cổng ra", "fval11, fval12, fval13, fval14, fval21, fval22, fval23, fval24, fval31, fval32…."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hmatx.", "Lấy kết quả ở cổng fval11, fval12."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Matrix": "Ma trận vào."
+    } }],
+  },
+  "vop/hmatxtohvec": {
+    overview: ["Matrix4 to Vector4 tách ma trận thành 4 hàng vector4.", ""],
+    terms: [["Cổng vào", "matx."], ["Cổng ra", "row1, row2, row3, row4."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng matx.", "Lấy kết quả ở cổng row1, row2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/hmtlxbias": {
+    overview: ["MaterialX Bias áp hàm bias.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "in": "Giá trị vào.",
+      "bias": "Độ bias."
+    } }],
+  },
+  "vop/hmtlxgain": {
+    overview: ["MaterialX Gain áp hàm gain.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "in": "Giá trị vào.",
+      "gain": "Độ gain."
+    } }],
+  },
+  "vop/hmtlxcircles2d": {
+    overview: ["MaterialX Circles 2D tạo pattern vòng tròn xếp hàng.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Offset": "Độ dịch.",
+      "Frequency": "Tần số.",
+      "Circle Scale": "Cỡ vòng.",
+      "Inner Scale": "Cỡ lõi.",
+      "Mid-Point": "Điểm giữa chuyển màu.",
+      "Row Shift": "Lệch hàng.",
+      "Randomize Value": "Ngẫu nhiên giá trị.",
+      "Randomize Scale": "Ngẫu nhiên cỡ.",
+      "Texture Coordinates": "Toạ độ texture.",
+      "Seed": "Hạt giống ngẫu nhiên."
+    } }],
+  },
+  "vop/hmtlxcolorcorrect": {
+    overview: ["MaterialX Color Correct chỉnh màu (saturation, gamma, lift, gain, contrast, exposure).", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Saturation": "Độ bão hoà.",
+      "Gamma": "Gamma.",
+      "Lift": "Nâng vùng tối.",
+      "Gain": "Gain.",
+      "Contrast": "Tương phản.",
+      "Contrast Pivot": "Tâm tương phản.",
+      "Exposure": "Phơi sáng.",
+      "Input Color": "Màu input."
+    } }],
+  },
+  "vop/hmtlxcomplement": {
+    overview: ["MaterialX Complement trả 1 − giá trị.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Render Context Name": "Tên context render.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/hmtlxcomplementcolor": {
+    overview: ["MaterialX Complement Color đảo màu.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào."
+    } }],
+  },
+  "vop/hmtlxcubicrampc": {
+    overview: ["MaterialX Cubic Ramp (màu) nội suy dải màu bậc ba.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp."
+    } }],
+  },
+  "vop/hmtlxcubicrampf": {
+    overview: ["MaterialX Cubic Ramp (float) nội suy đường cong bậc ba.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp."
+    } }],
+  },
+  "vop/hmtlxrampc": {
+    overview: ["MaterialX Ramp (màu).", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp."
+    } }],
+  },
+  "vop/hmtlxrampf": {
+    overview: ["MaterialX Ramp (float).", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp."
+    } }],
+  },
+  "vop/hmtlxfacingratio": {
+    overview: ["MaterialX Facing Ratio trả tỉ lệ hướng nhìn so với pháp tuyến.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input 1": "Vector 1.",
+      "Input 2": "Vector 2.",
+      "Gain": "Gain.",
+      "Gamma": "Gamma.",
+      "Invert": "Đảo.",
+      "Face Forward": "Lật về phía camera.",
+      "Bias": "Độ lệch, đẩy kết quả về một phía."
+    } }],
+  },
+  "vop/hmtlxhcatmullrom": {
+    overview: ["MaterialX Catmull-Rom nội suy spline Catmull-Rom qua 4 khoá.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "t": "Vị trí trên đường cong.",
+      "Tension": "Độ căng.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Key 0": "Vị trí khoá 0.",
+      "Key 1": "Vị trí khoá 1.",
+      "Key 2": "Vị trí khoá 2.",
+      "Key 3": "Vị trí khoá 3."
+    } }],
+  },
+  "vop/hmtlxhinvlinear": {
+    overview: ["MaterialX Inverse Linear tìm vị trí ứng với giá trị trên đường tuyến tính.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp.",
+      "num": "Số khoá đang dùng.",
+      "key0": "Vị trí khoá 0.",
+      "key1": "Vị trí khoá 1.",
+      "key2": "Vị trí khoá 2.",
+      "key3": "Vị trí khoá 3.",
+      "key4": "Vị trí khoá 4.",
+      "key5": "Vị trí khoá 5.",
+      "key6": "Vị trí khoá 6.",
+      "key7": "Vị trí khoá 7.",
+      "key8": "Vị trí khoá 8.",
+      "key9": "Vị trí khoá 9."
+    } }],
+  },
+  "vop/hmtlxhuniformcubic": {
+    overview: ["MaterialX Uniform Cubic nội suy bậc ba với khoá cách đều.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp.",
+      "num": "Số khoá đang dùng.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Value 0": "Giá trị tại khoá 0.",
+      "Value 1": "Giá trị tại khoá 1.",
+      "Value 2": "Giá trị tại khoá 2.",
+      "Value 3": "Giá trị tại khoá 3.",
+      "Value 4": "Giá trị tại khoá 4.",
+      "Value 5": "Giá trị tại khoá 5.",
+      "Value 6": "Giá trị tại khoá 6.",
+      "Value 7": "Giá trị tại khoá 7.",
+      "Value 8": "Giá trị tại khoá 8.",
+      "Value 9": "Giá trị tại khoá 9."
+    } }],
+  },
+  "vop/hmtlxhuniformramp": {
+    overview: ["MaterialX Uniform Ramp nội suy tuyến tính với khoá cách đều.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "ramp": "Đường ramp.",
+      "num": "Số khoá đang dùng.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "value0": "Giá trị tại khoá 0.",
+      "value1": "Giá trị tại khoá 1.",
+      "value2": "Giá trị tại khoá 2.",
+      "value3": "Giá trị tại khoá 3.",
+      "value4": "Giá trị tại khoá 4.",
+      "value5": "Giá trị tại khoá 5.",
+      "value6": "Giá trị tại khoá 6.",
+      "value7": "Giá trị tại khoá 7.",
+      "value8": "Giá trị tại khoá 8.",
+      "value9": "Giá trị tại khoá 9."
+    } }],
+  },
+  "vop/hmtlxpbrtextureset": {
+    overview: ["MaterialX PBR Texture Set nạp bộ texture PBR (màu, roughness, metal, normal…) theo UV hoặc tri-planar.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Base Color": "Màu base.",
+      "Coat Roughness": "Map nhám lớp phủ.",
+      "Subsurface Color": "Màu subsurface.",
+      "Projection Type": "UV hay tri-planar.",
+      "Tri-Planar Blend": "Độ trộn tri-planar.",
+      "Tri-Planar Up Axis": "Trục lên.",
+      "Image Filter": "Lọc ảnh.",
+      "Metalness": "Map kim loại.",
+      "Specular Roughness": "Map độ nhám.",
+      "Subsurface Scale": "Tỉ lệ SSS.",
+      "Emission": "Map phát sáng.",
+      "Occlusion": "Map che khuất.",
+      "Default Values Mode": "Giá trị mặc định là dự phòng hay nhân.",
+      "Bump Style": "Height hay normal.",
+      "Bump Scale": "Tỉ lệ bump.",
+      "Height Map": "Map độ cao.",
+      "Normal Map": "Normal map.",
+      "Specular Color": "Màu specular.",
+      "Coat Color": "Màu coat.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+  "vop/hmtlxudimoffset": {
+    overview: ["MaterialX UDIM Offset dời UV theo ô UDIM.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "UDIM Patch": "Ô UDIM.",
+      "Texture Coordinates": "Toạ độ texture."
+    } }],
+  },
+  "vop/hmtlxudimpatch": {
+    overview: ["MaterialX UDIM Patch trả số ô UDIM của UV.", "Node MaterialX nội bộ của Houdini (tiền tố hmtlx), dùng trong mạng Karma/MaterialX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Texture Coordinates": "Toạ độ texture."
+    } }],
+  },
+  "vop/hsvtorgb": {
+    overview: ["HSV to RGB đổi màu HSV sang RGB.", ""],
+    terms: [["Cổng vào", "hsv."], ["Cổng ra", "rgb."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hsv.", "Lấy kết quả ở cổng rgb."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "HSV Color": "Màu hsv."
+    } }],
+  },
+  "vop/hueshift": {
+    overview: ["Hue Shift dịch hue của màu.", ""],
+    terms: [["Cổng vào", "shift, amp, clr."], ["Cổng ra", "nuClr."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng shift, amp, clr.", "Lấy kết quả ở cổng nuClr."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Shift Amount": "Lượng dịch.",
+      "Shift Amplitude": "Biên độ dịch.",
+      "Shift Color": "Màu shift."
+    } }],
+  },
+  "vop/hvecgetcompon": {
+    overview: ["Get Vector4 Component lấy một thành phần vector4.", ""],
+    terms: [["Cổng vào", "hvec."], ["Cổng ra", "fval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hvec.", "Lấy kết quả ở cổng fval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Vector4": "Vector4 vào.",
+      "Vector4 Component": "Thành phần."
+    } }],
+  },
+  "vop/hvecsetcompon": {
+    overview: ["Set Vector4 Component gán một thành phần vector4.", ""],
+    terms: [["Cổng vào", "hvec, fval."], ["Cổng ra", "newhvec."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hvec, fval.", "Lấy kết quả ở cổng newhvec."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Vector4": "Vector4 vào.",
+      "Vector4 Component": "Thành phần."
+    } }],
+  },
+  "vop/hvectofloat": {
+    overview: ["Vector4 to Floats tách vector4 thành 4 số.", ""],
+    terms: [["Cổng vào", "hvec."], ["Cổng ra", "fval1, fval2, fval3, fval4."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hvec.", "Lấy kết quả ở cổng fval1, fval2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Vector4": "Vector4 vào."
+    } }],
+  },
+  "vop/hvectohmatx": {
+    overview: ["Vector4s to Matrix4 ghép 4 hàng thành ma trận 4×4.", ""],
+    terms: [["Cổng vào", "vval1, vval2, vval3, vval4."], ["Cổng ra", "matx."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng vval1, vval2, vval3.", "Lấy kết quả ở cổng matx."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Row 1": "Hàng 1.",
+      "Row 2": "Hàng 2.",
+      "Row 3": "Hàng 3.",
+      "Row 4": "Hàng 4."
+    } }],
+  },
+  "vop/hvectovec": {
+    overview: ["Vector4 to Vector tách vector4 thành vector + số thứ tư.", ""],
+    terms: [["Cổng vào", "hvec."], ["Cổng ra", "vec, fval4."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hvec.", "Lấy kết quả ở cổng vec, fval4."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Vector4": "Vector4 vào."
+    } }],
+  },
+  "vop/hvectovec2": {
+    overview: ["Vector4 to Vector2 tách vector4 thành hai vector2.", ""],
+    terms: [["Cổng vào", "hvec."], ["Cổng ra", "vec2, avec2."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hvec.", "Lấy kết quả ở cổng vec2, avec2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Vector4": "Vector4 vào."
+    } }],
+  },
+  "vop/if": {
+    overview: ["If Then Block (cũ) chạy mạng con khi điều kiện đúng/sai.", "Nay dùng Block Begin/End If."],
+    terms: [["Cổng vào", "condition, next."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng condition, next."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Condition": "Chạy khi đúng hay sai."
+    } }],
+  },
+  "vop/ifconnected": {
+    overview: ["If Connected trả cổng 1 nếu được nối, ngược lại trả cổng 2.", ""],
+    terms: [["Cổng vào", "connected, notconnected."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng connected, notconnected.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Default Value": "Giá trị mặc định."
+    } }],
+  },
+  "vop/illuminance": {
+    overview: ["Illuminance Loop lặp qua từng đèn trong shader.", ""],
+    terms: [["Cổng vào", "P, N, angle, lighttype, lightmask, lightexport, next."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, angle."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/image3d": {
+    overview: ["Image 3D (procedural) nạp ảnh 3D i3d thành geometry lúc render.", ""],
+    terms: [["Cổng vào", "file, channel, density, log, filter, width."], ["Cổng ra", "geometry."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, channel, density.", "Lấy kết quả ở cổng geometry."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Filter": "Bộ lọc texture chung.",
+      "Filter Width": "Độ rộng lọc.",
+      "I3D File": "File i3d.",
+      "Density Channel": "Kênh mật độ.",
+      "Density Threshold": "Ngưỡng mật độ.",
+      "Level Of Detail": "Mức chi tiết.",
+      "Bounding Box": "Cách xác định khung bao.",
+      "SOP Bounds": "SOP dùng làm khung bao.",
+      "Min Bounds": "Góc nhỏ khung bao.",
+      "Max Bounds": "Góc lớn khung bao."
+    } }],
+  },
+  "vop/image3dvolume": {
+    overview: ["Image 3D Volume nạp i3d thành volume lúc render.", ""],
+    terms: [["Cổng vào", "file."], ["Cổng ra", "geometry."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file.", "Lấy kết quả ở cổng geometry."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "I3D File": "File i3d.",
+      "Bounding Box": "Cách xác định khung bao.",
+      "SOP Bounds": "SOP dùng làm khung bao.",
+      "Min Bounds": "Góc nhỏ khung bao.",
+      "Max Bounds": "Góc lớn khung bao."
+    } }],
+  },
+  "vop/importance_remap": {
+    overview: ["Importance Remap ánh xạ UV theo độ sáng map để lấy mẫu quan trọng.", ""],
+    terms: [["Cổng vào", "map, uv_in, maxres."], ["Cổng ra", "uv_out."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng map, uv_in, maxres.", "Lấy kết quả ở cổng uv_out."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Maximum Resolution": "Độ phân giải tối đa.",
+      "Texture Map": "File texture."
+    } }],
+  },
+  "vop/importattrib": {
+    overview: ["Import Attribute đọc thuộc tính từ input khác (COP VOP).", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "OP Input Index": "Input.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/importdetail": {
+    overview: ["Import Detail Attribute đọc thuộc tính detail từ geometry khác.", ""],
+    terms: [["Cổng vào", "defvalue, file, attribute."], ["Cổng ra", "result, success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng defvalue, file, attribute.", "Lấy kết quả ở cổng result, success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File": "Geometry nguồn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/importpoint": {
+    overview: ["Import Điểm Attribute đọc thuộc tính điểm từ geometry khác.", ""],
+    terms: [["Cổng vào", "defvalue, file, attribute, ptnum."], ["Cổng ra", "result, success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng defvalue, file, attribute.", "Lấy kết quả ở cổng result, success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File": "Geometry nguồn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/importprim": {
+    overview: ["Import Primitive Attribute đọc thuộc tính primitive từ geometry khác.", ""],
+    terms: [["Cổng vào", "defvalue, file, attribute, primnum."], ["Cổng ra", "result, success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng defvalue, file, attribute.", "Lấy kết quả ở cổng result, success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File": "Geometry nguồn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/importvertex": {
+    overview: ["Import Vertex Attribute đọc thuộc tính vertex từ geometry khác.", ""],
+    terms: [["Cổng vào", "defvalue, file, attribute, primnum, vtxnum."], ["Cổng ra", "result, success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng defvalue, file, attribute.", "Lấy kết quả ở cổng result, success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File": "Geometry nguồn.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/indirectlighting": {
+    overview: ["Indirect Lighting tính ánh sáng gián tiếp (phản xạ, khúc xạ, khuếch tán).", ""],
+    terms: [["Cổng vào", "F, P, I, SID, Time, raystyle, samplingquality, doscope, scope, domaxdist…."], ["Cổng ra", "clr, nsam."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng F, P, I.", "Lấy kết quả ở cổng clr, nsam."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ray Style": "Loại tia.",
+      "Sampling Quality": "Chất lượng mẫu.",
+      "doscope": "Bật phạm vi.",
+      "Scope": "Phạm vi object.",
+      "domaxdist": "Bật quãng tối đa.",
+      "Max Ray Distance": "Quãng tia tối đa."
+    } }],
+  },
+  "vop/ingroup": {
+    overview: ["In Group kiểm tra điểm/primitive hiện tại có thuộc nhóm.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Group": "Nhóm áp dụng.",
+      "Point Number": "Số thứ tự điểm."
+    } }],
+  },
+  "vop/inline": {
+    overview: ["Inline Code chèn đoạn VEX tự viết vào mạng VOP, khai báo tối đa 16 đầu ra.", ""],
+    terms: [["Cổng vào", "next."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng next."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Inline VEX Code": "Đoạn mã VEX.",
+      "Outer Code": "Mã đặt ngoài hàm (khai báo hàm phụ).",
+      "Expand Expressions in Code": "Thay biểu thức $… trong mã.",
+      "Include Files": "Thêm files vào giao diện.",
+      "Output 1 Type": "Kiểu của đầu ra 1.",
+      "Output 1 Name": "Tên biến của đầu ra 1.",
+      "outlabel1": "Nhãn hiển thị của đầu ra 1.",
+      "Output 2 Type": "Kiểu của đầu ra 2.",
+      "Output 2 Name": "Tên biến của đầu ra 2.",
+      "outlabel2": "Nhãn hiển thị của đầu ra 2.",
+      "Output 3 Type": "Kiểu của đầu ra 3.",
+      "Output 3 Name": "Tên biến của đầu ra 3.",
+      "outlabel3": "Nhãn hiển thị của đầu ra 3.",
+      "Output 4 Type": "Kiểu của đầu ra 4.",
+      "Output 4 Name": "Tên biến của đầu ra 4.",
+      "outlabel4": "Nhãn hiển thị của đầu ra 4.",
+      "Output 5 Type": "Kiểu của đầu ra 5.",
+      "Output 5 Name": "Tên biến của đầu ra 5.",
+      "outlabel5": "Nhãn hiển thị của đầu ra 5.",
+      "Output 6 Type": "Kiểu của đầu ra 6.",
+      "Output 6 Name": "Tên biến của đầu ra 6.",
+      "outlabel6": "Nhãn hiển thị của đầu ra 6.",
+      "Output 7 Type": "Kiểu của đầu ra 7.",
+      "Output 7 Name": "Tên biến của đầu ra 7.",
+      "outlabel7": "Nhãn hiển thị của đầu ra 7.",
+      "Output 8 Type": "Kiểu của đầu ra 8.",
+      "Output 8 Name": "Tên biến của đầu ra 8.",
+      "outlabel8": "Nhãn hiển thị của đầu ra 8.",
+      "Output 9 Type": "Kiểu của đầu ra 9.",
+      "Output 9 Name": "Tên biến của đầu ra 9.",
+      "outlabel9": "Nhãn hiển thị của đầu ra 9.",
+      "Output 10 Type": "Kiểu của đầu ra 10.",
+      "Output 10 Name": "Tên biến của đầu ra 10.",
+      "outlabel10": "Nhãn hiển thị của đầu ra 10.",
+      "Output 11 Type": "Kiểu của đầu ra 11.",
+      "Output 11 Name": "Tên biến của đầu ra 11.",
+      "outlabel11": "Nhãn hiển thị của đầu ra 11.",
+      "Output 12 Type": "Kiểu của đầu ra 12.",
+      "Output 12 Name": "Tên biến của đầu ra 12.",
+      "outlabel12": "Nhãn hiển thị của đầu ra 12.",
+      "Output 13 Type": "Kiểu của đầu ra 13.",
+      "Output 13 Name": "Tên biến của đầu ra 13.",
+      "outlabel13": "Nhãn hiển thị của đầu ra 13.",
+      "Output 14 Type": "Kiểu của đầu ra 14.",
+      "Output 14 Name": "Tên biến của đầu ra 14.",
+      "outlabel14": "Nhãn hiển thị của đầu ra 14.",
+      "Output 15 Type": "Kiểu của đầu ra 15.",
+      "Output 15 Name": "Tên biến của đầu ra 15.",
+      "outlabel15": "Nhãn hiển thị của đầu ra 15.",
+      "Output 16 Type": "Kiểu của đầu ra 16.",
+      "Output 16 Name": "Tên biến của đầu ra 16.",
+      "outlabel16": "Nhãn hiển thị của đầu ra 16.",
+      "Output 17 Type": "Kiểu của đầu ra 17.",
+      "Output 17 Name": "Tên biến của đầu ra 17.",
+      "outlabel17": "Nhãn hiển thị của đầu ra 17.",
+      "Output 18 Type": "Kiểu của đầu ra 18.",
+      "Output 18 Name": "Tên biến của đầu ra 18.",
+      "outlabel18": "Nhãn hiển thị của đầu ra 18.",
+      "Output 19 Type": "Kiểu của đầu ra 19.",
+      "Output 19 Name": "Tên biến của đầu ra 19.",
+      "outlabel19": "Nhãn hiển thị của đầu ra 19.",
+      "Output 20 Type": "Kiểu của đầu ra 20.",
+      "Output 20 Name": "Tên biến của đầu ra 20.",
+      "outlabel20": "Nhãn hiển thị của đầu ra 20.",
+      "Output 21 Type": "Kiểu của đầu ra 21.",
+      "Output 21 Name": "Tên biến của đầu ra 21.",
+      "outlabel21": "Nhãn hiển thị của đầu ra 21.",
+      "Output 22 Type": "Kiểu của đầu ra 22.",
+      "Output 22 Name": "Tên biến của đầu ra 22.",
+      "outlabel22": "Nhãn hiển thị của đầu ra 22.",
+      "Output 23 Type": "Kiểu của đầu ra 23.",
+      "Output 23 Name": "Tên biến của đầu ra 23.",
+      "outlabel23": "Nhãn hiển thị của đầu ra 23.",
+      "Output 24 Type": "Kiểu của đầu ra 24.",
+      "Output 24 Name": "Tên biến của đầu ra 24.",
+      "outlabel24": "Nhãn hiển thị của đầu ra 24.",
+      "Output 25 Type": "Kiểu của đầu ra 25.",
+      "Output 25 Name": "Tên biến của đầu ra 25.",
+      "outlabel25": "Nhãn hiển thị của đầu ra 25.",
+      "Output 26 Type": "Kiểu của đầu ra 26.",
+      "Output 26 Name": "Tên biến của đầu ra 26.",
+      "outlabel26": "Nhãn hiển thị của đầu ra 26.",
+      "Output 27 Type": "Kiểu của đầu ra 27.",
+      "Output 27 Name": "Tên biến của đầu ra 27.",
+      "outlabel27": "Nhãn hiển thị của đầu ra 27.",
+      "Output 28 Type": "Kiểu của đầu ra 28.",
+      "Output 28 Name": "Tên biến của đầu ra 28.",
+      "outlabel28": "Nhãn hiển thị của đầu ra 28.",
+      "Output 29 Type": "Kiểu của đầu ra 29.",
+      "Output 29 Name": "Tên biến của đầu ra 29.",
+      "outlabel29": "Nhãn hiển thị của đầu ra 29.",
+      "Output 30 Type": "Kiểu của đầu ra 30.",
+      "Output 30 Name": "Tên biến của đầu ra 30.",
+      "outlabel30": "Nhãn hiển thị của đầu ra 30.",
+      "Output 31 Type": "Kiểu của đầu ra 31.",
+      "Output 31 Name": "Tên biến của đầu ra 31.",
+      "outlabel31": "Nhãn hiển thị của đầu ra 31.",
+      "Output 32 Type": "Kiểu của đầu ra 32.",
+      "Output 32 Name": "Tên biến của đầu ra 32.",
+      "outlabel32": "Nhãn hiển thị của đầu ra 32."
+    } }],
+  },
+  "vop/inprimorptgroup": {
+    overview: ["In Point/Primitive Group kiểm tra phần tử thuộc nhóm trong geometry khác.", ""],
+    terms: [["Cổng vào", "filename, group, class, primorpt."], ["Cổng ra", "found."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filename, group, class.", "Lấy kết quả ở cổng found."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Class": "Điểm hay primitive.",
+      "Point or Primitive": "Số phần tử.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Group": "Nhóm áp dụng."
+    } }],
+  },
+  "vop/insert": {
+    overview: ["Insert chèn phần tử vào mảng tại chỉ số.", ""],
+    terms: [["Cổng vào", "array, index, value."], ["Cổng ra", "newarray."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng array, index, value.", "Lấy kết quả ở cổng newarray."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Index": "Chỉ số.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/integrate3d": {
+    overview: ["Integrate 3D tích phân giá trị ảnh 3D dọc đoạn thẳng.", ""],
+    terms: [["Cổng vào", "image3d, channel, startpos, endpos, filter, width, accuracy, scale, maxlimit."], ["Cổng ra", "integr."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng image3d, channel, startpos.", "Lấy kết quả ở cổng integr."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Channel": "Kênh.",
+      "Filter Type": "Bộ lọc khử răng cưa.",
+      "Filter Width": "Độ rộng lọc.",
+      "3D Image": "File i3d.",
+      "Start Position": "Điểm đầu.",
+      "End Position": "Điểm cuối.",
+      "Accuracy": "Độ chính xác.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/integrate3dclip": {
+    overview: ["Integrate 3D Clip tích phân tới khi đạt giới hạn.", ""],
+    terms: [["Cổng vào", "image3d, channel, startpos, endpos, limit, filter, width, accuracy, scale."], ["Cổng ra", "result, limitpos."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng image3d, channel, startpos.", "Lấy kết quả ở cổng result, limitpos."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Channel": "Kênh.",
+      "Filter Type": "Bộ lọc khử răng cưa.",
+      "Filter Width": "Độ rộng lọc.",
+      "3D Image": "File i3d.",
+      "Start Position": "Điểm đầu.",
+      "End Position": "Điểm cuối.",
+      "Limit": "Giới hạn.",
+      "Accuracy": "Độ chính xác."
+    } }],
+  },
+  "vop/intersect": {
+    overview: ["Intersect bắn tia vào geometry và trả primitive, vị trí, uv chạm.", ""],
+    terms: [["Cổng vào", "file, rayorig, raydir, farthest."], ["Cổng ra", "prim, pos, u, v."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, rayorig, raydir.", "Lấy kết quả ở cổng prim, pos."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ray Origin": "Gốc tia.",
+      "Farthest From Ray Origin": "Lấy điểm chạm xa nhất.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Ray Direction": "Hướng tia."
+    } }],
+  },
+  "vop/intersect3d": {
+    overview: ["Intersect 3D tìm điểm tia chạm mật độ trong ảnh 3D.", ""],
+    terms: [["Cổng vào", "image3d, channel, startpos, endpos, density, filter, width."], ["Cổng ra", "hit, hitpos."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng image3d, channel, startpos.", "Lấy kết quả ở cổng hit, hitpos."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "Filter Type": "Bộ lọc khử răng cưa.",
+      "Filter Width": "Độ rộng lọc.",
+      "3D Image": "File i3d.",
+      "Start Position": "Điểm đầu.",
+      "End Position": "Điểm cuối.",
+      "Density": "Ngưỡng mật độ."
+    } }],
+  },
+  "vop/intersectall": {
+    overview: ["Intersect All trả mọi điểm tia chạm geometry.", ""],
+    terms: [["Cổng vào", "file, group, rayorig, raydir."], ["Cổng ra", "numhit, pos, prim, uvw."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, group, rayorig.", "Lấy kết quả ở cổng numhit, pos."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ray Origin": "Gốc tia.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Primitive Group": "Nhóm primitive.",
+      "Ray Direction": "Hướng tia."
+    } }],
+  },
+  "vop/inttofloat": {
+    overview: ["Integer to Float đổi int sang float.", ""],
+    terms: [["Cổng vào", "ival."], ["Cổng ra", "fval."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng ival.", "Lấy kết quả ở cổng fval."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Integer Input": "Giá trị int."
+    } }],
+  },
+  "vop/inttovec": {
+    overview: ["Integers to Vector ghép 3 int thành vector.", ""],
+    terms: [["Cổng vào", "int1, int2, int3."], ["Cổng ra", "vec."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng int1, int2, int3.", "Lấy kết quả ở cổng vec."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Component 1": "Thành phần thứ 1.",
+      "Component 2": "Thành phần thứ 2.",
+      "Component 3": "Thành phần thứ 3."
+    } }],
+  },
+  "vop/invert": {
+    overview: ["Invert trả nghịch đảo (số hoặc ma trận).", ""],
+    terms: [["Cổng vào", "val."], ["Cổng ra", "inverse."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val.", "Lấy kết quả ở cổng inverse."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/irradiance": {
+    overview: ["Irradiance tính chiếu sáng môi trường tại điểm.", ""],
+    terms: [["Cổng vào", "P, N, bias, maxdist, samples, envtint, bgcolor, scope, categories."], ["Cổng ra", "gillum."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng P, N, bias.", "Lấy kết quả ở cổng gillum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Maximum Ray Distance": "Quãng tia tối đa.",
+      "Number Of Samples": "Số mẫu.",
+      "Environment Object": "Object môi trường.",
+      "Environment Tint": "Màu phủ môi trường.",
+      "Object Selection": "Object tham gia.",
+      "Bias": "Độ lệch, đẩy kết quả về một phía.",
+      "Environment Map": "Map môi trường.",
+      "Background Color": "Màu background.",
+      "Object Scope": "Phạm vi object."
+    } }],
+  },
 };
