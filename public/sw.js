@@ -1,5 +1,5 @@
 // Service worker: chạy offline. Trang + dữ liệu được lưu khi mở lần đầu, cập nhật ngầm khi có mạng.
-const VERSION = "buddini-v3.20";
+const VERSION = "buddini-v3.21";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./favicon.ico", "./data/nodes.json", "./data/pages.json"];
 
 self.addEventListener("install", e => {
