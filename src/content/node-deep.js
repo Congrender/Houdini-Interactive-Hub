@@ -80188,4 +80188,809 @@ export default {
       "Object Scope": "Phạm vi object."
     } }],
   },
+
+  "vop/isalpha": {
+    overview: ["Is Alpha kiểm tra chuỗi chỉ gồm chữ cái.", ""],
+    terms: [["Cổng vào", "string."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng string.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "String": "Chuỗi."
+    } }],
+  },
+  "vop/isconnected": {
+    overview: ["Is Connected trả 1 nếu cổng vào được nối.", ""],
+    terms: [["Cổng vào", "input."], ["Cổng ra", "connected."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input.", "Lấy kết quả ở cổng connected."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/isdigit": {
+    overview: ["Is Digit kiểm tra chuỗi chỉ gồm chữ số.", ""],
+    terms: [["Cổng vào", "string."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng string.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "String": "Chuỗi."
+    } }],
+  },
+  "vop/isfinite": {
+    overview: ["Is Finite kiểm tra số hữu hạn.", ""],
+    terms: [["Cổng vào", "val."], ["Cổng ra", "isfinite."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val.", "Lấy kết quả ở cổng isfinite."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/isfog": {
+    overview: ["Is Fog Ray trả 1 khi shader đang chạy cho tia sương.", ""],
+    terms: [["Cổng ra", "isfog."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng isfog."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/isfrontface": {
+    overview: ["Is Front Face kiểm tra mặt đang hướng về camera.", ""],
+    terms: [["Cổng vào", "I, N."], ["Cổng ra", "front."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng I, N.", "Lấy kết quả ở cổng front."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/isnan": {
+    overview: ["Is NaN kiểm tra giá trị không phải số.", ""],
+    terms: [["Cổng vào", "val."], ["Cổng ra", "isnan."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng val.", "Lấy kết quả ở cổng isnan."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/isshadow": {
+    overview: ["Is Shadow Ray trả 1 khi đang tính tia bóng.", ""],
+    terms: [["Cổng ra", "isshadow."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng isshadow."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/jitteredhairnormal": {
+    overview: ["Jittered Hair Normal làm rung pháp tuyến tóc cho highlight tự nhiên.", ""],
+    terms: [["Cổng vào", "hairNn, freq, tex_coord."], ["Cổng ra", "_hairNn."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng hairNn, freq, tex_coord.", "Lấy kết quả ở cổng _hairNn."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Hair Normal": "Pháp tuyến tóc.",
+      "Jitter Frequency": "Tần số rung.",
+      "Direction": "Hướng."
+    } }],
+  },
+  "vop/join": {
+    overview: ["Join String nối mảng chuỗi bằng ký tự ngăn.", ""],
+    terms: [["Cổng vào", "strings, spacer."], ["Cổng ra", "joinedstring."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng strings, spacer.", "Lấy kết quả ở cổng joinedstring."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Separators": "Ký tự ngăn."
+    } }],
+  },
+  "vop/kinefx--addjoint": {
+    overview: ["Add Joint thêm một khớp mới vào skeleton.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "name, xform, parent."], ["Cổng ra", "ptnum."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng name, xform, parent.", "Lấy kết quả ở cổng ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Name": "Tên.",
+      "Color": "Màu."
+    } }],
+  },
+  "vop/kinefx--bindpointtransform": {
+    overview: ["Bind Point Transform đọc transform khớp và gắn tham số điều khiển.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng ra", "file, ptnum, xform, localxform, efflocalxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng file, ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--blendtransforms": {
+    overview: ["Blend Transforms trộn hai transform.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xform1, xform2, components, bias."], ["Cổng ra", "xform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xform1, xform2, components.", "Lấy kết quả ở cổng xform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Components": "Thành phần áp dụng (dịch, xoay, scale).",
+      "Bias": "Độ lệch, đẩy kết quả về một phía."
+    } }],
+  },
+  "vop/kinefx--collidegeometry": {
+    overview: ["Collide Geometry đẩy transform ra khỏi geometry va chạm.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "geometryfile, oppathgeo, targetxform, type, orientationattribute, direction, distance, matchorientation, blenddistance, jointaxistoorient."], ["Cổng ra", "out_targetxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng geometryfile, oppathgeo, targetxform.", "Lấy kết quả ở cổng out_targetxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Orientation Attribute": "Thuộc tính hướng.",
+      "Collision Distance": "Khoảng va chạm.",
+      "Match Orientation": "Theo hướng bề mặt khi nào.",
+      "Blend Distance": "Khoảng trộn.",
+      "Joint Axis To Orient": "Trục khớp cần xoay.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Type": "Kiểu.",
+      "Direction": "Hướng."
+    } }],
+  },
+  "vop/kinefx--combinelocaltransform": {
+    overview: ["Combine Local Transform tính transform world từ local và cha.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "parentworld, parentlocal, localxform, scaleinheritance."], ["Cổng ra", "xform, localxform, effectivelocal."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng parentworld, parentlocal, localxform.", "Lấy kết quả ở cổng xform, localxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/kinefx--dirtochild": {
+    overview: ["Direction to Child trả vector từ khớp tới khớp con.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, oppath, pt, refchild, norm, local."], ["Cổng ra", "vec."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, oppath, pt.", "Lấy kết quả ở cổng vec."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Ignore Leaf Children": "Bỏ khớp lá.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm).",
+      "Reference Child Index": "Chỉ số khớp con dùng làm tham chiếu.",
+      "Reference Child Name": "Tên khớp con tham chiếu.",
+      "Normalize": "Chuẩn hoá vector.",
+      "Local Space": "Tính theo không gian cục bộ."
+    } }],
+  },
+  "vop/kinefx--dirtoparent": {
+    overview: ["Direction to Parent trả vector từ khớp tới khớp cha.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, oppath, pt, norm, local."], ["Cổng ra", "vec."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, oppath, pt.", "Lấy kết quả ở cổng vec."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm).",
+      "Normalize": "Chuẩn hoá vector.",
+      "Local Space": "Tính theo không gian cục bộ."
+    } }],
+  },
+  "vop/kinefx--extractlocaltransform": {
+    overview: ["Extract Local Transform tách transform local khỏi world.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xform, parentxform, parentlocal, scaleinheritance."], ["Cổng ra", "outxform, localxform, efflocalxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xform, parentxform, parentlocal.", "Lấy kết quả ở cổng outxform, localxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/kinefx--filterpointxforms": {
+    overview: ["Filter Point Transforms lấy transform một khớp từ mảng.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, querypt, pts, xforms, localxforms, efflocalxforms."], ["Cổng ra", "outfile, ptout, xform, localxform, efflocalxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, querypt, pts.", "Lấy kết quả ở cổng outfile, ptout."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Group": "Nhóm áp dụng.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--findpointxform": {
+    overview: ["Find Point Transform tìm khớp tương ứng trong skeleton khác.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "srcfile, srcpt, searchfile, mappingattribname, attribtomatch."], ["Cổng ra", "outfile, ptout, xform, localxform, efflocalxform, scaleinheritance, success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng srcfile, srcpt, searchfile.", "Lấy kết quả ở cổng outfile, ptout."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Search File": "Skeleton tìm.",
+      "Search Geometry Path": "Đường dẫn skeleton tìm.",
+      "Source File": "Skeleton nguồn.",
+      "Source Geometry Path": "Đường dẫn nguồn.",
+      "Map Using": "Cách ghép.",
+      "Mapping Attribute Name": "Thuộc tính mapping.",
+      "Attribute to Match": "Thuộc tính ghép."
+    } }],
+  },
+  "vop/kinefx--foreachtransform": {
+    overview: ["For-Each Transform lặp qua mảng transform.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xforms."], ["Cổng ra", "_xforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xforms.", "Lấy kết quả ở cổng _xforms."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+
+    } }],
+  },
+  "vop/kinefx--getdescendantxforms": {
+    overview: ["Get Descendant Transforms lấy transform mọi khớp con cháu.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, xform, localxform, maxdepth."], ["Cổng ra", "fileout, pts, xforms, localxforms, efflocalxforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, xform.", "Lấy kết quả ở cổng fileout, pts."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Traversal Depth": "Độ sâu duyệt.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy."
+    } }],
+  },
+  "vop/kinefx--getfbikattribs": {
+    overview: ["Get FBIK Attributes đọc dữ liệu cấu hình cho full-body IK.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng ra", "xforms, parents, jointoptions, targetxforms, targets, targetoptions."]],
+    howto: [{"t": "Cách dùng", "steps": ["Lấy kết quả ở cổng xforms, parents."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Targets File": "Nguồn mục tiêu.",
+      "Targets Geometry Path": "Đường dẫn mục tiêu.",
+      "Mapping Attribute": "Thuộc tính mapping.",
+      "Pin Root": "Ghim gốc.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Configuration Attribute": "Thuộc tính cấu hình khớp."
+    } }],
+  },
+  "vop/kinefx--getfullbodycom": {
+    overview: ["Get Full Body COM tính trọng tâm toàn thân.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, configurationattrib."], ["Cổng ra", "com."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, configurationattrib.", "Lấy kết quả ở cổng com."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Configuration Attribute": "Thuộc tính cấu hình khớp."
+    } }],
+  },
+  "vop/kinefx--getjointchainaxes": {
+    overview: ["Get Joint Chain Axes tính trục chính, phụ, pole của chuỗi khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, refchild."], ["Cổng ra", "primary, secondary, pole, clampdelta."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, refchild.", "Lấy kết quả ở cổng primary, secondary."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Clamp to Closest Cardinal Vector": "Bắt về trục gần nhất.",
+      "Clamp Method": "Cách bắt trục.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm).",
+      "Reference Child Index": "Chỉ số khớp con dùng làm tham chiếu."
+    } }],
+  },
+  "vop/kinefx--getparenttransform": {
+    overview: ["Get Parent Transform đọc transform khớp cha.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt."], ["Cổng ra", "outfile, ptnum, xform, localxform, efflocalxform, scaleinheritance."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt.", "Lấy kết quả ở cổng outfile, ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--getpointparent": {
+    overview: ["Get Point Parent trả số điểm của khớp cha.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt."], ["Cổng ra", "fileout, ptnum."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt.", "Lấy kết quả ở cổng fileout, ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--getpointtransform": {
+    overview: ["Get Point Transform đọc transform một khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt."], ["Cổng ra", "outfile, ptnum, xform, localxform, efflocalxform, scaleinheritance."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt.", "Lấy kết quả ở cổng outfile, ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--getpointtransforms": {
+    overview: ["Get Point Transforms đọc transform nhiều khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, group."], ["Cổng ra", "outfile, pts, xforms, localxforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, group.", "Lấy kết quả ở cổng outfile, pts."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Group": "Nhóm áp dụng."
+    } }],
+  },
+  "vop/kinefx--jointangle": {
+    overview: ["Joint Angle trả góc giữa khớp cha và con tại khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, refchild."], ["Cổng ra", "angle."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, refchild.", "Lấy kết quả ở cổng angle."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm).",
+      "Reference Child Index": "Chỉ số khớp con dùng làm tham chiếu.",
+      "Reference Child Name": "Tên khớp con tham chiếu."
+    } }],
+  },
+  "vop/kinefx--lookat": {
+    overview: ["Look At tạo transform hướng từ điểm này tới điểm kia.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "from, to, up."], ["Cổng ra", "outxform, outbasis."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng from, to, up.", "Lấy kết quả ở cổng outxform, outbasis."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Look At Axis": "Trục hướng về mục tiêu.",
+      "Up Axis": "Trục hướng lên."
+    } }],
+  },
+  "vop/kinefx--lookatconstraint": {
+    overview: ["Look At Constraint xoay transform nhìn về mục tiêu.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xform, lookat, lookup, blend."], ["Cổng ra", "xform_2."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xform, lookat, lookup.", "Lấy kết quả ở cổng xform_2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Look At Axis": "Trục hướng về mục tiêu.",
+      "Up Axis": "Trục hướng lên.",
+      "Update Offset": "Cập nhật độ lệch hiện tại.",
+      "Clear Offset": "Xoá độ lệch.",
+      "Blend": "Mức trộn."
+    } }],
+  },
+  "vop/kinefx--mappoint": {
+    overview: ["Map Point ghi mapping giữa khớp hai skeleton.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, reffile, refpt, refattrib."], ["Cổng ra", "mapping."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, reffile.", "Lấy kết quả ở cổng mapping."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Reference Attribute": "Thuộc tính tham chiếu.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point": "Khớp.",
+      "Reference File": "Nguồn skeleton tham chiếu.",
+      "Reference Geometry Path": "Đường dẫn geometry tham chiếu.",
+      "Reference Point": "Khớp tham chiếu."
+    } }],
+  },
+  "vop/kinefx--offsettransform": {
+    overview: ["Offset Transform cộng một độ lệch dịch/xoay vào transform.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xform, offset, trs, xyz, t, r, s, p, pr."], ["Cổng ra", "outxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xform, offset, trs.", "Lấy kết quả ở cổng outxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Translate": "Dịch.",
+      "Rotate": "Xoay.",
+      "Invert Offset": "Đảo độ lệch.",
+      "Pivot Rotate": "Xoay pivot.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Mode": "Chế độ.",
+      "Transform Order": "Thứ tự biến đổi.",
+      "Rotation Order": "Thứ tự xoay.",
+      "Pivot": "Điểm xoay."
+    } }],
+  },
+  "vop/kinefx--parentblend": {
+    overview: ["Parent Blend trộn giữa cha cũ và cha mới.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "parent, parentbind, newparent, newparentbind, blend, components."], ["Cổng ra", "outparent."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng parent, parentbind, newparent.", "Lấy kết quả ở cổng outparent."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Components": "Thành phần áp dụng (dịch, xoay, scale).",
+      "Blend": "Mức trộn."
+    } }],
+  },
+  "vop/kinefx--parentconstraint": {
+    overview: ["Parent Constraint gắn transform theo một cha mới.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "xform, parent, parentbind, newparent, newparentbind, blend, components."], ["Cổng ra", "outxform, outparent."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng xform, parent, parentbind.", "Lấy kết quả ở cổng outxform, outparent."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Update Offset": "Cập nhật độ lệch hiện tại.",
+      "Clear Offset": "Xoá độ lệch.",
+      "Blend": "Mức trộn.",
+      "Components": "Thành phần áp dụng (dịch, xoay, scale)."
+    } }],
+  },
+  "vop/kinefx--posedifference": {
+    overview: ["Pose Difference tính độ lệch pose giữa hai skeleton.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, reffile, pt, refpt, attrib, components, invert."], ["Cổng ra", "diff, xform, refxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, reffile, pt.", "Lấy kết quả ở cổng diff, xform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transform Attribute": "Thuộc tính transform.",
+      "Translate in Reference Space": "Dịch theo không gian tham chiếu.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Reference File": "Nguồn skeleton tham chiếu.",
+      "Reference Geometry Path": "Đường dẫn geometry tham chiếu.",
+      "Point": "Khớp.",
+      "Reference Point": "Khớp tham chiếu.",
+      "Components": "Thành phần áp dụng (dịch, xoay, scale).",
+      "Invert": "Đảo."
+    } }],
+  },
+  "vop/kinefx--realisticshoulder": {
+    overview: ["Realistic Shoulder xoay xương đòn theo tay để vai trông tự nhiên.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "filerest, claviclept, shoulderpt, armpt, handpt, lookat_clavicle, lookup_clavicle, rotationthreshold, propagaterotation, handpin…."], ["Cổng ra", "out_claviclept, claviclexform, out_shoulderpt, shoulderxform, out_armpt, armxform, out_handpt, handxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filerest, claviclept, shoulderpt.", "Lấy kết quả ở cổng out_claviclept, claviclexform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File Rest Pose": "Nguồn rest pose.",
+      "Arm Rotation Threshold": "Ngưỡng xoay tay.",
+      "Propagate Rotation": "Lan xoay xuống tay.",
+      "Hand Pin": "Ghim bàn tay.",
+      "Limit Clavicle Downward Rotation": "Giới hạn hạ xương đòn.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Active": "Bật node/tham số."
+    } }],
+  },
+  "vop/kinefx--realisticshoulder-": {
+    overview: ["Realistic Shoulder xoay xương đòn theo tay để vai trông tự nhiên (bản cũ).", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "filerest, claviclept, shoulderpt, armpt, handpt, lookat_clavicle, lookup_clavicle, rotationthreshold, propagaterotation, handpin…."], ["Cổng ra", "out_claviclept, claviclexform, out_shoulderpt, shoulderxform, out_armpt, armxform, out_handpt, handxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filerest, claviclept, shoulderpt.", "Lấy kết quả ở cổng out_claviclept, claviclexform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "File Rest Pose": "Nguồn rest pose.",
+      "Arm Rotation Threshold": "Ngưỡng xoay tay.",
+      "Propagate Rotation": "Lan xoay xuống tay.",
+      "Hand Pin": "Ghim bàn tay.",
+      "Limit Clavicle Downward Rotation": "Giới hạn hạ xương đòn.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Active": "Bật node/tham số."
+    } }],
+  },
+  "vop/kinefx--resolvemapping": {
+    overview: ["Resolve Mapping tìm khớp đã được map trong skeleton khác.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, reffile, attribname."], ["Cổng ra", "mappedfile, mappedpt."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, reffile.", "Lấy kết quả ở cổng mappedfile, mappedpt."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Mapped File": "Skeleton được map.",
+      "Mapped Point": "Khớp được map.",
+      "Mapping Attribute": "Thuộc tính mapping.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Reference Geometry Path": "Đường dẫn geometry tham chiếu.",
+      "Reference File": "Nguồn skeleton tham chiếu."
+    } }],
+  },
+  "vop/kinefx--reversefoot": {
+    overview: ["Reverse Foot giải rig bàn chân ngược.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "anklexform, ballxform, toexform, heelpivotxform, toepivotxform, ballpivotxform, innerfootpivotxform, outerfootpivotxform, pivotfrontaxis, pivotsideaxis…."], ["Cổng ra", "out_anklexform, out_ballxform, out_toexform, out_heelpivotxform, out_toepivotxform, out_ballpivotxform, out_innerfootxform, out_outerfootxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng anklexform, ballxform, toexform.", "Lấy kết quả ở cổng out_anklexform, out_ballxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Pivot Front Axis": "Trục trước của pivot.",
+      "Pivot Side Axis": "Trục ngang.",
+      "Roll": "Lăn bàn chân.",
+      "Bend Limit Angle": "Góc giới hạn gập.",
+      "Toe Straight Angle": "Góc duỗi ngón.",
+      "Heel Lift": "Nhấc gót.",
+      "Ball Lift": "Nhấc bàn.",
+      "Toe Lift": "Nhấc ngón.",
+      "Heel Pivot": "Xoay quanh gót.",
+      "Ball Pivot": "Xoay quanh bàn.",
+      "Toe Pivot": "Xoay quanh ngón.",
+      "Foot Twist": "Xoắn bàn chân."
+    } }],
+  },
+  "vop/kinefx--setpointtransform": {
+    overview: ["Set Point Transform ghi transform một khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "pt, xform, localxform, efflocalxform, active."], ["Cổng ra", "ptnum."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng pt, xform, localxform.", "Lấy kết quả ở cổng ptnum."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Update Children Transforms": "Cập nhật khớp con.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm).",
+      "Active": "Bật node/tham số."
+    } }],
+  },
+  "vop/kinefx--setpointtransforms": {
+    overview: ["Set Point Transforms ghi transform nhiều khớp.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "pts, xforms, localxforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng pts, xforms, localxforms."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Points": "Các khớp.",
+      "Update Children Transforms": "Cập nhật khớp con."
+    } }],
+  },
+  "vop/kinefx--solvecurve": {
+    overview: ["Solve Curve xếp chuỗi khớp dọc một curve dựng từ control (spline IK).", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "target_file, targets, ctrl_file, ctrl_prim, ctrls, root, root_tangent, tip_tangent, tip, fmt…."], ["Cổng ra", "file, pts, xforms, localxforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng target_file, targets, ctrl_file.", "Lấy kết quả ở cổng file, pts."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Target File": "Skeleton đích.",
+      "Target Points": "Khớp đích.",
+      "Controls Input": "Input control.",
+      "Primitive Index": "Primitive.",
+      "Control Points": "Điểm control.",
+      "Root": "Control gốc.",
+      "Root Tangent": "Tiếp tuyến gốc.",
+      "Tip Tangent": "Tiếp tuyến ngọn.",
+      "Tip": "Control ngọn.",
+      "Curve Type": "Kiểu curve.",
+      "Curve Order": "Bậc curve.",
+      "Curve LOD": "Mức chi tiết.",
+      "Curve Divisions": "Số đoạn.",
+      "Twist Mode": "Cách xoắn.",
+      "Twist Attribute": "Thuộc tính xoắn.",
+      "Root Orientation": "Hướng gốc theo.",
+      "Tip Orientation": "Hướng ngọn theo.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Stretch": "Cho kéo giãn.",
+      "Stretch Tolerance": "Dung sai giãn.",
+      "Squash": "Cho co ngắn.",
+      "Look At Axis": "Trục hướng về mục tiêu.",
+      "Up Axis": "Trục hướng lên.",
+      "Scale Mode": "Cách xử lý scale."
+    } }],
+  },
+  "vop/kinefx--solveik": {
+    overview: ["Solve IK giải IK cho chuỗi khớp theo goal và twist.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "target_file, targets, ctrl_file, ctrls, root, goal, twist, stretch, stretch_tol, squash…."], ["Cổng ra", "file, pts, xforms."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng target_file, targets, ctrl_file.", "Lấy kết quả ở cổng file, pts."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Target File": "Skeleton đích.",
+      "Target Points": "Khớp đích.",
+      "Controls File": "Input control.",
+      "Control Points": "Điểm control.",
+      "Root": "Control gốc.",
+      "Goal": "Mục tiêu.",
+      "Twist": "Control xoắn.",
+      "Twist Flag": "Bật twist.",
+      "Twist Offset": "Lệch twist.",
+      "Dampen": "Giảm giật khi gần duỗi thẳng.",
+      "Resist Straight": "Chống duỗi thẳng.",
+      "Tracking Threshold": "Ngưỡng bám.",
+      "Keep Root Transform": "Giữ transform gốc.",
+      "Rest Angles Mode": "Nguồn góc nghỉ.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Use Simple Solver for 2 or 3 joints.": "Bật để dùng simple solver for 2 or 3 joints..",
+      "Stretch": "Cho kéo giãn.",
+      "Stretch Tolerance": "Dung sai giãn.",
+      "Squash": "Cho co ngắn.",
+      "Look At Axis": "Trục hướng về mục tiêu.",
+      "Up Axis": "Trục hướng lên.",
+      "Scale Mode": "Cách xử lý scale."
+    } }],
+  },
+  "vop/kinefx--stashtransform": {
+    overview: ["Stash Transform lưu transform hiện tại làm transform nghỉ.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, pt, xform."], ["Cổng ra", "restxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pt, xform.", "Lấy kết quả ở cổng restxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Translate": "Dịch.",
+      "Rotate": "Xoay.",
+      "Stash Transform": "Lưu.",
+      "Clear Transform": "Xoá.",
+      "Shear": "Trượt.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Point Number": "Số thứ tự điểm.",
+      "Point Name": "Tên khớp (điểm)."
+    } }],
+  },
+  "vop/kinefx--transformfrompath": {
+    overview: ["Transform From Path lấy transform tại một vị trí dọc curve.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, primnum, curvepos, lookatoffset, lookatvector, lookupvector."], ["Cổng ra", "outxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, primnum, curvepos.", "Lấy kết quả ở cổng outxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Curve Position": "Vị trí trên curve.",
+      "Get Look At From": "Nguồn hướng nhìn.",
+      "Look At Attribute": "Thuộc tính hướng.",
+      "Look At Offset": "Lệch nhìn.",
+      "Look At Vector": "Vector nhìn.",
+      "Get Look Up From": "Nguồn hướng lên.",
+      "Look Up Attribute": "Thuộc tính lên.",
+      "Look Up Vector": "Vector lên.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Primitive Number": "Số thứ tự primitive cần đọc."
+    } }],
+  },
+  "vop/kinefx--transformfromsurface": {
+    overview: ["Transform From Surface lấy transform tại UV trên bề mặt.", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "file, oppath, primnum, uvpos, lookatvector, lookupvector."], ["Cổng ra", "outxform."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, oppath, primnum.", "Lấy kết quả ở cổng outxform."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "UV Attribute": "Thuộc tính UV.",
+      "UV Position": "Vị trí UV.",
+      "Get Look At From": "Nguồn hướng nhìn.",
+      "Look At Attribute": "Thuộc tính hướng.",
+      "Look At Vector": "Vector nhìn.",
+      "Get Look Up From": "Nguồn hướng lên.",
+      "Look Up Attribute": "Thuộc tính lên.",
+      "Look Up Vector": "Vector lên.",
+      "File": "Nguồn skeleton: đường dẫn hoặc input thứ mấy.",
+      "Geometry Path": "Đường dẫn geometry khi chọn Operator Path.",
+      "Primitive Number": "Số thứ tự primitive cần đọc.",
+      "Label": "Nhãn hiển thị."
+    } }],
+  },
+  "vop/kinefx--twoboneik": {
+    overview: ["Two Bone IK giải IK hai đoạn (tay, chân).", "Node VOP KineFX dùng trong Rig VOP/Rig Attribute VOP để đọc, tính và ghi transform khớp."],
+    terms: [["Cổng vào", "root, mid, tip, rootdriver, twist, goal, stretch, twistoffset, blend, orienttip."], ["Cổng ra", "outroot, outmid, outtip."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng root, mid, tip.", "Lấy kết quả ở cổng outroot, outmid."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Orient Tip to Goal": "Xoay ngọn theo goal.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Stretch": "Cho kéo giãn.",
+      "Blend": "Mức trộn."
+    } }],
+  },
+  "vop/kma_ao": {
+    overview: ["Karma Ambient Occlusion tính độ che khuất môi trường.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Front Facing Normal": "Lật pháp tuyến về phía camera.",
+      "Samples": "Số mẫu tia.",
+      "Cone Angle": "Góc nón.",
+      "Max Distance": "Khoảng tối đa.",
+      "Trace Set": "Tập object được tia nhìn thấy."
+    } }],
+  },
+  "vop/kma_aov": {
+    overview: ["Karma AOV (cũ) xuất giá trị ra một AOV.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Type": "Kiểu.",
+      "Name": "Tên."
+    } }],
+  },
+  "vop/kma_aov-2.0": {
+    overview: ["Karma AOV 2.0 xuất giá trị ra AOV, có thể tự tạo Render Var.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Create Render Var": "Tự tạo Render Var.",
+      "AOV Name": "Tên AOV.",
+      "Pixel Filter": "Bộ lọc pixel."
+    } }],
+  },
+  "vop/kma_camerafalloff": {
+    overview: ["Karma Camera Falloff trả độ suy giảm theo góc nhìn camera.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Base Color": "Màu base.",
+      "Bias": "Độ lệch, đẩy kết quả về một phía.",
+      "Gain": "Gain.",
+      "Gamma": "Gamma.",
+      "Invert": "Đảo.",
+      "Face Forward": "Lật về phía camera.",
+      "Edge Color": "Màu edge."
+    } }],
+  },
+  "vop/kma_curvature": {
+    overview: ["Karma Curvature tính độ cong bằng tia.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Space": "Không gian tính: local hay world (hoặc hệ màu).",
+      "Samples": "Số mẫu tia.",
+      "Max Distance": "Khoảng tối đa.",
+      "Convex Scale": "Tỉ lệ vùng lồi.",
+      "Convex Bias": "Lệch vùng lồi.",
+      "Concave Scale": "Tỉ lệ vùng lõm.",
+      "Concave Bias": "Lệch vùng lõm."
+    } }],
+  },
+  "vop/kma_deriv2d": {
+    overview: ["Karma Derivative 2D trả đạo hàm theo không gian màn hình.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/kma_distance": {
+    overview: ["Karma Distance đo khoảng cách tới bề mặt khác bằng tia.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Front Facing": "Chỉ mặt trước.",
+      "Samples": "Số mẫu tia.",
+      "Mode": "Chế độ.",
+      "Cone Angle": "Góc nón.",
+      "Max Distance": "Khoảng tối đa.",
+      "Trace Set": "Tập object được tia nhìn thấy.",
+      "Object Space": "Tính trong không gian object.",
+      "Normalize": "Chuẩn hoá vector."
+    } }],
+  },
+  "vop/kma_fakecaustics": {
+    overview: ["Karma Fake Caustics giả caustic bằng cách giảm bóng qua vật trong.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transmission Color": "Màu transmission.",
+      "Enable": "Bật.",
+      "Index of Refraction": "Chiết suất.",
+      "Transmission": "Lượng truyền qua.",
+      "BSDF": "BSDF vào.",
+      "Opacity": "Độ đục."
+    } }],
+  },
+  "vop/kma_fur": {
+    overview: ["Karma Fur là shader lông vật lý (melanin, lớp vảy, tuỷ).", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Cổng vào", "base, baseColor, melanin, melaninRedness, melaninRandomize, thicknessScale, tint, shift, ior, roughness…."], ["Cổng ra", "surface."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng base, baseColor, melanin.", "Lấy kết quả ở cổng surface."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Coat": "Lớp phủ.",
+      "Base Color": "Màu base.",
+      "IOR": "Chiết suất.",
+      "Diffuse": "Phần khuếch tán.",
+      "Base": "Độ sáng màu nền.",
+      "Melanin": "Lượng melanin (tóc tối hơn).",
+      "Melanin Redness": "Tỉ lệ melanin đỏ.",
+      "Melanin Randomize": "Ngẫu nhiên melanin giữa các sợi.",
+      "Thickness Scale": "Tỉ lệ độ dày.",
+      "Shift": "Dịch highlight (góc vảy).",
+      "Cuticle Reflectance": "Phản xạ lớp vảy.",
+      "Roughness Anisotropic": "Độ nhám dọc sợi.",
+      "Roughness Azimuthal": "Độ nhám quanh sợi.",
+      "Roughness Randomize": "Ngẫu nhiên độ nhám.",
+      "Advanced Roughness": "Chỉnh nhám nâng cao.",
+      "Roughness TT Scale": "Tỉ lệ nhám thành phần truyền qua.",
+      "Roughness TRT Scale": "Tỉ lệ nhám thành phần phản xạ trong.",
+      "Medulla Radius": "Bán kính lõi tuỷ.",
+      "Medulla Phase": "Pha tán xạ tuỷ.",
+      "Medulla Diffuse": "Khuếch tán tuỷ.",
+      "Medulla Opacity": "Độ đục tuỷ.",
+      "Medulla Pigment": "Sắc tố tuỷ.",
+      "Custom Hair ID": "Dùng id sợi tự đặt.",
+      "Hair ID": "Thuộc tính id sợi.",
+      "Random Seed": "Hạt giống.",
+      "Cortex Blend Normals": "Trộn pháp tuyến lớp vỏ.",
+      "Medulla Blend Normals": "Trộn pháp tuyến tuỷ.",
+      "Prune Level": "Mức tỉa thành phần.",
+      "Tint": "Màu phủ.",
+      "Extra R Color": "Màu extra r.",
+      "Diffuse Color": "Màu diffuse."
+    } }],
+  },
+  "vop/kma_hair": {
+    overview: ["Karma Hair là shader tóc vật lý theo melanin.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Cổng vào", "base, baseColor, melanin, melaninRedness, melaninRandomize, thicknessScale, tint, shift, ior, roughness…."], ["Cổng ra", "surface."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng base, baseColor, melanin.", "Lấy kết quả ở cổng surface."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Coat": "Lớp phủ.",
+      "Base Color": "Màu base.",
+      "IOR": "Chiết suất.",
+      "Diffuse": "Phần khuếch tán.",
+      "Base": "Độ sáng màu nền.",
+      "Melanin": "Lượng melanin (tóc tối hơn).",
+      "Melanin Redness": "Tỉ lệ melanin đỏ.",
+      "Melanin Randomize": "Ngẫu nhiên melanin giữa các sợi.",
+      "Thickness Scale": "Tỉ lệ độ dày.",
+      "Shift": "Dịch highlight (góc vảy).",
+      "Roughness Anisotropic": "Độ nhám dọc sợi.",
+      "Roughness Azimuthal": "Độ nhám quanh sợi.",
+      "Roughness Randomize": "Ngẫu nhiên độ nhám.",
+      "Advanced Roughness": "Chỉnh nhám nâng cao.",
+      "Roughness TT Scale": "Tỉ lệ nhám thành phần truyền qua.",
+      "Roughness TRT Scale": "Tỉ lệ nhám thành phần phản xạ trong.",
+      "Custom Hair ID": "Dùng id sợi tự đặt.",
+      "Hair ID": "Thuộc tính id sợi.",
+      "Random Seed": "Hạt giống.",
+      "Tint": "Màu phủ.",
+      "Diffuse Color": "Màu diffuse."
+    } }],
+  },
+  "vop/kma_hextiled_texture": {
+    overview: ["Karma Hex Tiled Texture lát texture theo ô lục giác ngẫu nhiên để giấu lặp.", "Node VOP Karma (kma) dùng trong mạng vật liệu Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scale": "Tỉ lệ.",
+      "Source Color Space": "Hệ màu nguồn.",
+      "File": "File texture.",
+      "Random Scale": "Ngẫu nhiên cỡ.",
+      "Random Rotation": "Ngẫu nhiên xoay.",
+      "Contrast": "Tương phản trộn.",
+      "Falloff": "Độ mềm chỗ nối.",
+      "Weight Exp": "Số mũ trọng số.",
+      "Transfrom Space": "Không gian normal map.",
+      "Normal Map Height": "Độ cao normal map.",
+      "Invert Profile": "Đảo profile.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Size": "Kích thước.",
+      "Rotation": "Góc xoay.",
+      "Seed": "Hạt giống ngẫu nhiên."
+    } }],
+  },
 };
