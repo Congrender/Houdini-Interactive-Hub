@@ -85313,4 +85313,628 @@ export default {
       "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0)."
     } }],
   },
+
+  "vop/osd_limitsurface": {
+    overview: ["OSD Limit Surface đọc thuộc tính trên mặt giới hạn tại patch/uv.", "Node OpenSubdiv: tra cứu mặt cong giới hạn của lưới subdivision."],
+    terms: [["Cổng vào", "file, attrib, vertex_attrib, patch_id, u, v."], ["Cổng ra", "success, adata."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, attrib, vertex_attrib.", "Lấy kết quả ở cổng success, adata."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Vertex Attribute": "Thuộc tính vertex.",
+      "Patch Number": "Số patch.",
+      "U Coord": "Toạ độ u.",
+      "V Coord": "Toạ độ v.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0).",
+      "Attribute": "Tên thuộc tính."
+    } }],
+  },
+  "vop/osd_lookupface": {
+    overview: ["OSD Lookup Face đổi patch/uv sang mặt Houdini.", "Node OpenSubdiv: tra cứu mặt cong giới hạn của lưới subdivision."],
+    terms: [["Cổng vào", "input, patch_id, patch_u, patch_v, attrib."], ["Cổng ra", "success, face_id, face_u, face_v."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input, patch_id, patch_u.", "Lấy kết quả ở cổng success, face_id."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "OP Input Index": "Input.",
+      "Patch Number": "Số patch.",
+      "Patch U": "u patch.",
+      "Patch V": "v patch.",
+      "Texture Attribute": "Thuộc tính UV.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0)."
+    } }],
+  },
+  "vop/osd_lookuppatch": {
+    overview: ["OSD Lookup Patch đổi mặt Houdini sang patch/uv.", "Node OpenSubdiv: tra cứu mặt cong giới hạn của lưới subdivision."],
+    terms: [["Cổng vào", "input, face_id, face_u, face_v, attrib."], ["Cổng ra", "success, patch_id, patch_u, patch_v."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input, face_id, face_u.", "Lấy kết quả ở cổng success, patch_id."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "OP Input Index": "Input.",
+      "Houdini Polygon Number": "Số polygon.",
+      "Houdini Texture U": "u texture.",
+      "Houdini Texture V": "v texture.",
+      "Texture Attribute": "Thuộc tính UV.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0)."
+    } }],
+  },
+  "vop/osd_patchcount": {
+    overview: ["OSD Patch Count đếm patch của một mặt.", "Node OpenSubdiv: tra cứu mặt cong giới hạn của lưới subdivision."],
+    terms: [["Cổng vào", "input, face_id."], ["Cổng ra", "patchcount."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng input, face_id.", "Lấy kết quả ở cổng patchcount."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Geometry File": "File hoặc đầu vào geometry để đọc (op:/… hoặc số input như opinput:0)."
+    } }],
+  },
+  "vop/osl_bias": {
+    overview: ["OSL Bias: hàm bias.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "1D Gain": "Độ bias.",
+      "1D Input": "Giá trị vào khi kiểu 1D."
+    } }],
+  },
+  "vop/osl_gain": {
+    overview: ["OSL Gain: hàm gain.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "1D Gain": "Độ gain.",
+      "1D Input": "Giá trị vào khi kiểu 1D."
+    } }],
+  },
+  "vop/osl_calculatenormal": {
+    overview: ["OSL Calculate Normal: tính pháp tuyến từ vị trí.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Position": "Vị trí lấy mẫu."
+    } }],
+  },
+  "vop/osl_dxdydz": {
+    overview: ["OSL Dx/Dy/Dz: đạo hàm theo màn hình.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Function": "Hàm đạo hàm.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/osl_environment": {
+    overview: ["OSL Environment đọc map môi trường.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Reflection Vector": "Vector phản xạ.",
+      "Fill Value": "Giá trị dự phòng.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Texture Map": "File texture.",
+      "Blur": "Độ mờ.",
+      "Width": "Bề rộng."
+    } }],
+  },
+  "vop/osl_log": {
+    overview: ["OSL Log.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Base": "Cơ số.",
+      "Value": "Giá trị dùng khi cổng vào tương ứng chưa nối dây."
+    } }],
+  },
+  "vop/osl_step": {
+    overview: ["OSL Step.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Min Float": "Ngưỡng.",
+      "Float Value": "Giá trị float.",
+      "Color Value": "Giá trị màu.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Min Color": "Màu min."
+    } }],
+  },
+  "vop/osl_texture": {
+    overview: ["OSL Texture đọc texture.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Fill Value": "Giá trị dự phòng.",
+      "Interpolation": "Nội suy.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Texture Map": "File texture.",
+      "S Coordinate": "Toạ độ s.",
+      "T Coordinate": "Toạ độ t.",
+      "Blur": "Độ mờ.",
+      "Width": "Bề rộng."
+    } }],
+  },
+  "vop/osl_transform": {
+    overview: ["OSL Transform đổi không gian.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "From Space": "Không gian nguồn.",
+      "To Space": "Không gian đích.",
+      "Point Value": "Giá trị điểm.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/osl_transformc": {
+    overview: ["OSL Transform Color đổi hệ màu.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "From Space": "Hệ nguồn.",
+      "To Space": "Hệ đích.",
+      "Input Color": "Màu input."
+    } }],
+  },
+  "vop/oslbuilder": {
+    overview: ["OSL Builder: mạng VOP biên dịch thành shader OSL.", "Node OSL (Open Shading Language) dùng trong mạng shader OSL cho Karma."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Compiler": "Trình biên dịch VEX.",
+      "Force Compile": "Ép biên dịch lại."
+    } }],
+  },
+  "vop/outerproduct": {
+    overview: ["Outer Product: tích ngoài hai vector thành ma trận.", ""],
+    terms: [["Cổng vào", "a, b."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng a, b.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/output": {
+    overview: ["Output Variables and Parameters: biến ra của shader/context.", ""],
+    terms: [["Cổng vào", "Cf, Of, Af, N, F."], ["Cổng ra", "shader."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng Cf, Of, Af.", "Lấy kết quả ở cổng shader."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Context Type": "Context.",
+      "Generate Code for This Node Last": "Sinh mã cho node này cuối cùng."
+    } }],
+  },
+  "vop/pbrdiffuse": {
+    overview: ["PBR Diffuse: BSDF khuếch tán/trong mờ.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "model, label, nN, drough."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng model, label, nN.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Diffuse Model": "Khuếch tán hay trong mờ.",
+      "Diffuse Roughness": "Độ nhám."
+    } }],
+  },
+  "vop/pbremission": {
+    overview: ["PBR Emission: phát sáng.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "base, color, intensity, illum, frontface."], ["Cổng ra", "layer, Ce."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng base, color, intensity.", "Lấy kết quả ở cổng layer, Ce."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Shade Both Sides As Front": "Hai mặt như mặt trước.",
+      "Illuminate Objects": "Chiếu sáng vật khác.",
+      "Color": "Màu.",
+      "Intensity": "Cường độ."
+    } }],
+  },
+  "vop/pbrhair_r": {
+    overview: ["PBR Hair Primary Reflection: phản xạ chính của tóc.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "label, nN, tip, r_clr, r_size, r_shift."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng label, nN, tip.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Reflection Size": "Độ rộng highlight.",
+      "Reflection Shift": "Dịch highlight.",
+      "Reflection Color": "Màu reflection."
+    } }],
+  },
+  "vop/pbrhair_trt": {
+    overview: ["PBR Hair Secondary Reflection: phản xạ trong (TRT) của tóc.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "label, nN, tip, trt_clr, trt_size, trt_shift, g_intensity, g_size, g_shift."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng label, nN, tip.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Reflection Size": "Độ rộng highlight.",
+      "Reflection Shift": "Dịch highlight.",
+      "Glint Intensity": "Cường độ lấp lánh.",
+      "Glint Size": "Độ rộng lấp lánh.",
+      "Glint Shift": "Dịch lấp lánh.",
+      "Reflection Color": "Màu reflection."
+    } }],
+  },
+  "vop/pbrhair_tt": {
+    overview: ["PBR Hair Transmission: truyền qua của tóc.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "label, nN, tip, tt_clr, tt_size, tt_shift."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng label, nN, tip.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Transmission Color": "Màu transmission.",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Transmission Size": "Độ rộng truyền.",
+      "Transmission Shift": "Dịch truyền."
+    } }],
+  },
+  "vop/pbrlighting": {
+    overview: ["PBR Lighting: tính chiếu sáng trực tiếp + gián tiếp cho BSDF.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "F, Of, use_renderstate, pathtype, constrainmaxrough, raylimiteval, reflectratio, colorlimit, colorlimitdecay, colorlimitdepth…."], ["Cổng ra", "direct, indirect, all, indirect_emission, direct_comp, indirect_comp, all_comp, direct_noshadow, direct_shadow, indirect_noshadow…."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng F, Of, use_renderstate.", "Lấy kết quả ở cổng direct, indirect."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Allowable Paths": "Đường tia cho phép.",
+      "Constrain by Maximum Roughness": "Giới hạn theo độ nhám.",
+      "At Reflect Limit": "Khi hết giới hạn phản xạ.",
+      "Min Reflect Ratio": "Tỉ lệ phản xạ tối thiểu.",
+      "Color Limit": "Giới hạn màu (chống đốm sáng).",
+      "Color Limit Decay": "Suy giảm giới hạn màu.",
+      "colorlimitdepth": "Độ sâu áp giới hạn màu.",
+      "Color Space": "Hệ màu.",
+      "Ray Filter Amount": "Lọc tia.",
+      "MIS Bias": "Lệch MIS.",
+      "Sample All Lights": "Lấy mẫu mọi đèn.",
+      "Recursive": "Đệ quy.",
+      "absorption": "Hấp thụ (nội bộ).",
+      "ndpriority": "Ưu tiên điện môi (nội bộ).",
+      "ndior": "IOR điện môi (nội bộ).",
+      "SSS Sampling Mode": "Cách lấy mẫu SSS.",
+      "direct_emission": "Phát sáng trực tiếp (nội bộ).",
+      "Use ROP Parameters": "Bật để dùng rop parameters.",
+      "Enable Shadows": "Bật để dùng shadows."
+    } }],
+  },
+  "vop/pbrmetallic": {
+    overview: ["PBR Metallic: phản xạ kim loại.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "nN, nI, model, label, utan, vtan, Fzero, rough, aniso, anisodir…."], ["Cổng ra", "layer, f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng nN, nI, model.", "Lấy kết quả ở cổng layer, f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Anisotropy": "Dị hướng tán xạ.",
+      "Shade Both Sides As Front": "Hai mặt như mặt trước.",
+      "Anisotropy Direction": "Hướng dị hướng.",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Specular Model": "Mô hình specular.",
+      "Reflectance": "Độ phản xạ."
+    } }],
+  },
+  "vop/pbrnonmetallic": {
+    overview: ["PBR Non-Metallic: phản xạ/khúc xạ điện môi.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "base, nN, nI, model, reflectlabel, refractlabel, reflect, refract, utan, vtan…."], ["Cổng ra", "layer, f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng base, nN, nI.", "Lấy kết quả ở cổng layer, f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Anisotropy": "Dị hướng tán xạ.",
+      "Dispersion": "Tán sắc.",
+      "Shade Both Sides As Front": "Hai mặt như mặt trước.",
+      "Anisotropy Direction": "Hướng dị hướng.",
+      "At Distance": "Khoảng màu hấp thụ.",
+      "Surface Priority": "Ưu tiên bề mặt.",
+      "Specular Model": "Mô hình specular.",
+      "Reflection Label": "Nhãn phản xạ.",
+      "Refraction Label": "Nhãn khúc xạ.",
+      "Reflect": "Bật phản xạ.",
+      "Refract": "Bật khúc xạ.",
+      "Index of Refraction": "Chiết suất.",
+      "Thin Film Refractions": "Khúc xạ màng mỏng.",
+      "Energy Conserving Fresnel Blend": "Trộn Fresnel bảo toàn năng lượng.",
+      "Shade Back Side": "Tô mặt sau.",
+      "Reflectance Color": "Màu reflectance.",
+      "Transmittance Color": "Màu transmittance."
+    } }],
+  },
+  "vop/pbrphase": {
+    overview: ["PBR Volume Phase Function: hàm pha tán xạ volume.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "model, label, phase."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng model, label, phase.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scattering Phase": "Pha (âm: ngược, dương: xuôi).",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV)."
+    } }],
+  },
+  "vop/pbrsingles": {
+    overview: ["PBR Single Scatter: tán xạ đơn SSS.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "label, mfp, sssclr, g, ior, color."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng label, mfp, sssclr.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Base Color": "Màu base.",
+      "Subsurface Color": "Màu subsurface.",
+      "Scattering Phase": "Pha tán xạ.",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Scatter Distance": "Quãng tán xạ.",
+      "Index of Refraction": "Chiết suất."
+    } }],
+  },
+  "vop/pbrspecular": {
+    overview: ["PBR Specular: phản xạ gương.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "model, label, nR, nN, nI, angle, aniso, utan, vtan, aniso_angle…."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng model, label, nR.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Roughness": "Độ gồ ghề giữa các octave.",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Specular Model": "Mô hình.",
+      "Highlight Angle": "Góc highlight.",
+      "Anisotropic Bias": "Lệch dị hướng.",
+      "Anisotropic Angle": "Góc dị hướng."
+    } }],
+  },
+  "vop/pbrsss": {
+    overview: ["PBR SSS: tán xạ bội SSS.", "Thành phần BSDF/chiếu sáng PBR của Mantra (dựng shader thủ công)."],
+    terms: [["Cổng vào", "label, mfp, sssclr, color."], ["Cổng ra", "f."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng label, mfp, sssclr.", "Lấy kết quả ở cổng f."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Base Color": "Màu base.",
+      "Subsurface Color": "Màu subsurface.",
+      "Component Label": "Nhãn thành phần (dùng cho tách AOV).",
+      "Scatter Distance": "Quãng tán xạ."
+    } }],
+  },
+  "vop/pcclose": {
+    overview: ["PC Close: đóng handle point cloud.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Force Code in Context": "Ép sinh mã."
+    } }],
+  },
+  "vop/pcexport": {
+    overview: ["PC Export: ghi giá trị cho điểm đang duyệt.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle, channel, data."], ["Cổng ra", "success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle, channel, data.", "Lấy kết quả ở cổng success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "PCOpen Handle": "Handle từ PC Open.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/pcfarthest": {
+    overview: ["PC Farthest: khoảng cách điểm xa nhất tìm được.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle."], ["Cổng ra", "farthest."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle.", "Lấy kết quả ở cổng farthest."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Handle from pcopen": "Handle từ PC Open."
+    } }],
+  },
+  "vop/pcfilter": {
+    overview: ["PC Filter: trung bình có lọc kênh của các điểm tìm được.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle, channel."], ["Cổng ra", "value."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle, channel.", "Lấy kết quả ở cổng value."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "PCOpen Handle": "Handle từ PC Open.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/pcfind": {
+    overview: ["PC Find: tìm điểm trong bán kính.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "filename, ptgroup, pchannel, p, radius, maxpoints."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filename, ptgroup, pchannel.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Filename": "File point cloud.",
+      "Position Channel": "Kênh vị trí.",
+      "Location": "Vị trí tìm.",
+      "Search Radius": "Bán kính tìm.",
+      "Max Points": "Số điểm tối đa.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Point Group": "Nhóm điểm."
+    } }],
+  },
+  "vop/pcfind_radius": {
+    overview: ["PC Find Radius: tìm điểm theo bán kính riêng của từng điểm.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "filename, ptgroup, pchannel, radchannel, radscale, p, radius, maxpoints."], ["Cổng ra", "result."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filename, ptgroup, pchannel.", "Lấy kết quả ở cổng result."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Filename": "File point cloud.",
+      "Position Channel": "Kênh vị trí.",
+      "Radius Channel": "Kênh bán kính.",
+      "Radius Scale": "Tỉ lệ bán kính.",
+      "Location": "Vị trí tìm.",
+      "Search Radius": "Bán kính tìm.",
+      "Max Points": "Số điểm tối đa.",
+      "Input": "Nguồn dữ liệu vào.",
+      "Point Group": "Nhóm điểm."
+    } }],
+  },
+  "vop/pcimport": {
+    overview: ["PC Import: đọc kênh của điểm đang duyệt.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle, channel."], ["Cổng ra", "success, data."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle, channel.", "Lấy kết quả ở cổng success, data."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "PCOpen Handle": "Handle từ PC Open.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/pcimportbyidx": {
+    overview: ["PC Import by Index: đọc kênh theo chỉ số điểm.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle, channel, idx."], ["Cổng ra", "data."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle, channel, idx.", "Lấy kết quả ở cổng data."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Channel": "Kênh.",
+      "PCOpen Handle": "Handle từ PC Open.",
+      "Found Point Index": "Chỉ số điểm tìm được.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/pciterate": {
+    overview: ["PC Iterate: duyệt qua các điểm tìm được.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle."], ["Cổng ra", "success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle.", "Lấy kết quả ở cổng success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Handle from pcopen": "Handle từ PC Open."
+    } }],
+  },
+  "vop/pcnumfound": {
+    overview: ["PC Num Found: số điểm tìm được.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle."], ["Cổng ra", "numfound."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle.", "Lấy kết quả ở cổng numfound."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Handle from pcopen": "Handle từ PC Open."
+    } }],
+  },
+  "vop/pcunshaded": {
+    overview: ["PC Unshaded: duyệt điểm chưa được tính.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "handle, channel."], ["Cổng ra", "success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng handle, channel.", "Lấy kết quả ở cổng success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Handle from pcopen": "Handle từ PC Open.",
+      "Unshaded channel": "Kênh đánh dấu đã tính."
+    } }],
+  },
+  "vop/pcopen": {
+    overview: ["PC Open: mở point cloud và tìm điểm quanh vị trí.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "file, pchannel, P, nchannel, N, radius, maxpoints, cone, preload."], ["Cổng ra", "handle."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, pchannel, P.", "Lấy kết quả ở cổng handle."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Point Cloud Texture": "File point cloud.",
+      "Position Channel": "Kênh vị trí.",
+      "Query Position": "Vị trí tìm.",
+      "Normal Channel": "Kênh pháp tuyến.",
+      "Query Normal": "Pháp tuyến tìm.",
+      "Search radius": "Bán kính.",
+      "Number of points": "Số điểm.",
+      "Preload Map": "Nạp trước file.",
+      "Cone Angle": "Góc nón."
+    } }],
+  },
+  "vop/pcwrite": {
+    overview: ["PC Write: ghi điểm ra file point cloud.", "Point cloud trong shader: mở, duyệt và đọc dữ liệu điểm lân cận."],
+    terms: [["Cổng vào", "filename, ch1, d1, ch2, d2, mkdir."], ["Cổng ra", "success."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng filename, ch1, d1.", "Lấy kết quả ở cổng success."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "PC File": "File ra.",
+      "Channel 1": "Kênh 1.",
+      "Channel 2": "Kênh 2.",
+      "Create Intermediate Directories": "Tạo thư mục.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/periodicnoise": {
+    overview: ["Periodic Noise: noise lặp tuần hoàn (lát liền).", ""],
+    terms: [["Cổng vào", "pos, period, noisetype."], ["Cổng ra", "noise."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng pos, period, noisetype.", "Lấy kết quả ở cổng noise."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Noise Type": "Loại noise gốc.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Position": "Vị trí lấy mẫu."
+    } }],
+  },
+  "vop/physicalsss": {
+    overview: ["Physical SSS: tán xạ dưới bề mặt vật lý (Mantra cũ).", ""],
+    terms: [["Cổng vào", "p, blurp, n, t, kt, mode, diffuseclr, attendensity, attenclr, absrp…."], ["Cổng ra", "clr, opacity, sss_single, sss_multi, multiloclclr, multiglobclr, kr."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng p, blurp, n.", "Lấy kết quả ở cổng clr, opacity."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Scattering Phase": "Pha tán xạ.",
+      "Parameter Mode": "Nhập kiểu nghệ thuật hay vật lý.",
+      "Attenuation Density": "Mật độ suy giảm.",
+      "Absorption Coefficient (RGB)": "Hệ số hấp thụ.",
+      "Reduced Scattering Coefficient (RGB)": "Hệ số tán xạ rút gọn.",
+      "Scattering Scale": "Tỉ lệ tán xạ.",
+      "Optimize Secondary Rays": "Tối ưu tia phụ.",
+      "Model": "Mô hình.",
+      "Global Light Quality": "Chất lượng toàn cục.",
+      "Local Light Quality": "Chất lượng cục bộ.",
+      "Local Radius Scale": "Tỉ lệ bán kính cục bộ.",
+      "Point Cloud Mode": "Tạo/đọc/ghi point cloud.",
+      "Point Cloud": "File point cloud.",
+      "Cache Positions/Normals/Areas": "Cache vị trí/pháp tuyến/diện tích.",
+      "Cache Irradiance": "Cache chiếu sáng.",
+      "Auto Point Cloud Size": "Tự cỡ point cloud.",
+      "Auto Size Factor": "Hệ số tự cỡ.",
+      "Point Cloud Size": "Cỡ point cloud.",
+      "Filter Multiple Scattering": "Lọc tán xạ bội.",
+      "Filter Samples": "Số mẫu lọc.",
+      "Diffuse Color": "Màu diffuse.",
+      "Attenuation Color": "Màu attenuation.",
+      "Inside IOR": "Chiết suất phía trong.",
+      "Outside IOR": "Chiết suất phía ngoài.",
+      "Enable RGB Spectral Scattering": "Bật để dùng rgb spectral scattering.",
+      "Enable Single Scattering": "Bật để dùng single scattering.",
+      "Samples": "Số mẫu tia.",
+      "Enable Multiple Scattering": "Bật để dùng multiple scattering."
+    } }],
+  },
+  "vop/pixelarea": {
+    overview: ["Pixel Area: diện tích pixel của điểm shading.", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Extrapolate Edges": "Ngoại suy ở mép."
+    } }],
+  },
+  "vop/pixelderiv": {
+    overview: ["Pixel Derivative: đạo hàm theo pixel (COP VOP).", ""],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Extrapolate Edges": "Ngoại suy ở mép.",
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo."
+    } }],
+  },
+  "vop/planeclip": {
+    overview: ["Plane Clip cắt đoạn thẳng bằng mặt phẳng.", ""],
+    terms: [["Cổng vào", "p1, p2, plane."], ["Cổng ra", "pclip1, pclip2, rcode."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng p1, p2, plane.", "Lấy kết quả ở cổng pclip1, pclip2."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Clipping Plane": "Mặt phẳng cắt.",
+      "Point 1": "Điểm thứ nhất.",
+      "Point 2": "Điểm thứ hai."
+    } }],
+  },
+  "vop/planecount": {
+    overview: ["Plane Count: số image plane.", "Đọc thông tin image plane (AOV) trong COP/VEX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input Index": "Input."
+    } }],
+  },
+  "vop/planeexists": {
+    overview: ["Plane Exists: kiểm tra plane có tồn tại.", "Đọc thông tin image plane (AOV) trong COP/VEX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Plane Name": "Tên plane.",
+      "Input Index": "Input."
+    } }],
+  },
+  "vop/planeindex": {
+    overview: ["Plane Index: chỉ số plane theo tên.", "Đọc thông tin image plane (AOV) trong COP/VEX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Plane Name": "Tên plane.",
+      "Input Index": "Input."
+    } }],
+  },
+  "vop/planename": {
+    overview: ["Plane Name: tên plane theo chỉ số.", "Đọc thông tin image plane (AOV) trong COP/VEX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Plane Index": "Chỉ số plane.",
+      "Input Index": "Input."
+    } }],
+  },
+  "vop/planesize": {
+    overview: ["Plane Size: số kênh của plane.", "Đọc thông tin image plane (AOV) trong COP/VEX."],
+    terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
+    howto: [{"t": "Cách dùng", "steps": ["Đặt node vào mạng phù hợp và chỉnh tham số."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Plane Index": "Chỉ số plane.",
+      "Input Index": "Input."
+    } }],
+  },
+  "vop/pointbbox": {
+    overview: ["Point Bounding Box: khung bao của nhóm điểm.", ""],
+    terms: [["Cổng vào", "file, group."], ["Cổng ra", "min, max."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng file, group.", "Lấy kết quả ở cổng min, max."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Input": "Nguồn dữ liệu vào.",
+      "Point Group": "Nhóm điểm."
+    } }],
+  },
+  "vop/pop": {
+    overview: ["Pop: lấy và bỏ phần tử cuối mảng.", ""],
+    terms: [["Cổng vào", "array, defaultvalue."], ["Cổng ra", "poppedarray, poppedvalue."]],
+    howto: [{"t": "Cách dùng", "steps": ["Nối dữ liệu vào cổng array, defaultvalue.", "Lấy kết quả ở cổng poppedarray, poppedvalue."]}],
+    groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
+      "Signature": "Chọn kiểu dữ liệu (float, vector, int…) mà node xử lý; đổi kiểu thì cổng vào/ra đổi theo.",
+      "Default Value": "Giá trị mặc định."
+    } }],
+  },
 };
