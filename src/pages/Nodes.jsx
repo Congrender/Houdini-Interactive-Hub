@@ -103,7 +103,7 @@ function DeepPlan({ nodes }) {
     { t: "Giai đoạn 1 · 43 node cốt lõi", d: "Box, Transform, PolyExtrude, Copy to Points, Scatter, Wrangle, VDB, Heightfield… — node dùng hằng ngày.", done: cnt(FULL_PARAM_NODES), total: FULL_PARAM_NODES.length },
     { t: "Giai đoạn 2 · Các node còn lại của bộ trang gốc", d: "Phần còn lại trong 236 trang đầu tiên: Vellum, Pyro, FLIP, RBD, KineFX, LOP, DOP, COP, TOP…", done: cnt(p2), total: p2.length },
     { t: "Giai đoạn 3 · 433 trang node bổ sung", d: "Các trang thêm sau: nhóm, thuộc tính, đường cong, UV, VDB, terrain, POP, Karma, Copernicus, CHOP…", done: cnt(EXTRA_NODE_KEYS), total: EXTRA_NODE_KEYS.length },
-    { t: "Giai đoạn 4 · Node chưa có trang tiếng Việt", d: "1.827 node chọn lọc (bản mới nhất) của SOP, LOP, DOP, COP, TOP, CHOP, OBJ, OUT — node cốt lõi trước, KineFX/APEX trong SOP sau; mỗi node làm thẳng bản chuyên sâu.", done: cnt(P4_KEYS), total: P4_KEYS.length },
+    { t: "Giai đoạn 4 · Node chưa có trang tiếng Việt", d: P4_KEYS.length.toLocaleString("vi-VN") + " node chọn lọc (bản mới nhất) của SOP, LOP, DOP, COP, TOP, CHOP, OBJ, OUT — node cốt lõi trước, KineFX/APEX trong SOP sau; mỗi node làm thẳng bản chuyên sâu.", done: cnt(P4_KEYS), total: P4_KEYS.length },
     { t: "Giai đoạn 4b · VOP, APEX và node cũ", d: "Khoảng " + Math.max(0, rest.length - P4_KEYS.length).toLocaleString("vi-VN") + " node còn lại (VOP, đồ thị APEX, SHOP/COP2 cũ, phiên bản cũ) — dạng gọn, làm sau.", done: 0, total: null },
     { t: "Giai đoạn 5 · Rà soát bài học và Kiến thức", d: "Đồng bộ 28 bài học và 44 chủ đề Kiến thức theo cách giải thích mới, liên kết sang trang node chuyên sâu.", done: 0, total: null },
   ];
