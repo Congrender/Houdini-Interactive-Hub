@@ -156,10 +156,10 @@ export function NodeDetail({ slug }) {
             <a href={nodeUrl(key)} target="_blank" rel="noopener" className="min-h-[40px] px-3 rounded-xl border border-hou/50 text-hou text-sm flex items-center gap-1.5">{tr("Tài liệu gốc SideFX", "SideFX docs")}<Icon n="ExternalLink" className="w-3.5 h-3.5" /></a>
           </div>
         </header>
-        {(d || vi) && !hasEn(NODE_DOCS[key]) && <NotTranslated what="node explanation" />}
+        {(d || vi) && !(hasEn(NODE_DOCS[key]) && NODE_DOCS[key].en.when) && <NotTranslated what="node explanation" />}
         {d ? (
           <div className="space-y-4">
-            <Card className="p-5"><div className="text-xs font-semibold text-hou mb-1">{tr("Node này làm gì", "What this node does")}</div><p className="text-[16px] leading-relaxed">{d.what}</p><div className="text-xs font-semibold text-hou mt-4 mb-1">{tr("Khi nào dùng", "When to use it")}</div><p className="text-[15px] text-fg2">{d.when}</p></Card>
+            <Card className="p-5"><div className="text-xs font-semibold text-hou mb-1">{tr("Node này làm gì", "What this node does")}</div><p className="text-[16px] leading-relaxed">{lx(NODE_DOCS[key], "what")}</p><div className="text-xs font-semibold text-hou mt-4 mb-1">{tr("Khi nào dùng", "When to use it")}</div><p className="text-[15px] text-fg2">{d.when}</p></Card>
             {!!d.params.length && <div><h2 className="font-bold text-lg mb-3 flex items-center gap-2"><Icon n="Settings" className="w-5 h-5 text-hou" />{tr("Tham số quan trọng", "Key parameters")}</h2>
               <div className="divide-y divide-line border border-line rounded-2xl overflow-hidden">{d.params.map(([lab, ex]) => { const p = r[7].find(x => x[0].trim().toLowerCase() === lab.toLowerCase()); return (
                 <div key={lab} className="px-4 py-3 bg-card"><div className="flex flex-wrap items-baseline gap-x-3"><span className="font-semibold">{lab}</span>{p && p[1] && <code className={"font-mono text-xs " + (tech ? "text-[#A78BFA]" : "text-mute")}>{p[1]}</code>}{p && p[4] && <span className="text-xs text-mute">{tr("mặc định", "default")}: <span className="font-mono">{p[4]}</span></span>}</div><p className="text-sm text-fg2 mt-1">{(NODE_DEEP[key] && help[lab.trim().toLowerCase()]) || ex}</p></div>); })}</div></div>}
