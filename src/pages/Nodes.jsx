@@ -166,7 +166,7 @@ export function NodeDetail({ slug }) {
             {d.tip && <div className="flex gap-3 text-sm bg-[#5AA9E614] border border-[#5AA9E633] rounded-xl p-4"><Icon n="Lightbulb" className="w-5 h-5 text-[#5AA9E6] shrink-0" />{d.tip}</div>}
           </div>
         ) : (
-          <Card className="p-5">{vi ? <p className="text-[16px]">{vi}</p> : <p className="text-sm text-mute">{tr("Node này chưa có trang giải thích tiếng Việt. Bên dưới là toàn bộ tham số; mô tả chi tiết xem ở tài liệu gốc hoặc bấm F1 khi chọn node trong Houdini.", "This node has no explanation page yet. All parameters are listed below; for details see the SideFX docs or press F1 with the node selected in Houdini.")}</p>}</Card>
+          (vi || !NODE_DEEP[key]) && <Card className="p-5">{vi ? <p className="text-[16px]">{vi}</p> : <p className="text-sm text-mute">{tr("Node này chưa có trang giải thích tiếng Việt. Bên dưới là toàn bộ tham số; mô tả chi tiết xem ở tài liệu gốc hoặc bấm F1 khi chọn node trong Houdini.", "This node has no explanation page yet. All parameters are listed below; for details see the SideFX docs or press F1 with the node selected in Houdini.")}</p>}</Card>
         )}
         {NODE_DEEP[key] && (() => { const D = NODE_DEEP[key]; return (
           <section className="space-y-4">
