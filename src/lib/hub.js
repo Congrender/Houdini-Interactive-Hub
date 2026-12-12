@@ -4,18 +4,18 @@
 import { href } from "./router.js";
 
 export const HUB_MAIN = [
-  { id: "overview", page: "overview", label: "Tổng quan", icon: "LayoutDashboard", to: href.overview },
-  { id: "path", page: "roadmap", label: "Lộ trình", icon: "Route", to: href.roadmap, match: ["lesson"] },
-  { id: "topics", page: "guides", label: "Kiến thức", icon: "GraduationCap", to: href.guides, match: ["guide"] },
-  { id: "catalog", page: "nodes", label: "Node", icon: "Workflow", to: href.nodes, match: ["node"] },
-  { id: "shortcuts", page: "shortcuts", label: "Phím tắt", icon: "Keyboard", to: href.shortcuts },
-  { id: "manual", page: "library", label: "Tài liệu gốc", icon: "Library", to: href.library },
+  { id: "overview", page: "overview", label: { vi: "Tổng quan", en: "Overview" }, icon: "LayoutDashboard", to: href.overview },
+  { id: "path", page: "roadmap", label: { vi: "Lộ trình", en: "Learning path" }, icon: "Route", to: href.roadmap, match: ["lesson"] },
+  { id: "topics", page: "guides", label: { vi: "Kiến thức", en: "Topics" }, icon: "GraduationCap", to: href.guides, match: ["guide"] },
+  { id: "catalog", page: "nodes", label: { vi: "Node", en: "Nodes" }, icon: "Workflow", to: href.nodes, match: ["node"] },
+  { id: "shortcuts", page: "shortcuts", label: { vi: "Phím tắt", en: "Shortcuts" }, icon: "Keyboard", to: href.shortcuts },
+  { id: "manual", page: "library", label: { vi: "Tài liệu gốc", en: "Docs" }, icon: "Library", to: href.library },
 ];
 
 export const HUB_SUPPORT = [
-  { id: "whats-new", page: "news", label: "Mới trong 22", icon: "Sparkles", to: href.news },
-  { id: "glossary", page: "glossary", label: "Thuật ngữ", icon: "Languages", to: href.glossary },
-  { id: "help", page: "help", label: "Gỡ rối", icon: "LifeBuoy", to: href.help },
+  { id: "whats-new", page: "news", label: { vi: "Mới trong 22", en: "New in 22" }, icon: "Sparkles", to: href.news },
+  { id: "glossary", page: "glossary", label: { vi: "Thuật ngữ", en: "Glossary" }, icon: "Languages", to: href.glossary },
+  { id: "help", page: "help", label: { vi: "Gỡ rối", en: "Fix it" }, icon: "LifeBuoy", to: href.help },
 ];
 
 export const NAV = [...HUB_MAIN, ...HUB_SUPPORT];
