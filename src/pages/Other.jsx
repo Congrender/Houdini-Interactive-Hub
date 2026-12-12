@@ -5,7 +5,7 @@ import { useStore } from "../lib/store.jsx";
 import { useTheme } from "../lib/theme.js";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
-import { tr, lx, num } from "../lib/i18n.js";
+import { tr, lx, num, nm } from "../lib/i18n.js";
 import { SHORTCUTS, QUIZ, NEWS, NEWS_AREAS, ERRORS, DICTIONARY, GLOSSARY, SOFTWARE_TERMS, DOC_SECTIONS, PERSONAS, TRACKS, LESSONS, docUrl, norm, lessonsFor } from "../lib/content.js";
 
 /* ---------- Phím tắt ---------- */
@@ -63,7 +63,7 @@ export function News() {
   return (
     <div>
       <PageHead eyebrow="Houdini 22" title={tr("Có gì mới trong Houdini 22", "What’s new in Houdini 22")} desc={tr("Tóm tắt các thay đổi đáng chú ý, nhóm theo mảng. Bài học và trang kiến thức có nhãn “Mới 22” đã được cập nhật theo bản này.", "A summary of notable changes, grouped by area. Lessons and topics tagged “New in 22” have been updated for this release.")} />
-      <div className="flex gap-2 overflow-x-auto thin pb-2 mb-4"><Chip small active={area === "all"} onClick={() => setArea("all")}>{tr("Tất cả", "All")}</Chip>{NEWS_AREAS.map(a => <Chip small key={a} active={area === a} onClick={() => setArea(a)}>{a}</Chip>)}</div>
+      <div className="flex gap-2 overflow-x-auto thin pb-2 mb-4"><Chip small active={area === "all"} onClick={() => setArea("all")}>{tr("Tất cả", "All")}</Chip>{NEWS_AREAS.map(a => <Chip small key={a} active={area === a} onClick={() => setArea(a)}>{nm(a)}</Chip>)}</div>
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{NEWS.filter(n => area === "all" || n.area === area).map(n => <Card key={n.id} className="p-4 flex flex-col"><div className="text-xs text-hou font-semibold mb-1">{lx(n, "area")}</div><div className="font-semibold">{lx(n, "title")}</div><p className="text-sm text-mute mt-1.5 flex-1">{lx(n, "desc")}</p><Ext href={docUrl(n.doc)} className="text-xs mt-2">{(cat.pageTitle && cat.pageTitle[n.doc]) || tr("Trang gốc", "Original page")}</Ext></Card>)}</div>
     </div>
   );
@@ -127,7 +127,7 @@ export function Library() {
       {!pages ? <Card className="p-6 text-sm text-mute">{tr("Đang tải…", "Loading…")} {kb(cat.loaded)}</Card> : (
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-4">
           <Card className="p-3 max-h-[680px] overflow-y-auto thin"><button onClick={() => setSec("all")} className={"w-full text-left px-3 py-2 rounded-lg text-sm flex justify-between " + (sec === "all" ? "bg-hou/15" : "hover:bg-ink")}><span>{tr("Tất cả", "All")}</span><span className="text-mute">{pages.length}</span></button>
-            {DOC_SECTIONS.map(([g, ls]) => <div key={g} className="mt-3"><div className="px-3 text-[11px] font-semibold text-hou mb-1">{g}</div>{ls.filter(([k]) => counts[k]).map(([k, v]) => <button key={k} onClick={() => setSec(k)} className={"w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between gap-2 " + (sec === k ? "bg-hou/15" : "hover:bg-ink text-fg2")}><span className="truncate">{v}</span><span className="text-mute text-xs">{counts[k]}</span></button>)}</div>)}</Card>
+            {DOC_SECTIONS.map(([g, ls]) => <div key={g} className="mt-3"><div className="px-3 text-[11px] font-semibold text-hou mb-1">{nm(g)}</div>{ls.filter(([k]) => counts[k]).map(([k, v]) => <button key={k} onClick={() => setSec(k)} className={"w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between gap-2 " + (sec === k ? "bg-hou/15" : "hover:bg-ink text-fg2")}><span className="truncate">{nm(v)}</span><span className="text-mute text-xs">{counts[k]}</span></button>)}</div>)}</Card>
           <div>
             <div className="relative"><Icon n="Search" className="w-4 h-4 text-mute absolute left-3 top-3.5" /><input value={q} onChange={e => setQ(e.target.value)} placeholder={tr("Tìm tiêu đề hoặc mục con…", "Search titles or section headings…")} className="w-full h-11 pl-9 pr-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" /></div>
             <div className="text-xs text-mute my-2">{num(list.length)} {tr("trang", "pages")}</div>
