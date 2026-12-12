@@ -9,15 +9,16 @@ Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt �
 | Trang | Nội dung |
 |---|---|
 | **Tổng quan** | Học tiếp từ chỗ dừng, tiến độ theo lộ trình/giai đoạn, gợi ý bài kế tiếp theo người học, mới xem gần đây |
-| **Lộ trình học** | 28 bài trong 3 giai đoạn; mỗi bài: mục tiêu, khái niệm, góc nhìn theo người học, sandbox, các bước làm, bài tập, quiz, bài tiếp theo |
+| **Lộ trình** | 28 bài trong 3 giai đoạn; mỗi bài: mục tiêu, khái niệm, góc nhìn theo người học, sandbox, các bước làm, bài tập, quiz, bài tiếp theo |
 | **Kiến thức** | 44 trang chủ đề (Geometry, Vellum, Pyro, Solaris, APEX, VEX, TOPs…): khái niệm, quy trình, node chính, lỗi hay gặp |
 | **Node** | Bản đồ hệ sinh thái + danh mục 4.742 node; 669 node có trang giải thích tiếng Việt (43 node cốt lõi giải thích đủ từng tham số, rê chuột vào tên tham số để xem); mọi node có đủ danh sách tham số (tên, kiểu, mặc định) |
 | **Phím tắt** | Bàn phím ảo (Viewport/Network), danh sách đầy đủ, quiz bắt phím thật |
-| **Mới trong 22** | Tóm tắt thay đổi của Houdini 22 theo mảng |
-| **Trợ giúp** | Lỗi thường gặp, từ điển chuyển đổi Blender/Maya/C4D, thuật ngữ |
 | **Tài liệu gốc** | Mục lục 5.608 trang tài liệu SideFX, mở thẳng trang gốc |
+| *Hỗ trợ:* **Mới trong 22** | Tóm tắt thay đổi của Houdini 22 theo mảng |
+| *Hỗ trợ:* **Thuật ngữ** | Giải nghĩa thuật ngữ, bảng quy đổi tên công cụ Blender/Maya/C4D |
+| *Hỗ trợ:* **Gỡ rối** | Lỗi người mới hay gặp và cách sửa |
 
-Cá nhân hóa: chọn **người học** (mới tinh / chuyển từ phần mềm khác / lập trình viên) và **lộ trình** (Modeling, FX, Render, Nhân vật, Kỹ thuật) — áp dụng trên mọi trang. Tìm kiếm toàn app bằng `Ctrl + K`. Tiến độ lưu trong trình duyệt (localStorage).
+Cá nhân hóa: chọn **người học** (mới tinh / chuyển từ phần mềm khác / lập trình viên) và **lộ trình** (Modeling, FX, Render, Nhân vật, Kỹ thuật) — áp dụng trên mọi trang. Thanh bên theo khung Hub dùng chung với TabTab (6 mục chính + nhóm Hỗ trợ), thu gọn được còn biểu tượng. Tìm kiếm toàn app bằng `Ctrl + K`. Tiến độ lưu trong trình duyệt (localStorage).
 
 ## Chạy trên máy
 
@@ -36,7 +37,7 @@ Repo có sẵn workflow `.github/workflows/deploy.yml`. Vào **Settings › Page
 ```
 src/
   content/   nội dung tiếng Việt: lessons*.js, guides*.js, nodes*.js, misc.js
-  lib/       content.js (tra cứu), store.jsx (tiến độ), router.js (#hash), data.js (tải danh mục)
+  lib/       hub.js (menu theo khung Hub), content.js (tra cứu), store.jsx (tiến độ), router.js (#hash), data.js (tải danh mục)
   components/ Layout, CommandPalette, Onboarding, Sandboxes, ui
   pages/     Overview, Roadmap, Lesson, Guides, Nodes, Other
 public/data/ nodes.json, pages.json — danh mục trích từ tài liệu Houdini 22.0.459

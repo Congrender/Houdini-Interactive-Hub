@@ -6,17 +6,9 @@ import { useStore } from "../lib/store.jsx";
 import { LESSONS, PERSONAS, TRACKS, lessonsFor } from "../lib/content.js";
 import { usePWA } from "../lib/pwa.js";
 import { useTheme } from "../lib/theme.js";
+import { HUB_MAIN, HUB_SUPPORT } from "../lib/hub.js";
 
-export const NAV = [
-  { page: "overview", label: "Tổng quan", icon: "LayoutDashboard", to: href.overview },
-  { page: "roadmap", label: "Lộ trình học", icon: "Route", to: href.roadmap, match: ["lesson"] },
-  { page: "guides", label: "Kiến thức", icon: "GraduationCap", to: href.guides, match: ["guide"] },
-  { page: "nodes", label: "Node", icon: "Workflow", to: href.nodes, match: ["node"] },
-  { page: "shortcuts", label: "Phím tắt", icon: "Keyboard", to: href.shortcuts },
-  { page: "news", label: "Mới trong 22", icon: "Sparkles", to: href.news },
-  { page: "help", label: "Trợ giúp", icon: "LifeBuoy", to: href.help },
-  { page: "library", label: "Tài liệu gốc", icon: "Library", to: href.library },
-];
+export { NAV } from "../lib/hub.js";
 
 function InstallCard() {
   const pwa = usePWA(); const [tip, setTip] = useState(false);
@@ -38,40 +30,48 @@ function StatusBar() {
   return null;
 }
 
-function Sidebar({ route, onNav }) {
+// Thanh bên theo khung Hub: 6 mục chính + nhóm Hỗ trợ. `collapsed` (chỉ màn hình rộng) chỉ hiện biểu tượng.
+function Sidebar({ route, onNav, collapsed }) {
   const st = useStore();
   const list = lessonsFor(st.track); const done = list.filter(l => st.done[l.id]).length; const pct = list.length ? Math.round(done / list.length * 100) : 0;
   const persona = PERSONAS.find(p => p.id === st.persona); const track = TRACKS.find(t => t.id === st.track);
+  const item = n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (
+    <li key={n.id}><a href={n.to} onClick={onNav} aria-current={on ? "page" : undefined} title={collapsed ? n.label : undefined} className={"flex items-center gap-3 min-h-[44px] rounded-xl text-[15px] transition " + (collapsed ? "justify-center px-0 " : "px-3 ") + (on ? "bg-hou/15 text-fg font-semibold" : "text-fg2 hover:bg-card hover:text-fg")}>
+      <Icon n={n.icon} className={"w-5 h-5 shrink-0 " + (on ? "text-hou" : "text-mute")} />{collapsed ? <span className="sr-only">{n.label}</span> : <span className="truncate">{n.label}</span>}
+    </a></li>); };
   return (
     <div className="flex flex-col h-full">
-      <a href={href.overview} onClick={onNav} className="flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-line">
+      <a href={href.overview} onClick={onNav} aria-label="Buddini" className={"flex items-center gap-2.5 h-16 shrink-0 border-b border-line " + (collapsed ? "justify-center" : "px-4")}>
         <img src="icons/logo-96.png" alt="" width="40" height="40" className="w-10 h-10 shrink-0 drop-shadow-[0_4px_10px_rgba(255,78,27,.35)]" />
-        <span className="leading-tight"><span className="block font-extrabold text-[17px] tracking-tight">Buddini</span><span className="block text-[11px] leading-snug text-mute font-medium">Học nhanh, hiểu sâu Houdini</span></span>
+        {!collapsed && <span className="leading-tight"><span className="block font-extrabold text-[17px] tracking-tight">Buddini</span><span className="block text-[11px] leading-snug text-mute font-medium">Học nhanh, hiểu sâu Houdini</span></span>}
       </a>
-      <nav className="p-3 space-y-0.5 flex-1 overflow-y-auto thin">
-        {NAV.map(n => { const on = route.page === n.page || (n.match || []).includes(route.page); return (
-          <a key={n.page} href={n.to} onClick={onNav} className={"flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[15px] transition " + (on ? "bg-hou/15 text-fg font-semibold" : "text-fg2 hover:bg-card hover:text-fg")}>
-            <Icon n={n.icon} className={"w-5 h-5 " + (on ? "text-hou" : "text-mute")} />{n.label}
-          </a>); })}
+      <nav aria-label="Menu chính" className={"flex-1 overflow-y-auto thin " + (collapsed ? "p-2" : "p-3")}>
+        <ul className="space-y-0.5">{HUB_MAIN.map(item)}</ul>
+        {collapsed ? <hr className="mx-2 my-3 border-line" /> : <p className="px-3 mt-5 mb-1 text-[11px] font-semibold uppercase tracking-wide text-mute">Hỗ trợ</p>}
+        <ul className="space-y-0.5">{HUB_SUPPORT.map(item)}</ul>
       </nav>
-      <div className="p-3 border-t border-line space-y-3">
-        <InstallCard />
-        <a href={href.settings} onClick={onNav} className="block rounded-xl bg-card border border-line p-3 hover:border-hou">
+      <div className={"border-t border-line space-y-2 " + (collapsed ? "p-2" : "p-3")}>
+        {!collapsed && <InstallCard />}
+        {collapsed ? <a href={href.settings} onClick={onNav} title={`Cài đặt · Lộ trình ${track.short} ${pct}%`} className={"flex items-center justify-center min-h-[44px] rounded-xl hover:bg-card " + (route.page === "settings" ? "bg-hou/15 text-hou" : "text-mute hover:text-fg")}><Icon n="Settings" className="w-5 h-5" /><span className="sr-only">Cài đặt</span></a>
+          : <a href={href.settings} onClick={onNav} className="block rounded-xl bg-card border border-line p-3 hover:border-hou">
           <div className="flex items-center justify-between text-xs text-mute mb-1.5"><span>Lộ trình: <b className="text-fg">{track.short}</b></span><span className="font-mono text-fg">{pct}%</span></div>
           <Bar pct={pct} />
           <div className="flex items-center gap-2 mt-2.5 text-xs text-mute"><Icon n={persona.icon} className="w-3.5 h-3.5 text-hou" /><span className="truncate">{persona.label}</span><Icon n="Settings" className="w-3.5 h-3.5 ml-auto" /></div>
-        </a>
+        </a>}
+        {!onNav && <button type="button" onClick={() => st.set({ navCollapsed: !collapsed })} title={collapsed ? "Mở rộng thanh bên" : undefined} aria-label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"} className={"w-full flex items-center gap-3 min-h-[40px] rounded-xl text-sm text-mute hover:bg-card hover:text-fg " + (collapsed ? "justify-center" : "px-3")}>
+          <Icon n={collapsed ? "PanelLeftOpen" : "PanelLeftClose"} className="w-5 h-5" />{!collapsed && "Thu gọn"}
+        </button>}
       </div>
     </div>
   );
 }
 
 export default function Layout({ route, children, onSearch, onShortcuts }) {
-  const [open, setOpen] = useState(false); const th = useTheme();
+  const [open, setOpen] = useState(false); const th = useTheme(); const collapsed = !!useStore().navCollapsed;
   useEffect(() => setOpen(false), [route]);
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="hidden lg:block sticky top-0 h-screen border-r border-line bg-side"><Sidebar route={route} /></aside>
+    <div className={"min-h-screen lg:grid " + (collapsed ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[264px_minmax(0,1fr)]")}>
+      <aside className="hidden lg:block sticky top-0 h-screen border-r border-line bg-side"><Sidebar route={route} collapsed={collapsed} /></aside>
       {open && <div className="lg:hidden fixed inset-0 z-50 flex"><div className="w-[280px] max-w-[85vw] h-full bg-side border-r border-line fade-in"><Sidebar route={route} onNav={() => setOpen(false)} /></div><button className="flex-1 bg-black/60" aria-label="Đóng menu" onClick={() => setOpen(false)} /></div>}
       <div className="min-w-0">
         <header className="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-line">

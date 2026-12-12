@@ -7,12 +7,12 @@ import Roadmap from "./pages/Roadmap.jsx";
 import Lesson from "./pages/Lesson.jsx";
 import { Guides, GuideDetail } from "./pages/Guides.jsx";
 import { Nodes, NodeDetail } from "./pages/Nodes.jsx";
-import { Shortcuts, News, Help, Library, Settings } from "./pages/Other.jsx";
+import { Shortcuts, News, Help, Glossary, Library, Settings } from "./pages/Other.jsx";
 import { StoreProvider, useStore } from "./lib/store.jsx";
 import { useRoute, href } from "./lib/router.js";
 import { LESSONS, GUIDES } from "./lib/content.js";
 
-const TITLES = { overview: "Tổng quan", roadmap: "Lộ trình học", guides: "Kiến thức", nodes: "Node", shortcuts: "Phím tắt", news: "Mới trong 22", help: "Trợ giúp", library: "Tài liệu gốc", settings: "Cài đặt" };
+const TITLES = { overview: "Tổng quan", roadmap: "Lộ trình", guides: "Kiến thức", nodes: "Node", shortcuts: "Phím tắt", news: "Mới trong 22", help: "Gỡ rối", glossary: "Thuật ngữ", library: "Tài liệu gốc", settings: "Cài đặt" };
 
 function Shell() {
   const route = useRoute(); const st = useStore();
@@ -34,6 +34,7 @@ function Shell() {
     case "shortcuts": page = <Shortcuts />; break;
     case "news": page = <News />; break;
     case "help": page = <Help />; break;
+    case "glossary": page = <Glossary />; break;
     case "library": page = <Library />; break;
     case "settings": page = <Settings onOnboard={() => setOnboard(true)} />; break;
     default: page = <Overview />;

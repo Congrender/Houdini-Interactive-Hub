@@ -6,8 +6,8 @@ import { href } from "../lib/router.js";
 import { LESSONS, GUIDES, NEWS, PERSONAS, TRACKS, PHASES, DICTIONARY, NODE_DOCS, lessonById, lessonsFor, recommended } from "../lib/content.js";
 
 const PERSONA_CARD = {
-  new: { icon: "Sprout", title: "Bắt đầu từ gốc", text: "Đừng vội mô phỏng. Ba bài đầu (giao diện, mạng node, point/primitive) là nền cho mọi thứ sau này. Mỗi bài có hộp “Hiểu từ gốc” giải thích bằng ví dụ đời thường.", link: [href.help, "Xem bảng thuật ngữ"] },
-  switch: { icon: "Repeat", title: "Bảng chuyển đổi cho bạn", text: "Mỗi bài có thẻ so sánh với Blender, Maya, C4D. Từ điển ở trang Trợ giúp tra nhanh tên công cụ tương đương.", link: [href.help, "Mở từ điển chuyển đổi"] },
+  new: { icon: "Sprout", title: "Bắt đầu từ gốc", text: "Đừng vội mô phỏng. Ba bài đầu (giao diện, mạng node, point/primitive) là nền cho mọi thứ sau này. Mỗi bài có hộp “Hiểu từ gốc” giải thích bằng ví dụ đời thường.", link: [href.glossary, "Xem bảng thuật ngữ"] },
+  switch: { icon: "Repeat", title: "Bảng chuyển đổi cho bạn", text: "Mỗi bài có thẻ so sánh với Blender, Maya, C4D. Bảng quy đổi ở trang Thuật ngữ tra nhanh tên công cụ tương đương.", link: [href.glossary, "Mở bảng quy đổi"] },
   tech: { icon: "Code2", title: "Lối tắt cho lập trình viên", text: "Bài VEX, Python, HDA, TOPs được đưa lên trước trong gợi ý. Mỗi bài và trang node hiện code mẫu và tên tham số nội bộ.", link: [href.lesson("vex"), "Vào thẳng bài VEX"] },
 };
 
@@ -64,7 +64,7 @@ export default function Overview() {
       <section>
         <SectionTitle icon="Compass">Khám phá</SectionTitle>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{[
-          [href.roadmap, "Route", "Lộ trình học", LESSONS.length + " bài có sandbox, bài tập, quiz"],
+          [href.roadmap, "Route", "Lộ trình", LESSONS.length + " bài có sandbox, bài tập, quiz"],
           [href.guides, "GraduationCap", "Kiến thức", GUIDES.length + " chủ đề viết lại bằng tiếng Việt"],
           [href.nodes, "Workflow", "Node", (cat.nodes ? cat.nodes.length.toLocaleString("vi-VN") : "4.700+") + " node · " + Object.keys(NODE_DOCS).length + " có giải thích"],
           [href.shortcuts, "Keyboard", "Phím tắt", "Bàn phím ảo và quiz phản xạ"],
