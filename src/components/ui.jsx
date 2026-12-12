@@ -1,3 +1,4 @@
+import { tr, getLang } from "../lib/i18n.js";
 import {
   Search, X, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, ExternalLink, Clock, FileText, Workflow, BookOpen, BookMarked,
   Keyboard, LifeBuoy, Sparkles, Lightbulb, Terminal, FlaskConical, Download, Copy, Library, MousePointerClick, BookOpenText, Hexagon,
@@ -24,9 +25,11 @@ export const Card = ({ children, className = "", ...p }) => <div className={"bg-
 export const Chip = ({ active, onClick, children, small, className = "" }) => (
   <button onClick={onClick} className={(small ? "min-h-[36px] px-3 text-xs" : "min-h-[44px] px-4 text-sm") + " rounded-xl font-medium border transition shrink-0 " + (active ? "bg-hou border-hou text-white" : "bg-card border-line text-mute hover:text-fg hover:border-line2 ") + className}>{children}</button>
 );
-export const NewBadge = () => <span className="inline-flex items-center text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-hou/15 text-hou align-middle whitespace-nowrap">Mới 22</span>;
+export const NewBadge = () => <span className="inline-flex items-center text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-hou/15 text-hou align-middle whitespace-nowrap">{tr("Mới 22", "New in 22")}</span>;
 export const Tag = ({ children, color }) => <span className="inline-flex items-center text-[11px] px-2 py-0.5 rounded-md bg-ink border border-line text-mute whitespace-nowrap" style={color ? { color, borderColor: color + "55" } : null}>{children}</span>;
 export const Ext = ({ href, children, className = "" }) => <a href={href} target="_blank" rel="noopener" className={"inline-flex items-center gap-1 text-hou hover:underline " + className}>{children}<Icon n="ExternalLink" className="w-3.5 h-3.5 shrink-0" /></a>;
+// Báo nội dung chưa có bản tiếng Anh (chỉ hiện khi đang ở tiếng Anh).
+export const NotTranslated = ({ what = "page" }) => getLang() === "en" ? <div lang="en" className="flex gap-2 items-start text-sm rounded-xl border border-line bg-card px-4 py-3 text-fg2"><Icon n="Languages" className="w-4 h-4 text-hou shrink-0 mt-0.5" /><span>The English version of this {what} is not ready yet, so the text below is in Vietnamese. Node, parameter, menu and key names are the same as in Houdini.</span></div> : null;
 export const PageHead = ({ eyebrow, title, desc, children }) => (
   <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div className="max-w-3xl">

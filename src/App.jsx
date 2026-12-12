@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import Layout from "./components/Layout.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import Onboarding from "./components/Onboarding.jsx";
@@ -11,17 +11,18 @@ import { Shortcuts, News, Help, Glossary, Library, Settings } from "./pages/Othe
 import { StoreProvider, useStore } from "./lib/store.jsx";
 import { useRoute, href } from "./lib/router.js";
 import { LESSONS, GUIDES } from "./lib/content.js";
+import { setLang, tr, lx } from "./lib/i18n.js";
 
-const TITLES = { overview: "Tổng quan", roadmap: "Lộ trình", guides: "Kiến thức", nodes: "Node", shortcuts: "Phím tắt", news: "Mới trong 22", help: "Gỡ rối", glossary: "Thuật ngữ", library: "Tài liệu gốc", settings: "Cài đặt" };
+const TITLES = () => ({ overview: tr("Tổng quan", "Overview"), roadmap: tr("Lộ trình", "Learning path"), guides: tr("Kiến thức", "Topics"), nodes: tr("Node", "Nodes"), shortcuts: tr("Phím tắt", "Shortcuts"), news: tr("Mới trong 22", "New in 22"), help: tr("Gỡ rối", "Fix it"), glossary: tr("Thuật ngữ", "Glossary"), library: tr("Tài liệu gốc", "Docs"), settings: tr("Cài đặt", "Settings") });
 
 function Shell() {
-  const route = useRoute(); const st = useStore();
+  const route = useRoute(); const st = useStore(); const lang = st.lang || "vi"; setLang(lang);
   const [search, setSearch] = useState(false), [onboard, setOnboard] = useState(!st.onboarded);
   useEffect(() => { const h = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(s => !s); } }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, []);
   useEffect(() => {
-    const t = route.page === "lesson" ? (LESSONS.find(l => l.id === route.id) || {}).title : route.page === "guide" ? (GUIDES.find(g => g.id === route.id) || {}).title : TITLES[route.page];
-    document.title = t ? t + " · Buddini" : "Buddini — Học nhanh, hiểu sâu Houdini";
-  }, [route]);
+    const t = route.page === "lesson" ? lx(LESSONS.find(l => l.id === route.id), "title") : route.page === "guide" ? lx(GUIDES.find(g => g.id === route.id), "title") : TITLES()[route.page];
+    document.title = t ? t + " · Buddini" : tr("Buddini — Học nhanh, hiểu sâu Houdini", "Buddini — Learn Houdini fast, understand it deeply");
+  }, [route, lang]);
   const openShortcut = id => { sessionStorage.setItem("hub-sc", id); location.hash = href.shortcuts; };
   let page;
   switch (route.page) {
@@ -40,11 +41,11 @@ function Shell() {
     default: page = <Overview />;
   }
   return (
-    <>
+    <Fragment key={lang}>
       <Layout route={route} onSearch={() => setSearch(true)} onShortcuts={() => { location.hash = href.shortcuts; }}>{page}</Layout>
       <CommandPalette open={search} onClose={() => setSearch(false)} onShortcut={openShortcut} />
       {onboard && <Onboarding onClose={() => setOnboard(false)} />}
-    </>
+    </Fragment>
   );
 }
 

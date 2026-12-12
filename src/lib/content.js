@@ -73,22 +73,22 @@ export const GLOSSARY = [
 ];
 
 export const PHASES = [
-  { n: 1, title: "Nền tảng", desc: "Hiểu Houdini nghĩ thế nào trước khi bấm nút." },
-  { n: 2, title: "Thực hành Mini Project", desc: "Làm ra sản phẩm nhỏ theo hướng bạn chọn." },
-  { n: 3, title: "Chuyên sâu", desc: "Lập trình, pipeline, nhân vật và mô phỏng nâng cao." },
+  { n: 1, title: "Nền tảng", desc: "Hiểu Houdini nghĩ thế nào trước khi bấm nút.", en: { title: "Foundations", desc: "Understand how Houdini thinks before you press buttons." } },
+  { n: 2, title: "Thực hành Mini Project", desc: "Làm ra sản phẩm nhỏ theo hướng bạn chọn.", en: { title: "Mini projects", desc: "Build small finished pieces in the direction you chose." } },
+  { n: 3, title: "Chuyên sâu", desc: "Lập trình, pipeline, nhân vật và mô phỏng nâng cao.", en: { title: "Going deeper", desc: "Scripting, pipeline, characters and advanced simulation." } },
 ];
 export const TRACKS = [
-  { id: "all", label: "Tất cả", short: "Tất cả", icon: "LayoutGrid" },
-  { id: "model", label: "Procedural Modeling", short: "Modeling", icon: "Box" },
-  { id: "fx", label: "FX – mô phỏng", short: "FX", icon: "Flame" },
+  { id: "all", label: "Tất cả", short: "Tất cả", icon: "LayoutGrid", en: { label: "Everything", short: "All" } },
+  { id: "model", label: "Procedural Modeling", short: "Modeling", icon: "Box", en: { label: "Procedural Modeling", short: "Modeling" } },
+  { id: "fx", label: "FX – mô phỏng", short: "FX", icon: "Flame", en: { label: "FX – simulation", short: "FX" } },
   { id: "render", label: "Solaris/Karma", short: "Render", icon: "Aperture" },
-  { id: "char", label: "Nhân vật – APEX", short: "Nhân vật", icon: "PersonStanding" },
-  { id: "tech", label: "Kỹ thuật – VEX/Python", short: "Kỹ thuật", icon: "Code2" },
+  { id: "char", label: "Nhân vật – APEX", short: "Nhân vật", icon: "PersonStanding", en: { label: "Characters – APEX", short: "Characters" } },
+  { id: "tech", label: "Kỹ thuật – VEX/Python", short: "Kỹ thuật", icon: "Code2", en: { label: "Technical – VEX/Python", short: "Technical" } },
 ];
 export const PERSONAS = [
-  { id: "new", label: "Mới tinh về 3D", icon: "Sprout", desc: "Giải thích từ gốc, gợi ý bắt đầu chậm và chắc.", box: "Hiểu từ gốc" },
-  { id: "switch", label: "Chuyển từ Blender/Maya/C4D", icon: "Repeat", desc: "So sánh với công cụ bạn đã quen ở mọi bài.", box: "So sánh công cụ" },
-  { id: "tech", label: "Lập trình viên / TD", icon: "Code2", desc: "Hiện code VEX/Python, tên tham số nội bộ, ưu tiên bài kỹ thuật.", box: "Gợi ý VEX / Python" },
+  { id: "new", label: "Mới tinh về 3D", icon: "Sprout", desc: "Giải thích từ gốc, gợi ý bắt đầu chậm và chắc.", box: "Hiểu từ gốc", en: { label: "New to 3D", desc: "Explained from first principles; start slow and solid.", box: "From the ground up" } },
+  { id: "switch", label: "Chuyển từ Blender/Maya/C4D", icon: "Repeat", desc: "So sánh với công cụ bạn đã quen ở mọi bài.", box: "So sánh công cụ", en: { label: "Coming from Blender/Maya/C4D", desc: "Every lesson compares with the tools you already know.", box: "Tool comparison" } },
+  { id: "tech", label: "Lập trình viên / TD", icon: "Code2", desc: "Hiện code VEX/Python, tên tham số nội bộ, ưu tiên bài kỹ thuật.", box: "Gợi ý VEX / Python", en: { label: "Programmer / TD", desc: "Shows VEX/Python code and internal parameter names; technical lessons first.", box: "VEX / Python tips" } },
 ];
 
 export const lessonById = id => LESSONS.find(l => l.id === id);

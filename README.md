@@ -2,7 +2,7 @@
 
 **Học nhanh, hiểu sâu Houdini.**
 
-Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
+Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt (có giao diện tiếng Anh, nút VI/EN ở thanh trên) — làm mới hoàn toàn từ bộ tài liệu khô khan của SideFX thành lộ trình học trực quan, có tương tác.
 
 ## Có gì bên trong
 
@@ -37,7 +37,7 @@ Repo có sẵn workflow `.github/workflows/deploy.yml`. Vào **Settings › Page
 ```
 src/
   content/   nội dung tiếng Việt: lessons*.js, guides*.js, nodes*.js, misc.js
-  lib/       hub.js (menu theo khung Hub), content.js (tra cứu), store.jsx (tiến độ), router.js (#hash), data.js (tải danh mục)
+  lib/       i18n.js (VI/EN: tr(vi, en), lx(obj, field), loc(obj) ghép obj.en), hub.js (menu theo khung Hub), content.js (tra cứu), store.jsx (tiến độ), router.js (#hash), data.js (tải danh mục)
   components/ Layout, CommandPalette, Onboarding, Sandboxes, ui
   pages/     Overview, Roadmap, Lesson, Guides, Nodes, Other
 public/data/ nodes.json, pages.json — danh mục trích từ tài liệu Houdini 22.0.459

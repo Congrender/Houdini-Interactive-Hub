@@ -15,7 +15,7 @@ const load = () => {
 
 const Ctx = createContext(null);
 export function StoreProvider({ children }) {
-  const [s, setS] = useState(() => ({ persona: "new", track: "all", done: {}, quiz: {}, steps: {}, recent: [], onboarded: false, ...load() }));
+  const [s, setS] = useState(() => ({ lang: "vi", persona: "new", track: "all", done: {}, quiz: {}, steps: {}, recent: [], onboarded: false, ...load() }));
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }, [s]);
   const set = useCallback(patch => setS(prev => ({ ...prev, ...(typeof patch === "function" ? patch(prev) : patch) })), []);
   const api = useMemo(() => ({
@@ -25,7 +25,7 @@ export function StoreProvider({ children }) {
     toggleStep: (id, i) => set(p => { const cur = { ...(p.steps[id] || {}) }; cur[i] = !cur[i]; return { steps: { ...p.steps, [id]: cur } }; }),
     saveQuiz: (id, score, total) => set(p => ({ quiz: { ...p.quiz, [id]: { score, total, best: Math.max(score, (p.quiz[id] || {}).best || 0) } } })),
     visit: (type, id, title) => set(p => ({ recent: [{ type, id, title }, ...p.recent.filter(r => !(r.type === type && r.id === id))].slice(0, 8), ...(type === "lesson" ? { lastLesson: id } : {}) })),
-    reset: () => setS({ persona: s.persona, track: s.track, done: {}, quiz: {}, steps: {}, recent: [], onboarded: true }),
+    reset: () => setS({ lang: s.lang, navCollapsed: s.navCollapsed, persona: s.persona, track: s.track, done: {}, quiz: {}, steps: {}, recent: [], onboarded: true }),
   }), [s, set]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }
