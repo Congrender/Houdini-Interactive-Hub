@@ -11,6 +11,7 @@ import EN_L3 from "../content/en/lessons3.en.js";
 import EN_G1 from "../content/en/guides1.en.js";
 import EN_G2 from "../content/en/guides2.en.js";
 import EN_G3 from "../content/en/guides3.en.js";
+import EN_WHAT from "../content/en/node-what.en.js";
 import N1 from "../content/nodes1.js";
 import N2 from "../content/nodes2.js";
 import N3 from "../content/nodes3.js";
@@ -46,6 +47,8 @@ attachEn(LESSONS, EN_L1, EN_L2, EN_L3);
 export const GUIDES = [...G1, ...G2, ...G3];
 attachEn(GUIDES, EN_G1, EN_G2, EN_G3);
 export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4, ...N5, ...N6, ...N7, ...N8 };
+// Mô tả một dòng tiếng Anh cho node dùng trong bài học/chủ đề; phần giải thích đầy đủ vẫn chỉ có tiếng Việt.
+for (const [k, what] of Object.entries(EN_WHAT)) if (NODE_DOCS[k]) NODE_DOCS[k].en = { ...NODE_DOCS[k].en, what };
 // Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ.
 export function paramHelp(key) {
   const m = {};
