@@ -8,7 +8,7 @@ import { href } from "../lib/router.js";
 import { tr, lx, loc, hasEn, num } from "../lib/i18n.js";
 import P4_KEYS from "../content/phase4-keys.js";
 import P4B_KEYS from "../content/phase4b-keys.js";
-import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, LESSONS, GUIDES, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, nodeWhat, LESSONS, GUIDES, nodeSlug, nodeUrl, norm } from "../lib/content.js";
 import { useDeep } from "../lib/deep.js";
 
 const MAP = [
@@ -86,7 +86,7 @@ export function Nodes() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-3">{list.slice(0, limit).map(r => { const k = r[0] + "/" + r[1], d = NODE_DOCS[k]; return (
             <a key={k} href={href.node(nodeSlug(k))} className="rounded-xl bg-card border border-line p-3 hover:border-hou flex gap-2.5">
               <span className="w-1.5 rounded-full shrink-0" style={{ background: (CONTEXTS[r[0]] || {}).color }} />
-              <span className="min-w-0"><span className="block text-sm font-semibold truncate">{r[2]} {r[5] && <span className="text-mute text-xs font-normal">v{r[5]}</span>}</span><span className="block text-xs text-mute line-clamp-2 mt-0.5">{d ? lx(d, "what") : NODE_VI[k] || r[0] + "/" + r[1] + " · " + r[7].length + tr(" tham số", " parameters")}</span>{d && <span className="inline-block text-[10px] text-hou mt-1">{NODE_DEEP[k] ? tr("Giải thích chuyên sâu", "In-depth explanation") : tr("Có trang giải thích", "Has an explanation")}</span>}</span>
+              <span className="min-w-0"><span className="block text-sm font-semibold truncate">{r[2]} {r[5] && <span className="text-mute text-xs font-normal">v{r[5]}</span>}</span><span className="block text-xs text-mute line-clamp-2 mt-0.5">{d ? lx(d, "what") : tr(NODE_VI[k], nodeWhat(k, true)) || r[0] + "/" + r[1] + " · " + r[7].length + tr(" tham số", " parameters")}</span>{d && <span className="inline-block text-[10px] text-hou mt-1">{NODE_DEEP[k] ? tr("Giải thích chuyên sâu", "In-depth explanation") : tr("Có trang giải thích", "Has an explanation")}</span>}</span>
             </a>); })}</div>
           {list.length > limit && <button onClick={() => setLimit(l => l + 300)} className="mt-3 w-full min-h-[44px] rounded-xl border border-line text-sm text-hou">{tr("Hiện thêm", "Show more")} ({num(list.length - limit)})</button>}
         </>}
@@ -170,11 +170,12 @@ export function NodeDetail({ slug }) {
             {d.tip && <div className="flex gap-3 text-sm bg-[#5AA9E614] border border-[#5AA9E633] rounded-xl p-4"><Icon n="Lightbulb" className="w-5 h-5 text-[#5AA9E6] shrink-0" />{d.tip}</div>}
           </div>
         ) : (
-          (vi || !NODE_DEEP[key]) && <Card className="p-5">{vi ? <p className="text-[16px]">{vi}</p> : <p className="text-sm text-mute">{tr("Node này chưa có trang giải thích tiếng Việt. Bên dưới là toàn bộ tham số; mô tả chi tiết xem ở tài liệu gốc hoặc bấm F1 khi chọn node trong Houdini.", "This node has no explanation page yet. All parameters are listed below; for details see the SideFX docs or press F1 with the node selected in Houdini.")}</p>}</Card>
+          (vi || !NODE_DEEP[key]) && <Card className="p-5">{vi ? <p className="text-[16px]">{tr(vi, nodeWhat(key, true) || vi)}</p> : <p className="text-sm text-mute">{tr("Node này chưa có trang giải thích tiếng Việt. Bên dưới là toàn bộ tham số; mô tả chi tiết xem ở tài liệu gốc hoặc bấm F1 khi chọn node trong Houdini.", "This node has no explanation page yet. All parameters are listed below; for details see the SideFX docs or press F1 with the node selected in Houdini.")}</p>}</Card>
         )}
         {NODE_DEEP[key] && (() => { const D = NODE_DEEP[key]; return (
           <section className="space-y-4">
             <h2 className="font-bold text-lg flex items-center gap-2"><Icon n="BookOpen" className="w-5 h-5 text-hou" />{tr("Hiểu sâu node này", "This node in depth")}</h2>
+            {!D.__en && <NotTranslated what="section" />}
             <Card className="p-5 space-y-3">{D.overview.map((t, i) => <p key={i} className="text-[15px] leading-relaxed text-fg2">{t}</p>)}</Card>
             {D.terms && <div className="grid sm:grid-cols-2 gap-2">{D.terms.map(([a, b]) => <div key={a} className="rounded-xl border border-line bg-card px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-fg2 mt-0.5">{b}</div></div>)}</div>}
             {D.howto && <div className="space-y-3">{D.howto.map(h => <Card key={h.t} className="p-4"><div className="font-semibold mb-2 flex items-center gap-2"><Icon n="ListChecks" className="w-4 h-4 text-hou" />{h.t}</div><ol className="space-y-1.5">{h.steps.map((s, i) => <li key={i} className="flex gap-2.5 text-sm text-fg2"><span className="shrink-0 w-5 h-5 rounded-full bg-hou/15 text-hou text-[11px] font-bold grid place-items-center mt-0.5">{i + 1}</span><span>{s}</span></li>)}</ol></Card>)}</div>}

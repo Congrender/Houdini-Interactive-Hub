@@ -12,6 +12,7 @@ import EN_G1 from "../content/en/guides1.en.js";
 import EN_G2 from "../content/en/guides2.en.js";
 import EN_G3 from "../content/en/guides3.en.js";
 import EN_WHAT from "../content/en/node-what.en.js";
+import EN_DOCS from "../content/en/node-docs.en.js";
 import N1 from "../content/nodes1.js";
 import N2 from "../content/nodes2.js";
 import N3 from "../content/nodes3.js";
@@ -21,11 +22,12 @@ import N6 from "../content/nodes6.js";
 import N7 from "../content/nodes7.js";
 import N8 from "../content/nodes8.js";
 import PARAMS_FULL from "../content/params-full.js";
+import PF_EN from "../content/en/params-full.en.js";
 import { ALL } from "../content/meta.js";
 export * from "../content/misc.js";
 import { EN_NAMES, NODE_VI } from "../content/misc.js";
 import WHAT_EXTRA from "../content/node-what-extra.js";
-import { setNames } from "./i18n.js";
+import { setNames, getLang } from "./i18n.js";
 setNames(EN_NAMES);
 export { ALL };
 
@@ -48,15 +50,18 @@ attachEn(GUIDES, EN_G1, EN_G2, EN_G3);
 export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4, ...N5, ...N6, ...N7, ...N8 };
 // Mô tả một dòng tiếng Anh cho node dùng trong bài học/chủ đề; phần giải thích đầy đủ vẫn chỉ có tiếng Việt.
 for (const [k, what] of Object.entries(EN_WHAT)) if (NODE_DOCS[k]) NODE_DOCS[k].en = { ...NODE_DOCS[k].en, what };
+for (const [k, e] of Object.entries(EN_DOCS)) if (NODE_DOCS[k]) NODE_DOCS[k].en = { ...NODE_DOCS[k].en, ...e };
 for (const [k, [vi]] of Object.entries(WHAT_EXTRA)) if (!NODE_VI[k]) NODE_VI[k] = vi;
 // Mô tả một dòng của node theo ngôn ngữ hiện tại (dùng cho thẻ node trong bài học và chủ đề).
 export const nodeWhat = (k, en) => en ? ((NODE_DOCS[k] && NODE_DOCS[k].en && NODE_DOCS[k].en.what) || EN_WHAT[k] || "") : ((NODE_DOCS[k] && NODE_DOCS[k].what) || NODE_VI[k] || "");
-// Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ.
+// Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ và phần chuyên sâu.
+// Ở tiếng Anh: dùng bản dịch khi có; câu chưa dịch chỉ dùng khi không có bản tiếng Anh nào khác cho tham số đó.
 export function paramHelp(key, NODE_DEEP = {}) {
-  const m = {};
-  for (const [l, v] of (NODE_DOCS[key] || {}).params || []) m[l.trim().toLowerCase()] = v;
-  for (const [l, v] of Object.entries(PARAMS_FULL[key] || {})) m[l.trim().toLowerCase()] = v;
-  for (const g of (NODE_DEEP[key] || {}).groups || []) for (const [l, v] of Object.entries(g.params)) m[l.trim().toLowerCase()] = v;
+  const en = getLang() === "en", m = {}, d = NODE_DOCS[key] || {};
+  const put = (l, vi, tx) => { const k = l.trim().toLowerCase(); if (!en) m[k] = vi; else if (tx) m[k] = tx; else if (!(k in m)) m[k] = vi; };
+  for (const [l, v] of (en && d.en && d.en.params) || d.params || []) m[l.trim().toLowerCase()] = v;
+  for (const [l, v] of Object.entries(PARAMS_FULL[key] || {})) put(l, v, PF_EN[v]);
+  for (const g of (NODE_DEEP[key] || {}).groups || []) for (const [l, v] of Object.entries(g.params)) put(l, v, g.en && g.en[l]);
   return m;
 }
 export const FULL_PARAM_NODES = Object.keys(PARAMS_FULL);

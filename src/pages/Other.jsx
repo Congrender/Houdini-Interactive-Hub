@@ -85,6 +85,9 @@ export function Help() {
 /* ---------- Thuật ngữ ---------- */
 // Bảng Quy đổi dùng chung với TabTab (src/content/software-terms.json, giữ giống hệt content/software-terms.json bên repo tabtab).
 const SW_COLS = [["houdini", "Houdini"], ["blender", "Blender"], ["c4d", "Cinema 4D"], ["maya", "Maya"]];
+// software-terms.json giữ nguyên bản chung với TabTab; vài ô viết tiếng Việt được dịch tại đây khi ở tiếng Anh.
+const SW_EN = { "Alt + LMB trên tham số / K": "Alt + LMB on a parameter / K", "Chuỗi node SOP": "A chain of SOP nodes", "Edit SOP / chọn point, primitive": "Edit SOP / select points, primitives", "Kéo vào Null trong Object Manager": "Drag under a Null in the Object Manager", "Mạng SOP (mặc định)": "SOP network (default)", "Null (làm nhóm)": "Null (as a group)", "Nối input của node trong /obj (parent)": "Wire a node's input in /obj (parent)", "Transform SOP (ghi thẳng vào point)": "Transform SOP (writes straight to points)" };
+const swCell = v => tr(v, SW_EN[v] || v);
 // Thuật ngữ/từ điển dạng [tên, giải nghĩa VI, giải nghĩa EN?]
 const gDef = g => tr(g[1], g[2] || g[1]);
 export function Glossary() {
@@ -103,7 +106,7 @@ export function Glossary() {
       <div className="relative max-w-xl"><Icon n="Search" className="w-4 h-4 text-mute absolute left-3 top-3.5" /><input value={q} onChange={e => setQ(e.target.value)} placeholder={tr("Tìm thuật ngữ, khái niệm, tên công cụ… (gõ không dấu được)", "Search terms, concepts, tool names…")} className="w-full h-11 pl-9 pr-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" /></div>
       <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />{tr("Quy đổi giữa phần mềm", "Across apps")} ({sres.length}/{SOFTWARE_TERMS.length})</h2>
         <Card className="overflow-x-auto thin">{sres.length ? <table className="w-full text-sm min-w-[720px]"><thead><tr className="text-left text-xs text-mute border-b border-line"><th className="px-4 py-2.5 font-semibold">{tr("Khái niệm", "Concept")}</th>{SW_COLS.map(([k, l]) => <th key={k} className={"px-3 py-2.5 font-semibold " + (k === "houdini" ? "text-hou" : "")}>{l}</th>)}</tr></thead>
-          <tbody className="divide-y divide-line">{sres.map(r => <tr key={r.concept.en} className="align-top"><td className="px-4 py-2.5"><div className="font-medium">{r.concept[tr("vi", "en")]}</div><div className="text-xs text-mute">{r.concept[tr("en", "vi")]}</div></td>{SW_COLS.map(([k]) => <td key={k} className={"px-3 py-2.5 " + (k === "houdini" ? "font-mono text-fg" : "text-fg2")}>{r[k]}</td>)}</tr>)}</tbody></table> : empty}</Card></section>
+          <tbody className="divide-y divide-line">{sres.map(r => <tr key={r.concept.en} className="align-top"><td className="px-4 py-2.5"><div className="font-medium">{r.concept[tr("vi", "en")]}</div><div className="text-xs text-mute">{r.concept[tr("en", "vi")]}</div></td>{SW_COLS.map(([k]) => <td key={k} className={"px-3 py-2.5 " + (k === "houdini" ? "font-mono text-fg" : "text-fg2")}>{swCell(r[k])}</td>)}</tr>)}</tbody></table> : empty}</Card></section>
       <div className="grid lg:grid-cols-2 gap-6">
         <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Languages" className="w-5 h-5 text-hou" />{tr("Thuật ngữ", "Terms")} ({gres.length}/{GLOSSARY.length})</h2>
           <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{gres.length ? gres.map(g => <div key={g[0]} className="px-4 py-3"><div className="font-semibold text-sm">{g[0]}</div><div className="text-sm text-mute mt-0.5">{gDef(g)}</div></div>) : empty}</Card></section>
