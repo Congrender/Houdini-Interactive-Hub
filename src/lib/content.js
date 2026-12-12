@@ -5,6 +5,9 @@ import L3 from "../content/lessons3.js";
 import G1 from "../content/guides1.js";
 import G2 from "../content/guides2.js";
 import G3 from "../content/guides3.js";
+import EN_L1 from "../content/en/lessons1.en.js";
+import EN_L2 from "../content/en/lessons2.en.js";
+import EN_L3 from "../content/en/lessons3.en.js";
 import N1 from "../content/nodes1.js";
 import N2 from "../content/nodes2.js";
 import N3 from "../content/nodes3.js";
@@ -24,6 +27,19 @@ setNames(EN_NAMES);
 export { ALL };
 
 export const LESSONS = [...L1, ...L2, ...L3];
+// Bản tiếng Anh: gắn obj.en từ src/content/en/*.en.js. Quiz giữ đáp án (a) của bản tiếng Việt; persona/exercise ghép từng trường.
+const LEVEL_EN = { "Cơ bản": "Beginner", "Trung bình": "Intermediate", "Nâng cao": "Advanced" };
+function attachEn(list, ...maps) {
+  const en = Object.assign({}, ...maps);
+  list.forEach(o => { const e = en[o.id]; if (!e) return; const m = { ...e };
+    if (o.level && !m.level) m.level = LEVEL_EN[o.level] || o.level;
+    if (o.time && !m.time) m.time = o.time.replace("phút", "min");
+    if (e.persona) m.persona = { ...o.persona, ...e.persona };
+    if (e.exercise) m.exercise = { ...o.exercise, ...e.exercise };
+    if (e.quiz) m.quiz = e.quiz.map((q, i) => ({ ...o.quiz[i], ...q }));
+    o.en = m; });
+}
+attachEn(LESSONS, EN_L1, EN_L2, EN_L3);
 export const GUIDES = [...G1, ...G2, ...G3];
 export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4, ...N5, ...N6, ...N7, ...N8 };
 // Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ.
