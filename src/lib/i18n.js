@@ -10,3 +10,7 @@ export const hasEn = o => !!(o && o.en);
 export const num = n => n.toLocaleString(LANG === "en" ? "en-US" : "vi-VN");
 // Cả đối tượng nội dung theo ngôn ngữ đang chọn: ghép obj.en (nếu có) lên bản tiếng Việt.
 export const loc = o => (o && LANG === "en" && o.en ? { ...o, ...o.en } : o);
+// Tên nhóm/mục viết sẵn bằng tiếng Việt trong nội dung: tra bảng EN_NAMES (content/misc.js) khi ở tiếng Anh.
+let NAMES = {};
+export const setNames = m => { NAMES = m || {}; };
+export const nm = s => (LANG === "en" && NAMES[s]) || s;

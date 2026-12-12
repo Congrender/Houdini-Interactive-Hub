@@ -18,6 +18,9 @@ import NODE_DEEP from "../content/node-deep.js";
 export { NODE_DEEP };
 import { ALL } from "../content/meta.js";
 export * from "../content/misc.js";
+import { EN_NAMES } from "../content/misc.js";
+import { setNames } from "./i18n.js";
+setNames(EN_NAMES);
 export { ALL };
 
 export const LESSONS = [...L1, ...L2, ...L3];
@@ -35,41 +38,42 @@ export const FULL_PARAM_NODES = Object.keys(PARAMS_FULL);
 export const BASE_NODE_KEYS = Object.keys({ ...N1, ...N2, ...N3, ...N4 });
 export const EXTRA_NODE_KEYS = Object.keys({ ...N5, ...N6, ...N7, ...N8 });
 export { default as SOFTWARE_TERMS } from "../content/software-terms.json";
+// [thuật ngữ, giải nghĩa VI, giải nghĩa EN]
 export const GLOSSARY = [
-  ["Procedural", "Mô tả cách tạo ra kết quả bằng chuỗi bước có tham số, thay vì sửa tay kết quả. Đổi bước đầu, mọi thứ phía sau tự cập nhật."],
-  ["Node", "Một bước xử lý trong mạng; nhận dữ liệu từ input, trả kết quả ở output."],
-  ["Context / loại mạng", "Kiểu dữ liệu mà một mạng xử lý: OBJ, SOP, DOP, LOP, COP, VOP, CHOP, TOP, ROP."],
-  ["Cook", "Houdini tính (lại) kết quả của node khi cần."],
-  ["Flag (cờ)", "Nút trên node: Display (R), Render (T), Template (E), Bypass (Q/B)."],
-  ["Point", "Một vị trí trong không gian."],
-  ["Vertex", "Góc của một primitive, trỏ tới một point."],
-  ["Primitive", "Một mảnh hình học: polygon, đường cong, volume, packed…"],
-  ["Detail", "Cấp toàn bộ geometry, lưu dữ liệu chung."],
-  ["Attribute", "Dữ liệu có tên gắn vào point/vertex/primitive/detail, ví dụ @P, @Cd, @N."],
-  ["Group", "Tập con phần tử có tên, dùng để giới hạn tác dụng của node."],
-  ["Packed primitive", "Primitive chứa cả một hình học bên trong; nhẹ, dùng cho instancing và RBD."],
-  ["Instancing", "Hiển thị nhiều bản sao trỏ về cùng một hình gốc để tiết kiệm bộ nhớ."],
-  ["Volume / Voxel", "Lưới ô 3D lưu giá trị; mỗi ô là một voxel."],
-  ["VDB", "Định dạng volume thưa, chỉ lưu vùng có dữ liệu."],
-  ["SDF", "Signed Distance Field: volume lưu khoảng cách tới bề mặt, âm bên trong."],
-  ["Heightfield", "Volume 2D lưu độ cao, dùng cho địa hình."],
-  ["Solver", "Thuật toán tính trạng thái frame sau từ frame trước trong mô phỏng."],
-  ["Substep", "Bước nhỏ trong một frame giúp mô phỏng ổn định hơn."],
-  ["Constraint", "Ràng buộc giữa các phần tử (giữ khoảng cách, góc, dính nhau)."],
-  ["Cache", "Ghi kết quả ra đĩa để không phải tính lại."],
-  ["VEX", "Ngôn ngữ hiệu năng cao của Houdini, chạy song song trên từng phần tử."],
-  ["HOM", "Houdini Object Model — API Python của Houdini."],
-  ["HDA", "Houdini Digital Asset — mạng node đóng gói thành công cụ tái sử dụng."],
-  ["USD", "Universal Scene Description — định dạng cảnh do Pixar phát triển, nền của Solaris."],
-  ["Prim (USD)", "Phần tử trong cây cảnh USD, có đường dẫn như /geo/ban."],
-  ["Layer / opinion", "USD xếp nhiều layer; mỗi LOP ghi “ý kiến” lên layer, layer mạnh thắng."],
-  ["Karma XPU", "Engine render dùng cả CPU và GPU."],
-  ["MaterialX", "Chuẩn vật liệu mở, dùng cho Karma."],
-  ["KineFX", "Bộ công cụ nhân vật coi skeleton là hình học."],
-  ["APEX", "Hệ rig thế hệ mới, rig là graph đóng gói cùng nhân vật."],
-  ["PDG / TOPs", "Hệ điều phối công việc chạy song song bằng work item."],
-  ["Work item", "Một đơn vị việc trong PDG."],
-  ["Copernicus", "Framework COP mới chạy GPU cho ảnh, texture, địa hình."],
+  ["Procedural", "Mô tả cách tạo ra kết quả bằng chuỗi bước có tham số, thay vì sửa tay kết quả. Đổi bước đầu, mọi thứ phía sau tự cập nhật.", "Building a result as a chain of steps with parameters instead of editing the result by hand. Change an early step and everything after it updates."],
+  ["Node", "Một bước xử lý trong mạng; nhận dữ liệu từ input, trả kết quả ở output.", "One processing step in a network; takes data from its inputs and returns a result at its output."],
+  ["Context / loại mạng", "Kiểu dữ liệu mà một mạng xử lý: OBJ, SOP, DOP, LOP, COP, VOP, CHOP, TOP, ROP.", "The kind of data a network works on: OBJ, SOP, DOP, LOP, COP, VOP, CHOP, TOP, ROP."],
+  ["Cook", "Houdini tính (lại) kết quả của node khi cần.", "Houdini (re)computing a node’s result when it is needed."],
+  ["Flag (cờ)", "Nút trên node: Display (R), Render (T), Template (E), Bypass (Q/B).", "Buttons on a node: Display (R), Render (T), Template (E), Bypass (Q/B)."],
+  ["Point", "Một vị trí trong không gian.", "A position in space."],
+  ["Vertex", "Góc của một primitive, trỏ tới một point.", "A corner of a primitive, referring to a point."],
+  ["Primitive", "Một mảnh hình học: polygon, đường cong, volume, packed…", "One piece of geometry: a polygon, curve, volume, packed primitive…"],
+  ["Detail", "Cấp toàn bộ geometry, lưu dữ liệu chung.", "The whole-geometry level, holding shared data."],
+  ["Attribute", "Dữ liệu có tên gắn vào point/vertex/primitive/detail, ví dụ @P, @Cd, @N.", "Named data attached to points/vertices/primitives/detail, e.g. @P, @Cd, @N."],
+  ["Group", "Tập con phần tử có tên, dùng để giới hạn tác dụng của node.", "A named subset of elements, used to limit what a node affects."],
+  ["Packed primitive", "Primitive chứa cả một hình học bên trong; nhẹ, dùng cho instancing và RBD.", "A primitive that holds a whole piece of geometry inside; lightweight, used for instancing and RBD."],
+  ["Instancing", "Hiển thị nhiều bản sao trỏ về cùng một hình gốc để tiết kiệm bộ nhớ.", "Showing many copies that all refer to one source shape, to save memory."],
+  ["Volume / Voxel", "Lưới ô 3D lưu giá trị; mỗi ô là một voxel.", "A 3D grid of cells storing values; each cell is a voxel."],
+  ["VDB", "Định dạng volume thưa, chỉ lưu vùng có dữ liệu.", "A sparse volume format that only stores the regions with data."],
+  ["SDF", "Signed Distance Field: volume lưu khoảng cách tới bề mặt, âm bên trong.", "Signed Distance Field: a volume storing the distance to a surface, negative inside."],
+  ["Heightfield", "Volume 2D lưu độ cao, dùng cho địa hình.", "A 2D volume storing height, used for terrain."],
+  ["Solver", "Thuật toán tính trạng thái frame sau từ frame trước trong mô phỏng.", "The algorithm that computes the next frame from the previous one in a simulation."],
+  ["Substep", "Bước nhỏ trong một frame giúp mô phỏng ổn định hơn.", "A smaller step inside a frame that makes a simulation more stable."],
+  ["Constraint", "Ràng buộc giữa các phần tử (giữ khoảng cách, góc, dính nhau).", "A rule linking elements (keep distance, angle, stick together)."],
+  ["Cache", "Ghi kết quả ra đĩa để không phải tính lại.", "Writing results to disk so they don’t have to be recomputed."],
+  ["VEX", "Ngôn ngữ hiệu năng cao của Houdini, chạy song song trên từng phần tử.", "Houdini’s high-performance language, running in parallel over each element."],
+  ["HOM", "Houdini Object Model — API Python của Houdini.", "Houdini Object Model — Houdini’s Python API."],
+  ["HDA", "Houdini Digital Asset — mạng node đóng gói thành công cụ tái sử dụng.", "Houdini Digital Asset — a node network packaged as a reusable tool."],
+  ["USD", "Universal Scene Description — định dạng cảnh do Pixar phát triển, nền của Solaris.", "Universal Scene Description — the scene format developed by Pixar, the basis of Solaris."],
+  ["Prim (USD)", "Phần tử trong cây cảnh USD, có đường dẫn như /geo/ban.", "An element in the USD scene tree, with a path such as /geo/table."],
+  ["Layer / opinion", "USD xếp nhiều layer; mỗi LOP ghi “ý kiến” lên layer, layer mạnh thắng.", "USD stacks layers; each LOP writes “opinions” to a layer, and the stronger layer wins."],
+  ["Karma XPU", "Engine render dùng cả CPU và GPU.", "The render engine that uses both CPU and GPU."],
+  ["MaterialX", "Chuẩn vật liệu mở, dùng cho Karma.", "An open material standard, used by Karma."],
+  ["KineFX", "Bộ công cụ nhân vật coi skeleton là hình học.", "The character toolset that treats skeletons as geometry."],
+  ["APEX", "Hệ rig thế hệ mới, rig là graph đóng gói cùng nhân vật.", "The new rigging system: a rig is a graph packed together with the character."],
+  ["PDG / TOPs", "Hệ điều phối công việc chạy song song bằng work item.", "A task-scheduling system that runs work in parallel as work items."],
+  ["Work item", "Một đơn vị việc trong PDG.", "One unit of work in PDG."],
+  ["Copernicus", "Framework COP mới chạy GPU cho ảnh, texture, địa hình.", "The new GPU-based COP framework for images, textures and terrain."],
 ];
 
 export const PHASES = [

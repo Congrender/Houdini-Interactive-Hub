@@ -4,7 +4,7 @@ import { Icon } from "./ui.jsx";
 import { LESSONS, GUIDES, NODE_DOCS, NODE_VI, SHORTCUTS, ERRORS, NEWS, GLOSSARY, SOFTWARE_TERMS, DOC_SECTIONS, nodeSlug, norm, docUrl } from "../lib/content.js";
 import { href } from "../lib/router.js";
 import { useCatalog } from "../lib/data.js";
-import { tr, lx, num, getLang } from "../lib/i18n.js";
+import { tr, lx, num, getLang, nm } from "../lib/i18n.js";
 
 const LABEL = () => ({ lesson: tr("Bài học", "Lessons"), guide: tr("Kiến thức", "Topics"), node: "Node", shortcut: tr("Phím tắt", "Shortcuts"), error: tr("Lỗi thường gặp", "Common problems"), term: tr("Thuật ngữ", "Glossary"), news: tr("Mới trong 22", "New in 22"), doc: tr("Tài liệu gốc", "Docs") });
 const TYPES = ["lesson", "guide", "node", "shortcut", "error", "term", "news", "doc"];
@@ -27,7 +27,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
     GLOSSARY.forEach(([t, d, en]) => out.push({ type: "term", id: t, title: t, sub: tr(d, en || d), to: href.glossary, term: t, n: norm(t + " " + d + " " + (en || "")) }));
     SOFTWARE_TERMS.forEach(r => out.push({ type: "term", id: "sw-" + r.concept.en, title: r.concept[getLang()] + " · " + r.houdini, sub: tr("Quy đổi", "Across apps") + ": Blender " + r.blender + " · C4D " + r.c4d + " · Maya " + r.maya, to: href.glossary, term: r.concept[getLang()], n: norm([r.concept.vi, r.concept.en, r.houdini, r.blender, r.c4d, r.maya].join(" ")) }));
     NEWS.forEach(n => out.push({ type: "news", id: n.id, title: lx(n, "title"), sub: lx(n, "area"), to: href.news, n: norm(both(n, "title") + " " + both(n, "desc") + " " + both(n, "area")) }));
-    (cat.pages || []).forEach(p => out.push({ type: "doc", id: p[0], title: p[1], sub: (SEC[p[0].split("/")[0]] || p[0].split("/")[0]) + tr(" · mở trang gốc", " · opens sidefx.com"), ext: docUrl(p[0]), n: norm(p[1] + " " + p[0]) }));
+    (cat.pages || []).forEach(p => out.push({ type: "doc", id: p[0], title: p[1], sub: nm(SEC[p[0].split("/")[0]] || p[0].split("/")[0]) + tr(" · mở trang gốc", " · opens sidefx.com"), ext: docUrl(p[0]), n: norm(p[1] + " " + p[0]) }));
     return out;
   }, [cat.nodes, cat.pages]);
   const results = useMemo(() => {

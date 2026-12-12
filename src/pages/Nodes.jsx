@@ -148,7 +148,7 @@ export function NodeDetail({ slug }) {
     <div className="grid xl:grid-cols-[minmax(0,1fr)_280px] gap-8">
       <article className="space-y-6 min-w-0">
         <header>
-          <a href={href.nodes} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />{tr("Node", "Nodes")} · <span style={{ color: C.color }}>{C.label || r[0]}</span></a>
+          <a href={href.nodes} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />{tr("Node", "Nodes")} · <span style={{ color: C.color }}>{lx(C, "label") || r[0]}</span></a>
           <h1 className="text-[28px] sm:text-[38px] font-extrabold leading-[1.1] tracking-tight [overflow-wrap:anywhere]">{r[2]}</h1>
           <div className="flex flex-wrap items-center gap-2 mt-3"><code className="font-mono text-sm text-mute break-all">{key}</code>{r[5] && <Tag>{tr("Phiên bản", "Version")} {r[5]}</Tag>}{r[4] && <Tag>{tr("Có từ", "Since")} H{r[4]}</Tag>}{r[6] ? <Tag color="#E5484D">{tr("Bản cũ / deprecated", "Deprecated")}</Tag> : null}</div>
           <div className="flex flex-wrap gap-2 mt-4">
