@@ -21,11 +21,10 @@ import N6 from "../content/nodes6.js";
 import N7 from "../content/nodes7.js";
 import N8 from "../content/nodes8.js";
 import PARAMS_FULL from "../content/params-full.js";
-import NODE_DEEP from "../content/node-deep.js";
-export { NODE_DEEP };
 import { ALL } from "../content/meta.js";
 export * from "../content/misc.js";
-import { EN_NAMES } from "../content/misc.js";
+import { EN_NAMES, NODE_VI } from "../content/misc.js";
+import WHAT_EXTRA from "../content/node-what-extra.js";
 import { setNames } from "./i18n.js";
 setNames(EN_NAMES);
 export { ALL };
@@ -49,8 +48,11 @@ attachEn(GUIDES, EN_G1, EN_G2, EN_G3);
 export const NODE_DOCS = { ...N1, ...N2, ...N3, ...N4, ...N5, ...N6, ...N7, ...N8 };
 // Mô tả một dòng tiếng Anh cho node dùng trong bài học/chủ đề; phần giải thích đầy đủ vẫn chỉ có tiếng Việt.
 for (const [k, what] of Object.entries(EN_WHAT)) if (NODE_DOCS[k]) NODE_DOCS[k].en = { ...NODE_DOCS[k].en, what };
+for (const [k, [vi]] of Object.entries(WHAT_EXTRA)) if (!NODE_VI[k]) NODE_VI[k] = vi;
+// Mô tả một dòng của node theo ngôn ngữ hiện tại (dùng cho thẻ node trong bài học và chủ đề).
+export const nodeWhat = (k, en) => en ? ((NODE_DOCS[k] && NODE_DOCS[k].en && NODE_DOCS[k].en.what) || EN_WHAT[k] || "") : ((NODE_DOCS[k] && NODE_DOCS[k].what) || NODE_VI[k] || "");
 // Giải thích tham số theo node: ghép phần "tham số quan trọng" với bảng đầy đủ.
-export function paramHelp(key) {
+export function paramHelp(key, NODE_DEEP = {}) {
   const m = {};
   for (const [l, v] of (NODE_DOCS[key] || {}).params || []) m[l.trim().toLowerCase()] = v;
   for (const [l, v] of Object.entries(PARAMS_FULL[key] || {})) m[l.trim().toLowerCase()] = v;

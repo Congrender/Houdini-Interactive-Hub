@@ -85,7 +85,7 @@ export default [
       { q: "Vì sao đặt namespace và số phiên bản trong tên?", options: ["Bắt buộc", "Nâng cấp không làm vỡ file cũ", "Chạy nhanh hơn", "Để render"], a: 1, why: "File cũ vẫn dùng phiên bản cũ." },
       { q: "Đưa HDA vào Unreal bằng?", options: ["FBX", "Houdini Engine", "USD", "Alembic"], a: 1, why: "Houdini Engine chạy HDA trong ứng dụng khác." },
     ],
-    shortcuts: ["Tab", "P"], docs: ["assets/intro", "assets/create", "assets/asset_ui", "assets/namespaces"], nodes: ["sop/subnet", "sop/output"],
+    shortcuts: ["Tab", "P"], docs: ["assets/intro", "assets/create", "assets/asset_ui", "assets/namespaces"], nodes: ["sop/subnet", "sop/output", "sop/attribrandomize", "sop/scatter"],
   },
   {
     id: "tops", phase: 3, track: ["tech", "fx"], level: "Nâng cao", time: "40 phút", guide: "tops",
@@ -114,7 +114,7 @@ export default [
       { q: "Node tạo nhiều biến thể thuộc tính?", options: ["Wedge", "Split", "Partition", "Fetch"], a: 0, why: "Wedge sinh biến thể." },
       { q: "Chạy một ROP cho mỗi work item bằng?", options: ["ROP Fetch", "File Pattern", "Wait for All", "Python Script"], a: 0, why: "ROP Fetch cook ROP theo work item." },
     ],
-    shortcuts: ["Tab"], docs: ["tops/intro", "tops/index"], nodes: ["top/wedge", "top/ropfetch", "top/filepattern", "top/waitforall"],
+    shortcuts: ["Tab"], docs: ["tops/intro", "tops/index"], nodes: ["top/wedge", "top/ropfetch", "top/filepattern", "top/waitforall", "top/localscheduler", "top/pythonscript", "sop/topnetmgr", "sop/filecache", "sop/scatter", "out/opengl"],
   },
   {
     id: "mpm", phase: 3, track: ["fx"], level: "Nâng cao", time: "45 phút", guide: "mpm",
@@ -143,7 +143,7 @@ export default [
       { q: "Cách học MPM nhanh nhất?", options: ["Viết VEX", "Dùng các preset MPM Configure", "Đọc mã nguồn", "Dùng FLIP"], a: 1, why: "Preset có sẵn mạng hoàn chỉnh." },
       { q: "Node dựng bề mặt kết quả MPM?", options: ["MPM Surface", "Remesh", "Convert", "Clip"], a: 0, why: "MPM Surface (hoặc Neural Point Surfacing)." },
     ],
-    shortcuts: ["Space"], docs: ["mpm/overview", "mpm/workflow", "mpm/mpmvsothers", "mpm/troubleshooting"], nodes: [],
+    shortcuts: ["Space"], docs: ["mpm/overview", "mpm/workflow", "mpm/mpmvsothers", "mpm/troubleshooting"], nodes: ["sop/mpmcontainer", "sop/mpmcollider", "sop/mpmsurface", "sop/mpmsolver", "sop/mpmsource", "sop/remesh"],
   },
   {
     id: "usd-nang-cao", phase: 3, track: ["render"], level: "Nâng cao", time: "50 phút", sandbox: "light", guide: "solaris",
@@ -172,7 +172,7 @@ export default [
       { q: "Variant Set dùng để?", options: ["Lưu nhiều phiên bản trong một asset", "Tăng tốc render", "Tạo đèn", "Xuất FBX"], a: 0, why: "Chuyển look/LOD trong một asset." },
       { q: "Karma XPU dùng?", options: ["Chỉ CPU", "Chỉ GPU", "Cả CPU và GPU", "Render farm"], a: 2, why: "XPU = CPU + GPU." },
     ],
-    shortcuts: ["Enter", "Space"], docs: ["solaris/usd", "solaris/karma_xpu", "solaris/component_builder", "solaris/index"], nodes: ["lop/reference", "lop/sublayer", "lop/setvariant", "lop/copytopoints", "lop/scatterinstances"],
+    shortcuts: ["Enter", "Space"], docs: ["solaris/usd", "solaris/karma_xpu", "solaris/component_builder", "solaris/index"], nodes: ["lop/reference", "lop/sublayer", "lop/setvariant", "lop/copytopoints", "lop/scatterinstances", "lop/karmarendersettings", "lop/paintinstances", "lop/pointinstancer", "sop/scatter"],
   },
   {
     id: "apex", phase: 3, track: ["char"], level: "Nâng cao", time: "60 phút", sandbox: "apex", guide: "nhan-vat", isNew: true,
@@ -202,7 +202,7 @@ export default [
       { q: "Công cụ H22 thêm lag/overshoot cho animation?", options: ["Motion Mixer", "Secondary motion tool", "Ragdoll", "FBIK"], a: 1, why: "Secondary motion thêm lag, overshoot, jiggle, spring." },
       { q: "Node dựng rig tương tác trên viewport?", options: ["APEX AutoRig Builder", "Rig Doctor", "Bone Deform", "Rig Pose"], a: 0, why: "AutoRig Builder thiết kế lại ở H22." },
     ],
-    shortcuts: ["Enter", "O", "K"], docs: ["character/kinefx/overview", "character/kinefx/autorigbuilder", "character/kinefx/animatestate", "character/kinefx/animatestatesecondarymotion", "character/kinefx/apexupdates_H22"], nodes: ["sop/apex--autorigbuilder", "sop/apex--packcharacter", "sop/apex--sceneaddcharacter", "sop/apex--sceneanimate", "sop/kinefx--rigpose"],
+    shortcuts: ["Enter", "O", "K"], docs: ["character/kinefx/overview", "character/kinefx/autorigbuilder", "character/kinefx/animatestate", "character/kinefx/animatestatesecondarymotion", "character/kinefx/apexupdates_H22"], nodes: ["sop/apex--autorigbuilder", "sop/apex--packcharacter", "sop/apex--sceneaddcharacter", "sop/apex--sceneanimate", "sop/kinefx--rigpose", "sop/kinefx--rigattribwrangle", "sop/kinefx--biped_retarget", "sop/surfacedeform", "lop/apexanimate", "sop/kinefx--motionmixer", "sop/kinefx--biped_setup", "sop/bonedeform", "sop/kinefx--rigdoctor"],
   },
   {
     id: "dam-dong", phase: 3, track: ["char", "fx"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
@@ -231,7 +231,7 @@ export default [
       { q: "Node giúp chân agent bám địa hình?", options: ["Agent Terrain Adaptation", "Agent Look At", "Agent Edit", "Ray"], a: 0, why: "Thích ứng địa hình, chống trượt chân." },
       { q: "Hành vi đám đông được điều khiển bằng?", options: ["State và transition", "Keyframe từng người", "Python bắt buộc", "Camera"], a: 0, why: "Crowd Solver dùng state/trigger." },
     ],
-    shortcuts: ["Space"], docs: ["crowds/index"], nodes: ["sop/agent", "sop/crowdsource", "sop/agentterrainadaptation", "sop/agentlookat"],
+    shortcuts: ["Space"], docs: ["crowds/index"], nodes: ["sop/agent", "sop/crowdsource", "sop/agentterrainadaptation", "sop/agentlookat", "dop/crowdsolver", "sop/agentlayer", "sop/agentproxy", "sop/agentedit"],
   },
   {
     id: "toc-long", phase: 3, track: ["char"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
@@ -260,7 +260,7 @@ export default [
       { q: "Node mọc sợi render từ guide?", options: ["Hair Generate", "Guide Groom", "Sweep", "Copy to Points"], a: 0, why: "Hair Generate." },
       { q: "@curveu bằng 1 ở đâu?", options: ["Gốc", "Ngọn", "Giữa", "Ngẫu nhiên"], a: 1, why: "0 ở gốc, 1 ở ngọn." },
     ],
-    shortcuts: ["Enter"], docs: ["fur/index"], nodes: ["sop/guidegroom", "sop/hairgen", "sop/guidedeform"],
+    shortcuts: ["Enter"], docs: ["fur/index"], nodes: ["sop/guidegroom", "sop/hairgen", "sop/guidedeform", "sop/attribpaint", "sop/copytopoints", "sop/apex--addgroom", "sop/guideprocess", "sop/shotsculpt", "sop/sweep"],
   },
   {
     id: "cache-io", phase: 3, track: ["fx", "tech", "model"], level: "Nâng cao", time: "30 phút", guide: "cache-io",
@@ -289,6 +289,6 @@ export default [
       { q: "Houdini: 1 đơn vị bằng?", options: ["1 cm", "1 m", "1 inch", "Tùy"], a: 1, why: "Mặc định mét." },
       { q: "Preset FBX mới ở H22 cho?", options: ["Unity", "UEFN", "Blender", "Godot"], a: 1, why: "UEFN (Left-Up-Forward)." },
     ],
-    shortcuts: ["Alt + 1…9"], docs: ["dyno/cache", "io/index", "io/fbx", "io/alembic", "basics/optimize"], nodes: ["sop/filecache", "sop/file", "sop/alembic", "out/geometry", "out/alembic"],
+    shortcuts: ["Alt + 1…9"], docs: ["dyno/cache", "io/index", "io/fbx", "io/alembic", "basics/optimize"], nodes: ["sop/filecache", "sop/file", "sop/alembic", "out/geometry", "out/alembic", "sop/kinefx--rop_fbxcharacteroutput", "top/ropalembic", "sop/pack"],
   },
 ];

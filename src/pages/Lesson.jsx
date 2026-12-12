@@ -6,7 +6,7 @@ import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
 import { tr, lx, loc, hasEn } from "../lib/i18n.js";
-import { LESSONS, PERSONAS, TRACKS, NODE_DOCS, NODE_VI, guideById, lessonById, docUrl, nodeSlug, inTrack } from "../lib/content.js";
+import { LESSONS, PERSONAS, TRACKS, NODE_DOCS, NODE_VI, nodeWhat, guideById, lessonById, docUrl, nodeSlug, inTrack } from "../lib/content.js";
 
 function PersonaBox({ l, persona }) {
   const [view, setView] = useState(persona);
@@ -99,7 +99,7 @@ export default function Lesson({ id }) {
             {g && <a href={href.guide(g.id)} className="rounded-2xl bg-card border border-line p-4 hover:border-hou"><div className="text-xs text-mute mb-1">{tr("Đọc kỹ hơn trong Kiến thức", "Read more in Topics")}</div><div className="font-semibold">{g.title}</div><div className="text-xs text-mute mt-1">{g.summary}</div></a>}
             <Card className="p-4"><div className="text-xs text-mute mb-2">{tr("Phím tắt dùng trong bài", "Shortcuts in this lesson")}</div><div className="flex flex-wrap gap-2">{l.shortcuts.map(k => <kbd key={k}>{k}</kbd>)}</div></Card>
           </div>
-          {!!l.nodes.length && <div className="mt-3"><div className="text-xs text-mute mb-2">{tr("Node dùng trong bài", "Nodes in this lesson")}</div><div className="grid sm:grid-cols-2 gap-2">{l.nodes.map(k => { const r = cat.byKey && cat.byKey[k]; const d = NODE_DOCS[k]; return <a key={k} href={href.node(nodeSlug(k))} className="rounded-xl bg-card border border-line px-3 py-2.5 hover:border-hou"><div className="text-sm font-medium">{r ? r[2] : k.split("/")[1]} <span className="text-[11px] text-mute font-mono">{k.split("/")[0].toUpperCase()}</span></div><div className="text-xs text-mute truncate">{d ? lx(d, "what") : tr(NODE_VI[k] || "", "")}</div></a>; })}</div></div>}
+          {!!l.nodes.length && <div className="mt-3"><div className="text-xs text-mute mb-2">{tr("Node dùng trong bài", "Nodes in this lesson")}</div><div className="grid sm:grid-cols-2 gap-2">{l.nodes.map(k => { const r = cat.byKey && cat.byKey[k]; const d = NODE_DOCS[k]; return <a key={k} href={href.node(nodeSlug(k))} className="rounded-xl bg-card border border-line px-3 py-2.5 hover:border-hou"><div className="text-sm font-medium">{r ? r[2] : k.split("/")[1]} <span className="text-[11px] text-mute font-mono">{k.split("/")[0].toUpperCase()}</span></div><div className="text-xs text-mute truncate">{tr(nodeWhat(k), nodeWhat(k, true)) || tr("Xem tham số", "See parameters")}</div></a>; })}</div></div>}
           <div className="mt-3 text-sm"><span className="text-mute">{tr("Tài liệu gốc SideFX", "SideFX docs")}: </span>{l.docs.map((d, i) => <span key={d}>{i > 0 && " · "}<Ext href={docUrl(d)}>{(cat.pageTitle && cat.pageTitle[d]) || d}</Ext></span>)}</div>
         </Sec>
 

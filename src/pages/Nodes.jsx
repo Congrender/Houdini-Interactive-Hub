@@ -8,7 +8,8 @@ import { href } from "../lib/router.js";
 import { tr, lx, loc, hasEn, num } from "../lib/i18n.js";
 import P4_KEYS from "../content/phase4-keys.js";
 import P4B_KEYS from "../content/phase4b-keys.js";
-import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, NODE_DEEP, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, LESSONS, GUIDES, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import { useDeep } from "../lib/deep.js";
 
 const MAP = [
   { id: "obj", key: "OBJ", name: "Object – Cấp đối tượng", x: 60, y: 40, demo: "box", plain: "Thùng chứa ngoài cùng: giữ vị trí, xoay, tỉ lệ; bên trong là mạng SOP tạo hình dáng.", ex: "Geometry “ban_ghe” ở /obj; bấm I hoặc Enter để vào trong.", en: { name: "Object – Object level", plain: "The outer container: holds position, rotation and scale; inside is a SOP network that builds the shape.", ex: "A Geometry node “table” in /obj; press I or Enter to dive inside." },  kids: ["obj/geo", "obj/cam", "obj/null"] },
@@ -54,6 +55,7 @@ function NodeMap({ nodes, onCtx }) {
 }
 
 export function Nodes() {
+  const NODE_DEEP = useDeep();
   const cat = useCatalog(); const [ctx, setCtx] = useState("sop"), [q, setQ] = useState(""), [onlyVi, setOnlyVi] = useState(true), [hideDep, setHideDep] = useState(true), [limit, setLimit] = useState(120);
   useEffect(() => setLimit(120), [ctx, q, onlyVi, hideDep]);
   const nodes = cat.nodes;
@@ -96,6 +98,7 @@ export function Nodes() {
 
 // Kế hoạch & tiến độ viết giải thích chuyên sâu — số liệu tự tính từ nội dung hiện có. Chỉ hiện ở tiếng Việt.
 function DeepPlan({ nodes }) {
+  const NODE_DEEP = useDeep();
   const [open, setOpen] = useState(false);
   const deep = new Set(Object.keys(NODE_DEEP)); const core = new Set(FULL_PARAM_NODES);
   const cnt = keys => keys.filter(k => deep.has(k)).length;
@@ -107,7 +110,7 @@ function DeepPlan({ nodes }) {
     { t: "Giai đoạn 3 · 433 trang node bổ sung", d: "Các trang thêm sau: nhóm, thuộc tính, đường cong, UV, VDB, terrain, POP, Karma, Copernicus, CHOP…", done: cnt(EXTRA_NODE_KEYS), total: EXTRA_NODE_KEYS.length },
     { t: "Giai đoạn 4 · Node chưa có trang tiếng Việt", d: P4_KEYS.length.toLocaleString("vi-VN") + " node chọn lọc (bản mới nhất) của SOP, LOP, DOP, COP, TOP, CHOP, OBJ, OUT — node cốt lõi trước, KineFX/APEX trong SOP sau; mỗi node làm thẳng bản chuyên sâu.", done: cnt(P4_KEYS), total: P4_KEYS.length },
     { t: "Giai đoạn 4b · VOP, APEX và node cũ", d: P4B_KEYS.length.toLocaleString("vi-VN") + " node còn lại — VOP, đồ thị APEX, SHOP/COP2 cũ và phiên bản cũ — viết dạng gọn: tổng quan, cổng vào/ra, giải thích ngắn cho mọi tham số.", done: cnt(P4B_KEYS), total: P4B_KEYS.length },
-    { t: "Giai đoạn 5 · Rà soát bài học và Kiến thức", d: "Đồng bộ 28 bài học và 44 chủ đề Kiến thức theo cách giải thích mới, liên kết sang trang node chuyên sâu.", done: 0, total: null },
+    { t: "Giai đoạn 5 · Rà soát bài học và Kiến thức", d: "Rà từng bài học và chủ đề Kiến thức: node nào được nhắc trong nội dung đều có thẻ dẫn sang trang node chuyên sâu (thêm 172 liên kết, kèm mô tả một dòng song ngữ).", done: LESSONS.length + GUIDES.length, total: LESSONS.length + GUIDES.length },
   ];
   const cur = phases.findIndex(p => !p.total || p.done < p.total);
   const all = phases.slice(0, 3).reduce((a, p) => [a[0] + p.done, a[1] + p.total], [0, 0]);
@@ -115,7 +118,7 @@ function DeepPlan({ nodes }) {
     <Card className="p-4 sm:p-5">
       <button type="button" onClick={() => setOpen(v => !v)} className="w-full flex items-center gap-3 text-left">
         <Icon n="ListChecks" className="w-5 h-5 text-hou shrink-0" />
-        <div className="flex-1 min-w-0"><div className="font-bold">Kế hoạch giải thích chuyên sâu</div><div className="text-xs text-mute mt-0.5">Đang ở {phases[cur].t.split(" · ")[0].toLowerCase()} · {deep.size} node đã xong · giai đoạn 1–3: {all[0]}/{all[1]}</div></div>
+        <div className="flex-1 min-w-0"><div className="font-bold">Kế hoạch giải thích chuyên sâu</div><div className="text-xs text-mute mt-0.5">{cur < 0 ? "Đã xong mọi giai đoạn" : "Đang ở " + phases[cur].t.split(" · ")[0].toLowerCase()} · {deep.size} node đã xong · giai đoạn 1–3: {all[0]}/{all[1]}</div></div>
         <Icon n={open ? "ChevronUp" : "ChevronDown"} className="w-4 h-4 text-mute" />
       </button>
       {open && <div className="mt-4 space-y-3">{phases.map((p, i) => { const pct = p.total ? Math.round(p.done / p.total * 100) : 0; const st = p.total && p.done >= p.total ? "Xong" : i === cur ? "Đang làm" : "Chờ"; return (
@@ -131,6 +134,7 @@ function DeepPlan({ nodes }) {
 }
 
 export function NodeDetail({ slug }) {
+  const NODE_DEEP = useDeep();
   const st = useStore(); const cat = useCatalog(); const [pq, setPq] = useState(""), [copied, setCopied] = useState(false), [tip, setTip] = useState(null), [inline, setInline] = useState(false);
   useEffect(() => { setTip(null); const off = () => setTip(null); window.addEventListener("scroll", off, true); window.addEventListener("resize", off); return () => { window.removeEventListener("scroll", off, true); window.removeEventListener("resize", off); }; }, [slug]);
   const key = cat.bySlug ? cat.bySlug[slug] : null; const r = key && cat.byKey[key];
@@ -141,7 +145,7 @@ export function NodeDetail({ slug }) {
   const nq = norm(pq.trim()); const groups = new Map();
   r[7].forEach(p => { if (nq && !norm(p[0] + " " + p[1]).includes(nq)) return; const f = p[2] || tr("Chung", "General"); if (!groups.has(f)) groups.set(f, []); groups.get(f).push(p); });
   const tech = st.persona === "tech";
-  const help = paramHelp(key); const helpOf = p => help[(p[0] || "").trim().toLowerCase()] || help[(p[1] || "").toLowerCase()];
+  const help = paramHelp(key, NODE_DEEP); const helpOf = p => help[(p[0] || "").trim().toLowerCase()] || help[(p[1] || "").toLowerCase()];
   const nHelp = r[7].filter(helpOf).length;
   const showTip = (e, text, pin) => { const b = e.currentTarget.getBoundingClientRect(); setTip(t => pin && t && t.text === text && t.pin ? null : { text, x: b.left, y: b.bottom, top: b.top, pin }); };
   return (

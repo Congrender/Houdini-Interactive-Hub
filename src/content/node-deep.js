@@ -95195,9 +95195,9 @@ export default {
     } }],
   },
   "dop/clothsolver": {
-    overview: ["Cloth Solver 2.0 (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Cloth Solver (DOP, 2.0) giải vải FEM cổ điển (không phải Vellum), có xé rách."],
+    overview: ["Cloth Solver (DOP, 2.0) giải vải FEM cổ điển (không phải Vellum), có xé rách.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Substeps": "Bước con.",
       "Collision Passes": "Số lượt xử lý va chạm.",
@@ -95964,9 +95964,9 @@ export default {
     } }],
   },
   "cop/pyro_activate": {
-    overview: ["Pyro Activate (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Activate (COP) bật các vùng (leaf) của lưới thưa nơi có khói, cho mô phỏng Pyro 2D/3D trong Copernicus."],
+    overview: ["Pyro Activate (COP) bật các vùng (leaf) của lưới thưa nơi có khói, cho mô phỏng Pyro 2D/3D trong Copernicus.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "References": "Field dùng để xác định vùng hoạt động.",
       "Density Cutoff": "Ngưỡng mật độ.",
@@ -95985,9 +95985,9 @@ export default {
     } }],
   },
   "cop/pyro_block_end": {
-    overview: ["Pyro Block End (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Block End 2.0 (COP) đóng khối Pyro và gom gần như mọi cài đặt sim: vùng thưa, nguồn, tiêu tán, buoyancy, nhiễu, xoáy, advect."],
+    overview: ["Pyro Block End 2.0 (COP) đóng khối Pyro và gom gần như mọi cài đặt sim: vùng thưa, nguồn, tiêu tán, buoyancy, nhiễu, xoáy, advect.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Reset Simulation": "Xóa bộ đệm và chạy lại từ đầu.",
       "Start Frame": "Frame bắt đầu.",
@@ -96108,9 +96108,9 @@ export default {
     } }],
   },
   "cop/pyro_advect": {
-    overview: ["Pyro Advect (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Advect (COP) cuốn field theo vận tốc."],
+    overview: ["Pyro Advect (COP) cuốn field theo vận tốc.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Scale": "Tỉ lệ.",
       "Ambient Velocity": "Vận tốc nền (gió chung) cộng vào khi advect.",
@@ -96122,9 +96122,9 @@ export default {
     } }],
   },
   "cop/pyro_buildadvectionmap": {
-    overview: ["Pyro Build Advection Map (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Build Advection Map (COP) dựng bản đồ advect để dùng lại cho nhiều field."],
+    overview: ["Pyro Build Advection Map (COP) dựng bản đồ advect để dùng lại cho nhiều field.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Scale": "Tỉ lệ.",
       "Ambient Velocity": "Vận tốc nền (gió chung) cộng vào khi advect.",
@@ -96137,9 +96137,9 @@ export default {
     } }],
   },
   "cop/pyro_configure": {
-    overview: ["Pyro Configure (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Configure 2.0 (COP) cấu hình độ phân giải sim."],
+    overview: ["Pyro Configure 2.0 (COP) cấu hình độ phân giải sim.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Divisions": "Số chia.",
       "Voxel Size": "Truyền kích thước voxel.",
@@ -96149,9 +96149,9 @@ export default {
     } }],
   },
   "cop/pyro_sourcefromlayer": {
-    overview: ["Pyro Source from Layer (phiên bản cũ): vẫn có trong Houdini 22 để mở file cũ; file mới nên dùng bản mới nhất.", "Pyro Source From Layer 2.0 (COP) lấy layer làm nguồn khói."],
+    overview: ["Pyro Source From Layer 2.0 (COP) lấy layer làm nguồn khói.", "Đây là bản mới nhất trong Houdini 22; bản cùng tên có hậu tố phiên bản chỉ giữ để mở file cũ."],
     terms: [["Dạng gọn", "Trang này viết dạng gọn của giai đoạn 4b."]],
-    howto: [{"t": "Cách dùng", "steps": ["Chỉ dùng khi mở file cũ; với cảnh mới hãy tạo node bản mới nhất từ Tab menu."]}],
+    howto: [{"t": "Cách dùng", "steps": ["Tạo node từ Tab menu trong mạng phù hợp rồi chỉnh tham số theo bảng bên dưới."]}],
     groups: [{ t: "Tham số", note: "Các tham số được nhóm theo thứ tự tab trong Houdini.", params: {
       "Method": "Cách tạo nguồn.",
       "Border": "Cách lấy mẫu ngoài biên layer: Auto (theo thuộc tính của layer), Constant (trong suốt), Clamp (kéo dài mép), Mirror, Wrap (lặp), Clip.",

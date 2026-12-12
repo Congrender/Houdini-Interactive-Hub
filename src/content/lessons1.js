@@ -90,7 +90,7 @@ export default [
       { q: "Thuộc tính nào nên lưu ở cấp Detail?", options: ["Vị trí từng điểm", "Màu từng mặt", "Tên asset chung", "UV từng góc"], a: 2, why: "Detail là dữ liệu chung cho toàn bộ geometry." },
       { q: "Phím chọn primitive trong viewport?", options: ["2", "3", "4", "5"], a: 2, why: "1 object, 2 point, 3 edge, 4 primitive, 5 vertex." },
     ],
-    shortcuts: ["2", "3", "4", "5"], docs: ["model/points", "model/primitives", "model/packed", "model/volumes"], nodes: ["sop/grid", "sop/facet", "sop/fuse", "sop/pack"],
+    shortcuts: ["2", "3", "4", "5"], docs: ["model/points", "model/primitives", "model/packed", "model/volumes"], nodes: ["sop/grid", "sop/facet", "sop/fuse", "sop/pack", "sop/attribwrangle"],
   },
   {
     id: "thuoc-tinh", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", sandbox: "attrib", guide: "thuoc-tinh",
@@ -119,7 +119,7 @@ export default [
       { q: "Trong VEX, v@ nghĩa là gì?", options: ["Vertex", "Vector 3 thành phần", "Volume", "Visible"], a: 1, why: "v@ khai báo thuộc tính kiểu vector." },
       { q: "Node nào chuyển thuộc tính từ point sang primitive?", options: ["Attribute Transfer", "Attribute Promote", "Attribute Copy", "Attribute Swap"], a: 1, why: "Promote đổi cấp; Transfer chép giữa hai vật." },
     ],
-    shortcuts: ["Tab", "Enter", "P"], docs: ["model/attributes", "model/appearance", "basics/visualizers"], nodes: ["sop/color", "sop/attribcreate", "sop/attribpromote", "sop/attribtransfer", "sop/attribwrangle"],
+    shortcuts: ["Tab", "Enter", "P"], docs: ["model/attributes", "model/appearance", "basics/visualizers"], nodes: ["sop/color", "sop/attribcreate", "sop/attribpromote", "sop/attribtransfer", "sop/attribwrangle", "sop/attribrandomize", "sop/copytopoints", "sop/attribcopy", "sop/attribswap", "sop/scatter"],
   },
   {
     id: "nhom", phase: 1, track: ALL, level: "Cơ bản", time: "20 phút", guide: "hinh-hoc",
@@ -148,7 +148,7 @@ export default [
       { q: "Node nào xóa nhanh các phần tử trong một nhóm?", options: ["Blast", "Clip", "Split", "Fuse"], a: 0, why: "Blast xóa (hoặc giữ lại nếu bật Delete Non Selected)." },
       { q: "Cú pháp nào chọn các điểm có y dương?", options: ["P.y>0", "@P.y>0", "$P>0", "y>0"], a: 1, why: "Biểu thức thuộc tính bắt đầu bằng @." },
     ],
-    shortcuts: ["S", "N", "4"], docs: ["model/groups", "basics/select", "network/patterns"], nodes: ["sop/group", "sop/groupexpression", "sop/blast", "sop/split"],
+    shortcuts: ["S", "N", "4"], docs: ["model/groups", "basics/select", "network/patterns"], nodes: ["sop/group", "sop/groupexpression", "sop/blast", "sop/split", "sop/delete", "sop/fuse"],
   },
   {
     id: "tham-so-bieu-thuc", phase: 1, track: ["tech", "model", "fx"], level: "Cơ bản", time: "25 phút", guide: "mang-node",

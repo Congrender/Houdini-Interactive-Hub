@@ -28,7 +28,7 @@ export default [
       { q: "Pack and Instance giúp gì?", options: ["Render đẹp hơn", "Mỗi bản sao nhẹ như một primitive", "Tự tạo UV", "Xóa trùng lặp"], a: 1, why: "Bản sao là packed primitive trỏ về hình gốc." },
       { q: "Muốn bản sao không bị xoay theo bề mặt, bạn làm gì?", options: ["Xóa @N trên điểm", "Tăng @pscale", "Bật Fuse", "Tắt Pack"], a: 0, why: "Không có @N/@orient thì bản sao giữ hướng gốc." },
     ],
-    shortcuts: ["Tab", "A", "Y", "Enter"], docs: ["copy/copytopoints", "copy/packed_and_soups", "copy/index"], nodes: ["sop/scatter", "sop/scatteralign", "sop/attribrandomize", "sop/attribfrompieces", "sop/copytopoints"],
+    shortcuts: ["Tab", "A", "Y", "Enter"], docs: ["copy/copytopoints", "copy/packed_and_soups", "copy/index"], nodes: ["sop/scatter", "sop/scatteralign", "sop/attribrandomize", "sop/attribfrompieces", "sop/copytopoints", "sop/attribcreate", "sop/fuse", "sop/pack"],
   },
   {
     id: "vong-lap", phase: 2, track: ["model", "tech"], level: "Trung bình", time: "35 phút", guide: "vong-lap",
@@ -57,7 +57,7 @@ export default [
       { q: "Thuộc tính detail cho biết lần lặp hiện tại?", options: ["loop", "index", "iteration", "count"], a: 2, why: "Node Metadata cung cấp iteration và numiterations." },
       { q: "Compiled Block chủ yếu để?", options: ["Lưu file", "Chạy song song nhanh hơn", "Tạo HDA", "Đổi tên node"], a: 1, why: "Biên dịch để đa luồng." },
     ],
-    shortcuts: ["Tab", "Enter"], docs: ["model/looping", "model/compile", "model/verbs"], nodes: ["sop/block_begin", "sop/block_end", "sop/compile_begin", "sop/voronoifracture", "sop/connectivity"],
+    shortcuts: ["Tab", "Enter"], docs: ["model/looping", "model/compile", "model/verbs"], nodes: ["sop/block_begin", "sop/block_end", "sop/compile_begin", "sop/voronoifracture", "sop/connectivity", "sop/polybevel", "sop/subdivide", "sop/peak"],
   },
   {
     id: "dia-hinh", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "dia-hinh",
@@ -87,7 +87,7 @@ export default [
       { q: "Node mô phỏng bào mòn do nước và nhiệt?", options: ["HeightField Noise", "HeightField Erode", "HeightField Distort", "HeightField Blur"], a: 1, why: "Erode mô phỏng thủy lực và nhiệt." },
       { q: "H22 thêm node nào tạo vân tầng đá trong Copernicus?", options: ["Strata", "Layer", "Stack", "Terrace"], a: 0, why: "HeightField Strata COP." },
     ],
-    shortcuts: ["Space", "W"], docs: ["heightfields/index", "model/terrain_workflow", "heightfields_cop/index"], nodes: ["sop/heightfield", "sop/heightfield_noise", "sop/heightfield_erode", "sop/heightfield_scatter", "cop/heightfield_erode", "cop/heightfield_strata"],
+    shortcuts: ["Space", "W"], docs: ["heightfields/index", "model/terrain_workflow", "heightfields_cop/index"], nodes: ["sop/heightfield", "sop/heightfield_noise", "sop/heightfield_erode", "sop/heightfield_scatter", "cop/heightfield_erode", "cop/heightfield_strata", "sop/heightfield_maskbyfeature", "sop/neuralterraingenerate", "sop/heightfield_output", "sop/heightfield_blur", "sop/copytopoints"],
   },
   {
     id: "copernicus", phase: 2, track: ["model", "render"], level: "Trung bình", time: "45 phút", sandbox: "cop", guide: "copernicus", isNew: true,
@@ -117,7 +117,7 @@ export default [
       { q: "Nhóm node nào giúp texture liền mạch qua đường nối UV?", options: ["Adjacency", "Tiling", "Wrap", "Seamless"], a: 0, why: "Các node “with Adjacency”." },
       { q: "Copernicus chạy chủ yếu trên?", options: ["CPU đơn luồng", "GPU", "Render farm", "Mạng LAN"], a: 1, why: "COP mới được thiết kế cho GPU." },
     ],
-    shortcuts: ["Tab", "P"], docs: ["copernicus/intro", "copernicus/working_with_cops", "copernicus/adjacency", "copernicus/substance_designer"], nodes: ["cop/file", "cop/blend", "cop/fractalnoise", "cop/bakegeometrytextures", "cop/rop_image"],
+    shortcuts: ["Tab", "P"], docs: ["copernicus/intro", "copernicus/working_with_cops", "copernicus/adjacency", "copernicus/substance_designer"], nodes: ["cop/file", "cop/blend", "cop/fractalnoise", "cop/bakegeometrytextures", "cop/rop_image", "lop/texturemateriallibrary", "cop/geotoadjacency", "lop/materiallibrary", "cop/grunge_drips", "cop/grunge_rust", "cop/average", "cop/sdfshape"],
   },
   {
     id: "rbd", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "rbd",
@@ -147,7 +147,7 @@ export default [
       { q: "Constraint glue dùng để?", options: ["Tô màu mảnh", "Giữ mảnh dính tới khi đủ lực", "Tăng tốc mô phỏng", "Tạo UV"], a: 1, why: "Glue vỡ khi lực vượt Strength." },
       { q: "Node xem các mảnh tách rời để kiểm tra?", options: ["RBD Exploded View", "Explode", "Split", "Assemble"], a: 0, why: "Exploded View tách mảnh theo tâm." },
     ],
-    shortcuts: ["Space", "W"], docs: ["destruction/index", "dyno/rbd", "dyno/fracturing", "dyno/constraints"], nodes: ["sop/rbdmaterialfracture", "sop/rbdexplodedview", "sop/rbdconstraintproperties", "sop/rbdbulletsolver", "sop/filecache"],
+    shortcuts: ["Space", "W"], docs: ["destruction/index", "dyno/rbd", "dyno/fracturing", "dyno/constraints"], nodes: ["sop/rbdmaterialfracture", "sop/rbdexplodedview", "sop/rbdconstraintproperties", "sop/rbdbulletsolver", "sop/filecache", "sop/booleanfracture", "sop/voronoifracture", "sop/explodedview", "sop/rbdconfigure"],
   },
   {
     id: "pyro", phase: 2, track: ["fx"], level: "Trung bình", time: "45 phút", sandbox: "pyro", guide: "pyro",
@@ -177,7 +177,7 @@ export default [
       { q: "Trường nào điều khiển lực nổi của khói nóng?", options: ["density", "temperature", "flame", "Cd"], a: 1, why: "Nhiệt độ tạo buoyancy." },
       { q: "Ở H22, Pyro Solver DOP kiểu cũ được khuyên thay bằng?", options: ["Smoke Solver", "Bản Sparse hoặc Pyro Solver SOP", "FLIP Solver", "POP Solver"], a: 1, why: "DOP cũ được đánh dấu deprecated." },
     ],
-    shortcuts: ["Space", "W", "Enter"], docs: ["pyro/intro", "pyro/lookdev", "pyro/sparsity", "pyro/copintro", "pyro/shading"], nodes: ["sop/pyrosource", "sop/volumerasterizeattributes", "sop/pyrosolver", "sop/filecache"],
+    shortcuts: ["Space", "W", "Enter"], docs: ["pyro/intro", "pyro/lookdev", "pyro/sparsity", "pyro/copintro", "pyro/shading"], nodes: ["sop/pyrosource", "sop/volumerasterizeattributes", "sop/pyrosolver", "sop/filecache", "sop/volumewrangle", "dop/smokesolver", "sop/flipsolver", "dop/popsolver", "sop/scatter"],
   },
   {
     id: "vellum", phase: 2, track: ["fx", "char"], level: "Trung bình", time: "45 phút", sandbox: "vellum", guide: "vellum", isNew: true,
@@ -207,7 +207,7 @@ export default [
       { q: "Angular Damping (H22) giúp gì?", options: ["Vải dày hơn", "Cú xoay đột ngột lắng nhanh", "Render nhanh", "Tăng va chạm"], a: 1, why: "Giảm chấn vận tốc góc của tóc." },
       { q: "Vải xuyên qua vật va chạm, nên tăng?", options: ["Voxel Size", "Substeps / Constraint Iterations", "Pscale", "Gravity"], a: 1, why: "Nhiều bước giải hơn = va chạm chắc hơn." },
     ],
-    shortcuts: ["Space", "W", "Enter"], docs: ["vellum/index", "vellum/clothsimulation", "vellum/dynamicconstraints", "vellum/breaking_tearing"], nodes: ["sop/vellumconstraints", "sop/vellumsolver", "sop/vellumdrape", "sop/vellumpostprocess"],
+    shortcuts: ["Space", "W", "Enter"], docs: ["vellum/index", "vellum/clothsimulation", "vellum/dynamicconstraints", "vellum/breaking_tearing"], nodes: ["sop/vellumconstraints", "sop/vellumsolver", "sop/vellumdrape", "sop/vellumpostprocess", "dop/popwind", "sop/remesh"],
   },
   {
     id: "flip", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "chat-long",
@@ -236,7 +236,7 @@ export default [
       { q: "Node dựng bề mặt lưới từ hạt?", options: ["Particle Fluid Surface", "Remesh", "Convert", "Isooffset"], a: 0, why: "Dựng mesh/VDB quanh hạt." },
       { q: "Vì sao nên cache hạt trước khi dựng bề mặt?", options: ["Bắt buộc", "Chỉnh bề mặt không phải mô phỏng lại", "Đẹp hơn", "Ít hạt hơn"], a: 1, why: "Tách bước nặng khỏi bước chỉnh look." },
     ],
-    shortcuts: ["Space", "W"], docs: ["fluid/index", "fluid/flipviscosity", "ocean/index", "dyno/cache"], nodes: ["sop/flipsource", "sop/flipsolver", "sop/particlefluidsurface", "sop/vdbfrompolygons"],
+    shortcuts: ["Space", "W"], docs: ["fluid/index", "fluid/flipviscosity", "ocean/index", "dyno/cache"], nodes: ["sop/flipsource", "sop/flipsolver", "sop/particlefluidsurface", "sop/vdbfrompolygons", "sop/vdbfromparticlefluid", "sop/remesh"],
   },
   {
     id: "hat-pop", phase: 2, track: ["fx"], level: "Trung bình", time: "35 phút", guide: "hat",
@@ -265,7 +265,7 @@ export default [
       { q: "Trong POP Wrangle nên sửa gì để thêm lực?", options: ["@P", "@force hoặc @v", "@Cd", "@id"], a: 1, why: "Solver tích phân lực/vận tốc." },
       { q: "H22 thêm shelf nào cho hạt?", options: ["SOP Particle FX (pháo hoa)", "Particle Lab", "POP Magic", "Spark Kit"], a: 0, why: "Có Brocade, Peony, Chrysanthemum." },
     ],
-    shortcuts: ["Space", "Tab"], docs: ["dopparticles/index", "dyno/forces"], nodes: ["dop/popsource", "dop/popsolver", "dop/gravity", "sop/copytopoints"],
+    shortcuts: ["Space", "Tab"], docs: ["dopparticles/index", "dyno/forces"], nodes: ["dop/popsource", "dop/popsolver", "dop/gravity", "sop/copytopoints", "dop/popcollisiondetect", "dop/groundplane", "dop/popattract", "dop/popwrangle", "sop/dopimport", "dop/popforce", "dop/popdrag", "dop/popkill", "dop/popwind", "sop/scatter"],
   },
   {
     id: "solaris-karma", phase: 2, track: ["render"], level: "Trung bình", time: "45 phút", sandbox: "light", guide: "solaris",
@@ -295,7 +295,7 @@ export default [
       { q: "Node đưa hình học SOP vào stage?", options: ["Object Merge", "SOP Import", "File", "Reference"], a: 1, why: "SOP Import (hoặc SOP Create)." },
       { q: "Render ra màn hình đen, nghi ngờ đầu tiên?", options: ["Thiếu đèn/camera", "Thiếu UV", "Sai FPS", "Thiếu HDA"], a: 0, why: "Không có đèn hoặc camera chưa đúng." },
     ],
-    shortcuts: ["Space", "G", "Enter"], docs: ["solaris/jumpstart", "solaris/index", "solaris/karma"], nodes: ["lop/sopimport", "lop/materiallibrary", "lop/domelight", "lop/camera", "lop/karmarendersettings", "lop/usdrender_rop"],
+    shortcuts: ["Space", "G", "Enter"], docs: ["solaris/jumpstart", "solaris/index", "solaris/karma"], nodes: ["lop/sopimport", "lop/materiallibrary", "lop/domelight", "lop/camera", "lop/karmarendersettings", "lop/usdrender_rop", "lop/assignmaterial", "sop/object_merge", "lop/liverender", "lop/renderpass", "lop/sopcreate"],
   },
   {
     id: "vat-lieu", phase: 2, track: ["render"], level: "Trung bình", time: "40 phút", guide: "vat-lieu",
