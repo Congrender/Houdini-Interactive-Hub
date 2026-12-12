@@ -5,7 +5,7 @@ import { useStore } from "../lib/store.jsx";
 import { useTheme } from "../lib/theme.js";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
-import { SHORTCUTS, QUIZ, NEWS, NEWS_AREAS, ERRORS, DICTIONARY, GLOSSARY, DOC_SECTIONS, PERSONAS, TRACKS, LESSONS, docUrl, norm, lessonsFor } from "../lib/content.js";
+import { SHORTCUTS, QUIZ, NEWS, NEWS_AREAS, ERRORS, DICTIONARY, GLOSSARY, SOFTWARE_TERMS, DOC_SECTIONS, PERSONAS, TRACKS, LESSONS, docUrl, norm, lessonsFor } from "../lib/content.js";
 
 /* ---------- Phím tắt ---------- */
 const ROWS = [["1", "2", "3", "4", "5", "="], ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"], ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Enter"], ["Tab", "Z", "X", "C", "V", "B", "N", "M", "Esc", "Space"]];
@@ -82,20 +82,30 @@ export function Help() {
 }
 
 /* ---------- Thuật ngữ ---------- */
+// Bảng Quy đổi dùng chung với TabTab (src/content/software-terms.json, giữ giống hệt content/software-terms.json bên repo tabtab).
+const SW_COLS = [["houdini", "Houdini"], ["blender", "Blender"], ["c4d", "Cinema 4D"], ["maya", "Maya"]];
 export function Glossary() {
-  const [dq, setDq] = useState(""), [gq, setGq] = useState(() => { const f = sessionStorage.getItem("hub-term"); sessionStorage.removeItem("hub-term"); return f || ""; });
-  const dres = DICTIONARY.filter(([a, b]) => !dq || norm(a + " " + b).includes(norm(dq)));
-  const gres = GLOSSARY.filter(([a, b]) => !gq || norm(a + " " + b).includes(norm(gq)));
+  const take = () => { const f = sessionStorage.getItem("hub-term"); sessionStorage.removeItem("hub-term"); return f; };
+  const [q, setQ] = useState(() => take() || "");
+  // Ctrl K chọn thuật ngữ khi đang ở sẵn trang này: lọc lại theo từ vừa chọn.
+  useEffect(() => { const h = () => { const f = take(); if (f) setQ(f); }; window.addEventListener("hub-term", h); return () => window.removeEventListener("hub-term", h); }, []);
+  const has = t => !q.trim() || norm(t).includes(norm(q.trim()));
+  const gres = GLOSSARY.filter(([a, b]) => has(a + " " + b));
+  const sres = SOFTWARE_TERMS.filter(r => has(r.concept.vi + " " + r.concept.en + " " + SW_COLS.map(([k]) => r[k]).join(" ")));
+  const dres = DICTIONARY.filter(([a, b]) => has(a + " " + b));
+  const empty = <p className="px-4 py-3 text-sm text-mute">Không có kết quả.</p>;
   return (
     <div className="space-y-8">
-      <PageHead eyebrow="Thuật ngữ" title="Thuật ngữ Houdini và tên tương đương ở phần mềm khác" desc="Giải nghĩa từ hay gặp khi học Houdini, kèm bảng quy đổi tên công cụ từ Blender, Maya, Cinema 4D sang Houdini." />
+      <PageHead eyebrow="Thuật ngữ" title="Thuật ngữ Houdini và tên tương đương ở phần mềm khác" desc="Giải nghĩa từ hay gặp khi học Houdini, bảng quy đổi khái niệm giữa Houdini, Blender, Cinema 4D, Maya (dùng chung với TabTab), và tên công cụ tương đương." />
+      <div className="relative max-w-xl"><Icon n="Search" className="w-4 h-4 text-mute absolute left-3 top-3.5" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm thuật ngữ, khái niệm, tên công cụ… (gõ không dấu được)" className="w-full h-11 pl-9 pr-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" /></div>
+      <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Quy đổi giữa phần mềm ({sres.length}/{SOFTWARE_TERMS.length})</h2>
+        <Card className="overflow-x-auto thin">{sres.length ? <table className="w-full text-sm min-w-[720px]"><thead><tr className="text-left text-xs text-mute border-b border-line"><th className="px-4 py-2.5 font-semibold">Khái niệm</th>{SW_COLS.map(([k, l]) => <th key={k} className={"px-3 py-2.5 font-semibold " + (k === "houdini" ? "text-hou" : "")}>{l}</th>)}</tr></thead>
+          <tbody className="divide-y divide-line">{sres.map(r => <tr key={r.concept.en} className="align-top"><td className="px-4 py-2.5"><div className="font-medium">{r.concept.vi}</div><div className="text-xs text-mute">{r.concept.en}</div></td>{SW_COLS.map(([k]) => <td key={k} className={"px-3 py-2.5 " + (k === "houdini" ? "font-mono text-fg" : "text-fg2")}>{r[k]}</td>)}</tr>)}</tbody></table> : empty}</Card></section>
       <div className="grid lg:grid-cols-2 gap-6">
-        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Languages" className="w-5 h-5 text-hou" />Thuật ngữ ({GLOSSARY.length})</h2>
-          <input value={gq} onChange={e => setGq(e.target.value)} placeholder="Tìm thuật ngữ…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
-          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{gres.map(([a, b]) => <div key={a} className="px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-mute mt-0.5">{b}</div></div>)}</Card></section>
-        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Quy đổi từ phần mềm khác ({DICTIONARY.length})</h2>
-          <input value={dq} onChange={e => setDq(e.target.value)} placeholder="Gõ tên công cụ ở Blender/Maya/C4D…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
-          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{dres.map(([a, b]) => <div key={a} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="flex-1 text-mute">{a}</span><Icon n="ArrowRight" className="w-3.5 h-3.5 text-hou" /><span className="flex-1 font-mono">{b}</span></div>)}</Card></section>
+        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Languages" className="w-5 h-5 text-hou" />Thuật ngữ ({gres.length}/{GLOSSARY.length})</h2>
+          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{gres.length ? gres.map(([a, b]) => <div key={a} className="px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-mute mt-0.5">{b}</div></div>) : empty}</Card></section>
+        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="ArrowRight" className="w-5 h-5 text-hou" />Tên công cụ → Houdini ({dres.length}/{DICTIONARY.length})</h2>
+          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{dres.length ? dres.map(([a, b]) => <div key={a} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="flex-1 text-mute">{a}</span><Icon n="ArrowRight" className="w-3.5 h-3.5 text-hou" /><span className="flex-1 font-mono">{b}</span></div>) : empty}</Card></section>
       </div>
     </div>
   );

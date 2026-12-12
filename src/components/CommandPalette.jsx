@@ -1,7 +1,7 @@
 // Tìm kiếm nhanh toàn app (Ctrl/Cmd + K): bài học, kiến thức, node, phím tắt, lỗi, thuật ngữ, tính năng mới, tài liệu gốc.
 import { useEffect, useMemo, useRef, useState, Fragment } from "react";
 import { Icon } from "./ui.jsx";
-import { LESSONS, GUIDES, NODE_DOCS, NODE_VI, SHORTCUTS, ERRORS, NEWS, GLOSSARY, DOC_SECTIONS, nodeSlug, norm, docUrl } from "../lib/content.js";
+import { LESSONS, GUIDES, NODE_DOCS, NODE_VI, SHORTCUTS, ERRORS, NEWS, GLOSSARY, SOFTWARE_TERMS, DOC_SECTIONS, nodeSlug, norm, docUrl } from "../lib/content.js";
 import { href } from "../lib/router.js";
 import { useCatalog } from "../lib/data.js";
 
@@ -21,6 +21,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
     SHORTCUTS.forEach(s => out.push({ type: "shortcut", id: s.id, title: s.key + " · " + s.title, sub: s.ctx === "viewport" ? "Viewport 3D" : "Network Editor", n: norm(s.key + " " + s.title + " " + s.desc) }));
     ERRORS.forEach(e => out.push({ type: "error", id: e.id, title: e.q, sub: "Lỗi thường gặp", to: href.help + "", focus: e.id, n: norm(e.q + " " + e.a) }));
     GLOSSARY.forEach(([t, d]) => out.push({ type: "term", id: t, title: t, sub: d, to: href.glossary, term: t, n: norm(t + " " + d) }));
+    SOFTWARE_TERMS.forEach(r => out.push({ type: "term", id: "sw-" + r.concept.en, title: r.concept.vi + " · " + r.houdini, sub: "Quy đổi: Blender " + r.blender + " · C4D " + r.c4d + " · Maya " + r.maya, to: href.glossary, term: r.concept.vi, n: norm([r.concept.vi, r.concept.en, r.houdini, r.blender, r.c4d, r.maya].join(" ")) }));
     NEWS.forEach(n => out.push({ type: "news", id: n.id, title: n.title, sub: n.area, to: href.news, n: norm(n.title + " " + n.desc + " " + n.area) }));
     (cat.pages || []).forEach(p => out.push({ type: "doc", id: p[0], title: p[1], sub: (SEC[p[0].split("/")[0]] || p[0].split("/")[0]) + " · mở trang gốc", ext: docUrl(p[0]), n: norm(p[1] + " " + p[0]) }));
     return out;
@@ -44,7 +45,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
     if (r.type === "shortcut") return onShortcut(r.id);
     if (r.ext) return window.open(r.ext, "_blank", "noopener");
     if (r.focus) sessionStorage.setItem("hub-focus", r.focus);
-    if (r.term) sessionStorage.setItem("hub-term", r.term);
+    if (r.term) { sessionStorage.setItem("hub-term", r.term); window.dispatchEvent(new Event("hub-term")); }
     location.hash = r.to;
   };
   const onKey = e => {
