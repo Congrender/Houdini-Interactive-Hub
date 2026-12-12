@@ -15,7 +15,7 @@ Buddini là ứng dụng web tự học **Houdini 22.0** bằng tiếng Việt �
 | **Phím tắt** | Bàn phím ảo (Viewport/Network), danh sách đầy đủ, quiz bắt phím thật |
 | **Tài liệu gốc** | Mục lục 5.608 trang tài liệu SideFX, mở thẳng trang gốc |
 | *Hỗ trợ:* **Mới trong 22** | Tóm tắt thay đổi của Houdini 22 theo mảng |
-| *Hỗ trợ:* **Thuật ngữ** | Giải nghĩa thuật ngữ, bảng quy đổi tên công cụ Blender/Maya/C4D |
+| *Hỗ trợ:* **Thuật ngữ** | Giải nghĩa thuật ngữ, bảng Quy đổi Houdini/Blender/C4D/Maya (dùng chung với TabTab, `src/content/software-terms.json`), tên công cụ tương đương |
 | *Hỗ trợ:* **Gỡ rối** | Lỗi người mới hay gặp và cách sửa |
 
 Cá nhân hóa: chọn **người học** (mới tinh / chuyển từ phần mềm khác / lập trình viên) và **lộ trình** (Modeling, FX, Render, Nhân vật, Kỹ thuật) — áp dụng trên mọi trang. Thanh bên theo khung Hub dùng chung với TabTab (6 mục chính + nhóm Hỗ trợ), thu gọn được còn biểu tượng. Tìm kiếm toàn app bằng `Ctrl + K`. Tiến độ lưu trong trình duyệt (localStorage).
