@@ -1,0 +1,271 @@
+// English for phase 3 lessons (lessons3.js). Keys = lesson id. Quiz items keep the answer index from the Vietnamese file.
+export default {
+  vex: {
+    title: "VEX in Attribute Wrangle",
+    goals: ["Read and write attributes with VEX", "Make sliders with chf/chramp", "Read data from another input and from nearby points"],
+    concept: [
+      "VEX is a C-like language that is compiled and runs in parallel over every element. Attribute Wrangle runs your code on each point (or primitive, vertex, detail — chosen in Run Over). Variables such as @P, @N, @Cd are attributes of the current element; @ptnum and @numpt give its index and the total count.",
+      "chf('name'), chi(), chv() and chramp() create parameters; click the create-parameters button next to the code box and Houdini adds the sliders. point(1, 'P', i) reads an attribute from the second input; nearpoint() and pcopen()/pcfind() find nearby points. Houdini 22 adds the implicitsurface function, osd_limit* functions that read the limit subdivision surface, and qexp/qlog/qpow for quaternions.",
+    ],
+    persona: {
+      new: "Instead of wiring 10 nodes, you write one short line and Houdini applies it to every point at once.",
+      switch: [["Blender", "Math nodes / Python"], ["Maya", "SeExpr / MEL"], ["C4D", "Python Effector / Field"]],
+      tech: "float amp = chf('amp');\nfloat freq = chf('freq');\n@P.y += sin(@P.x * freq + @Time) * amp;\n// Read the nearest point on input 2\nint n = nearpoint(1, @P);\n@Cd = point(1, 'Cd', n);",
+    },
+    steps: [
+      { t: "Wave", d: "Grid 50×50 → Attribute Wrangle: write a sine wave on @P.x, then click the create-parameters button." },
+      { t: "Over time", d: "Add @Time so the wave moves; press play." },
+      { t: "Ramp", d: "@Cd = chramp('colour', fit(@P.y, -amp, amp, 0, 1)); — a colour ramp appears automatically." },
+      { t: "Second input", d: "Wire a Sphere into input 2; use nearpoint/point to take colour from the sphere." },
+      { t: "Group and delete", d: "if (@P.y < 0) removepoint(0, @ptnum); — deletes the lower half." },
+    ],
+    tips: ["Local variables (float a) are faster than attributes; only write @ when you need to keep the value.", "If a VEX snippet shows a red error, middle-click the node to see the failing line."],
+    exercise: { task: "Make a ripple spreading from the centre whose amplitude fades with distance and time.", hints: ["float d = length(@P);", "sin(d*freq - @Time*speed) * exp(-d*decay)"], check: ["The wave travels outward", "The amplitude fades"] },
+    quiz: [
+      { q: "What does Run Over: Points mean?", options: ["Runs once", "Runs on every point", "Runs on every face", "Runs every frame"], why: "The code runs in parallel on each point." },
+      { q: "Which function creates a float slider?", options: ["slider()", "chf()", "param()", "float()"], why: "chf('name') reads/creates a float parameter." },
+      { q: "point(1, 'P', i) reads from?", options: ["The first input", "The second input", "The parent node", "Detail"], why: "Input indices start at 0." },
+    ],
+  },
+  python: {
+    title: "Python (HOM) for automation",
+    goals: ["Use the hou module in the Python Shell", "Create and wire nodes with a script", "Write a shelf tool"],
+    concept: [
+      "HOM (Houdini Object Model) is the Python API that controls everything in Houdini: hou.node() gets a node, createNode() makes one, setInput() wires it, parm().set() sets a parameter, geometry() reads geometry. The Python Shell (Windows › Python Shell) is for trying commands one at a time; the Python Source Editor holds a module shared by the whole file.",
+      "A shelf tool is a script attached to a shelf button. The Python SOP creates or edits geometry in Python (slower than VEX, but handy for reading external files or calling libraries). Houdini 22 runs Python 3.13; there is a separate build with Python 3.11.",
+    ],
+    persona: {
+      new: "Python is a robot arm that clicks buttons for you: a job repeated 100 times only has to be written once.",
+      switch: [["Blender", "bpy"], ["Maya", "maya.cmds / PyMEL"], ["C4D", "c4d module"]],
+    },
+    steps: [
+      { t: "Open the Python Shell", d: "Windows › Python Shell. Type hou.node('/obj').children()." },
+      { t: "Create nodes", d: "Run the code from the “Developer” tab to create a Geometry, a Box and a Null." },
+      { t: "Read geometry", d: "g = hou.node('/obj/city/OUT').geometry(); len(g.points())." },
+      { t: "Shelf tool", d: "Right-click the shelf › New Tool, paste the script, set an icon. Click it to run." },
+      { t: "Callback", d: "Add a button spare parameter whose Callback Script runs Python." },
+    ],
+    tips: ["Drag a node from the Network Editor into the Python Shell to get its hou.node('…') path instantly.", "hou.ui only exists when there is a UI; avoid it in scripts run with hython."],
+    exercise: { task: "Write a script that creates 10 Geometry nodes, each holding a Box whose Size Y equals its index, laid out in a row.", hints: ["for i in range(10):", "The Geometry’s parm('ty') to lay them out"], check: ["10 nodes created with the right names", "layoutChildren() tidies the network"] },
+    quiz: [
+      { q: "How do you get a node by path?", options: ["hou.get()", "hou.node()", "hou.find()", "hou.path()"], why: "hou.node('/obj/geo1')." },
+      { q: "Wire node A’s output into input 0 of B?", options: ["A.connect(B)", "B.setInput(0, A)", "A.setInput(0, B)", "hou.wire(A,B)"], why: "The receiving node calls setInput." },
+      { q: "Which Python version does H22 use?", options: ["3.9", "3.11", "3.13", "2.7"], why: "3.13 (with a separate 3.11 build)." },
+    ],
+  },
+  hda: {
+    title: "Digital Assets (HDA): packaging tools",
+    goals: ["Turn a subnet into an HDA", "Design the parameter interface", "Manage versions"],
+    concept: [
+      "A Digital Asset (HDA) packages a node network into a new node with its own icon and parameter interface, saved in a .hda file. Colleagues just install the file and use it like a built-in node; Houdini Engine brings HDAs into Unreal, Unity, Maya and 3ds Max.",
+      "Type Properties is where you design it: drag parameters from inside to the outside (promote), arrange folders, write help, add scripts. The type name should carry a namespace and a version (for example congrender::building::1.0) so you can upgrade without breaking old files.",
+    ],
+    persona: {
+      new: "You turn your own “recipe” into a new node and hand it to colleagues — they only see a few tidy sliders.",
+      switch: [["Blender", "Node Group asset"], ["Maya", "Custom node / plugin"], ["C4D", "Asset Browser + XPresso preset"]],
+    },
+    steps: [
+      { t: "Gather nodes", d: "Select the tool’s nodes, press Shift + C (or right-click › Collapse into Subnet)." },
+      { t: "Create the asset", d: "Right-click the subnet › Create Digital Asset: set a namespaced name, a version and the .hda path." },
+      { t: "Interface", d: "Type Properties › Parameters: drag parameters from the inner nodes into the list on the left to promote them." },
+      { t: "Finish", d: "Set an icon, write the Help tab, give sliders sensible Min/Max values." },
+      { t: "Lock & install", d: "Match Current Definition to lock it; Assets › Install Asset Library to use it in another file." },
+    ],
+    tips: ["Don’t edit a locked HDA; Allow Editing of Contents is only for trying things — remember Save Node Type.", "The Asset Manager shows which version a file is using."],
+    exercise: { task: "Package the city lesson into a “City Generator” HDA with 4 parameters: block size, density, maximum height, seed.", hints: ["Promote from Grid, Scatter, Attribute Randomize"], check: ["Works in a new Houdini file after installing"] },
+    quiz: [
+      { q: "Which extension does an HDA file use?", options: [".hip", ".hda", ".bgeo", ".otlx"], why: ".hda (or the older .otl)." },
+      { q: "Why put a namespace and version number in the name?", options: ["It is required", "Upgrades don’t break old files", "It runs faster", "For rendering"], why: "Old files keep using the old version." },
+      { q: "How do you bring an HDA into Unreal?", options: ["FBX", "Houdini Engine", "USD", "Alembic"], why: "Houdini Engine runs HDAs inside other applications." },
+    ],
+  },
+  tops: {
+    title: "TOPs/PDG: running batches in parallel",
+    goals: ["Understand work items", "Make variations with Wedge", "Cache/render in parallel with ROP Fetch"],
+    concept: [
+      "TOPs (Task Operators) are a network for orchestrating jobs. Each node creates or processes work items — one unit of work such as “cache shot 3 with seed 7”. PDG works out the dependencies and runs them in parallel across CPU cores or a farm.",
+      "Wedge makes many variations by changing attributes; ROP Fetch runs a ROP (File Cache, render) for each work item; File Pattern turns a list of files into work items; Partition/Wait for All gather results for the next step (for example building a contact sheet).",
+    ],
+    persona: {
+      new: "Instead of pressing render 50 times yourself, you hand the job to a “foreman” who splits it across every CPU core and reports back when done.",
+      switch: [["Blender", "Batch render script"], ["Maya", "Batch render / farm"], ["C4D", "Team Render"]],
+      tech: "# In a SOP, read a work item attribute:\n# @seed (expression) or `@seed` in a parameter field\n# Python: work_item.attribValue('seed')",
+    },
+    steps: [
+      { t: "TOP network", d: "Tab › TOP Network in /obj, then dive inside." },
+      { t: "Wedge", d: "Wedge: Wedge Count 10, a seed attribute of type Integer from 0 to 9." },
+      { t: "Use the attribute", d: "In the SOP network, type @seed (a PDG expression) into the Scatter’s Seed field." },
+      { t: "ROP Fetch", d: "Point it at the File Cache; the cache runs for each seed, with `@pdg_index` in the file name." },
+      { t: "Run", d: "Shift + V or the Cook Output Node button; watch each work item’s status dot." },
+    ],
+    tips: ["Click a work item’s dot to see its attributes and log.", "The Local Scheduler limits how many cores run at once — adjust it if the machine freezes."],
+    exercise: { task: "Make 8 versions of the city with 8 seeds, cache them in parallel, then tile the flipbook images into a grid.", hints: ["Wedge → ROP Fetch (cache) → ROP Fetch (OpenGL) → Image Magick/Mosaic"], check: ["8 different cache files", "One combined image"] },
+    quiz: [
+      { q: "What is a work item?", options: ["A node", "A unit of work to run", "A .hip file", "A frame"], why: "PDG schedules by work item." },
+      { q: "Which node makes many attribute variations?", options: ["Wedge", "Split", "Partition", "Fetch"], why: "Wedge generates variations." },
+      { q: "How do you run a ROP for each work item?", options: ["ROP Fetch", "File Pattern", "Wait for All", "Python Script"], why: "ROP Fetch cooks a ROP per work item." },
+    ],
+  },
+  mpm: {
+    title: "MPM: snow, mud, sand, tearing metal",
+    goals: ["Know when to choose MPM over FLIP/Vellum/RBD", "Use the MPM Configure presets", "Build a surface from the result"],
+    concept: [
+      "MPM (Material Point Method) simulates materials with large deformation: snow rolling and breaking, mud flowing, wobbling jelly, sand, landslides, tearing metal. Particles carry the material state (stiffness, plasticity); a grid is used to compute forces each step.",
+      "MPM Source turns geometry into particles with a material, MPM Solver computes, MPM Surface builds the surface; for debris you can hand the result to RBD. The MPM Configure presets (Rolling Snowball, Landslide, Building Collapse, Metal Tearing, Spinning Tire…) are the fastest way to learn.",
+    ],
+    persona: {
+      new: "Each particle carries a material “personality”: hard as ice or soft as mud. Forces make them react true to that personality.",
+      switch: [["Blender", "Not built in"], ["Maya", "Bifrost MPM"], ["C4D", "Not built in"]],
+      tech: "# Start: Shelf › MPM › pick a preset\n# Tune Particle Separation in the MPM Container\n# Material presets: Snow, Soil, Jello, Metal, Water…",
+    },
+    steps: [
+      { t: "Run a preset", d: "From the MPM shelf, create MPM Configure Rolling Snowball. Press play and watch." },
+      { t: "Read the network", d: "Look at MPM Source (material), MPM Collider (collisions) and MPM Solver." },
+      { t: "Change material", d: "In MPM Source switch the preset Snow ↔ Soil ↔ Jello to see completely different behaviour." },
+      { t: "Resolution", d: "Use a large Particle Separation while testing; lower it for the final version." },
+      { t: "Surface", d: "MPM Surface builds a mesh; or Neural Point Surfacing for a smoother surface." },
+    ],
+    tips: ["Read the MPM vs other solvers page to decide which solver to use.", "Auto Sleep stops computing regions at rest, saving time."],
+    exercise: { task: "A wheel rolls through a patch of mud and leaves ruts.", hints: ["Start from the Spinning Tire preset", "Soil material for the ground"], check: ["The wheel ruts remain", "Mud splashes up as the wheel passes"] },
+    quiz: [
+      { q: "Which kind of material is MPM best at?", options: ["Perfectly rigid solids", "Highly deforming materials like snow and mud", "Smoke", "Light"], why: "MPM handles plasticity, fracture and flow." },
+      { q: "Fastest way to learn MPM?", options: ["Write VEX", "Use the MPM Configure presets", "Read the source code", "Use FLIP"], why: "Presets come with a complete network." },
+      { q: "Which node builds the surface of an MPM result?", options: ["MPM Surface", "Remesh", "Convert", "Clip"], why: "MPM Surface (or Neural Point Surfacing)." },
+    ],
+  },
+  "usd-nang-cao": {
+    title: "USD layers, variants & Karma XPU",
+    goals: ["Understand layers and opinions in USD", "Use Reference, Sublayer, Variant", "Know the new render features in H22"],
+    concept: [
+      "A USD stage is composed from many layers. Each LOP adds an “opinion” to the active layer; the stronger layer wins when two opinions conflict. Reference brings a USD file into one branch; Sublayer stacks a whole file as a sublayer; a Variant Set holds several versions (for example a clean/rusty look) inside one asset.",
+      "Karma XPU uses both CPU and GPU. Houdini 22: the Instancer LOP is renamed Copy to Points LOP and Layout LOP becomes Paint Instances LOP; new Scatter Instances (scattering at render time via Hydra), Relocate, Plane and PointInstancer LOPs; Gaussian Splats render noise-free and can be relit; the light tree now covers geometry/volume lights; husk renders several passes in one call.",
+    ],
+    persona: {
+      new: "USD is like a stack of transparent sheets: a sheet on top can paint over the lines below without erasing them.",
+      switch: [["Blender", "USD import/export"], ["Maya", "Maya USD / LookdevX"], ["C4D", "USD export"]],
+    },
+    steps: [
+      { t: "Component Builder", d: "Shelf › Component Builder creates a standard asset structure (geometry, material, output)." },
+      { t: "Variant", d: "Add two materials and create a Variant Set “look”; use Set Variant to switch." },
+      { t: "Reference", d: "In the main scene, Reference the asset file into /scene/asset_01." },
+      { t: "Instancing", d: "Copy to Points LOP scatters 1000 assets; compare with Scatter Instances (H22)." },
+      { t: "Karma XPU", d: "Karma Render Settings › Renderer: XPU. Compare the time with CPU." },
+    ],
+    tips: ["The Layer Stack in Scene Graph Details shows which opinion is winning.", "Use Configure Primitive to set kind/purpose so the viewport and render handle them correctly."],
+    exercise: { task: "Make a crate asset with 2 variants (new wood, old wood), scatter 200 crates with random variants and render with Karma XPU.", hints: ["Component Builder", "Copy to Points LOP with a variant attribute"], check: ["Both crate types are mixed", "The XPU render succeeds"] },
+    quiz: [
+      { q: "In H22 the Instancer LOP was renamed to?", options: ["Copy to Points LOP", "Scatter LOP", "Instance LOP", "Layout LOP"], why: "Instancer → Copy to Points; Layout → Paint Instances." },
+      { q: "What is a Variant Set for?", options: ["Storing several versions in one asset", "Faster renders", "Creating lights", "Exporting FBX"], why: "Switching look/LOD inside one asset." },
+      { q: "Karma XPU uses?", options: ["CPU only", "GPU only", "Both CPU and GPU", "A render farm"], why: "XPU = CPU + GPU." },
+    ],
+  },
+  apex: {
+    title: "Rig & animate characters with APEX",
+    goals: ["Understand skeleton, rig and character in APEX", "Build a rig with AutoRig Builder", "Animate in the animate state with the new H22 tools"],
+    concept: [
+      "KineFX represents a skeleton as ordinary geometry: each joint is a point and parent-child links are polyline segments. APEX is the new-generation rigging layer: the control graph is packed together with the skeleton and skin into a “character folder”, then animated directly in the viewport (animate state).",
+      "Houdini 22 redesigns the APEX AutoRig Builder (rig templates, automatic joint orientation, selection sets for components) and adds the Character Picker (a 2D button panel for picking controls), the Secondary motion tool (lag, overshoot, jiggle, spring), Ragdoll with wind/noise/magnets, Eye and Surface Deform rig components, and experimental animation in Solaris with the APEX Animate LOP (beta).",
+    ],
+    persona: {
+      new: "The skeleton is the bones, the rig is the strings that move the puppet, and animating is pulling those strings over time.",
+      switch: [["Blender", "Armature + Rigify"], ["Maya", "HumanIK / Advanced Skeleton"], ["C4D", "Character Object / Joints"]],
+      tech: "// Rig Attribute Wrangle (KineFX) on the skeleton\nif (@name == 'elbow_L')\n    prerotate(4@localtransform, radians(chf('bend')), {0,0,1});",
+    },
+    steps: [
+      { t: "Sample character", d: "Test Geometry: Electra or Otto come with a skeleton and skin." },
+      { t: "AutoRig Builder", d: "APEX AutoRig Builder: pick the biped template and apply the Spine, Limb, Hand, Neck Head components in the viewport." },
+      { t: "Pack", d: "APEX Pack Character gathers skin, rest pose and rig into a character." },
+      { t: "Scene", d: "APEX Scene Add Character, then APEX Scene Animate to enter the animate state." },
+      { t: "Animate", d: "Select a control and press K to set a key. Try the Character Picker and Secondary motion tool (H22)." },
+      { t: "Ragdoll", d: "Turn on Ragdoll in the animate state; press O to show collision shapes (H22)." },
+    ],
+    tips: ["Retarget mocap with Biped Setup + the Biped Retarget SOP (the APEX Retarget to Rig recipe in H22).", "The animation catalog stores poses/clips for reuse."],
+    exercise: { task: "Rig Otto with AutoRig Builder and make a 48-frame waving cycle with secondary motion on the hand.", hints: ["Biped template", "Secondary motion tool on the hand control"], check: ["The loop is smooth", "The hand lags naturally"] },
+    quiz: [
+      { q: "In KineFX, a joint is represented by?", options: ["A node", "A point", "A volume", "A camera"], why: "The skeleton is geometry: joint = point." },
+      { q: "Which H22 tool adds lag/overshoot to animation?", options: ["Motion Mixer", "Secondary motion tool", "Ragdoll", "FBIK"], why: "Secondary motion adds lag, overshoot, jiggle, spring." },
+      { q: "Which node builds a rig interactively in the viewport?", options: ["APEX AutoRig Builder", "Rig Doctor", "Bone Deform", "Rig Pose"], why: "AutoRig Builder, redesigned in H22." },
+    ],
+  },
+  "dam-dong": {
+    title: "Crowds",
+    goals: ["Create agents from an animated character", "Scatter a crowd and assign states", "Add interaction and ragdoll"],
+    concept: [
+      "An agent is a lightweight primitive holding a skeleton, shape layers and animation clips. That is why thousands of characters still display smoothly. Crowd Source scatters agents; a Crowd Solver network with states (walk, run, fall) and transitions decides behaviour over time.",
+      "Agent Terrain Adaptation keeps feet on the terrain, Agent Look At turns heads toward a target, Ragdoll handles collisions. Appearance variations (clothes, colours) come from multiple layers and attributes on the agent.",
+    ],
+    persona: {
+      new: "Each person in the crowd is a smart copy that decides for itself whether to walk, run or stop.",
+      switch: [["Blender", "Third-party add-on"], ["Maya", "Golaem / MASH"], ["C4D", "Not built in"]],
+      tech: "// Wrangle on agents: change state by distance to the target\nvector tgt = chv('target');\nif (distance(@P, tgt) < 5) s@state = 'run';",
+    },
+    steps: [
+      { t: "Create agents", d: "Agent SOP from an FBX character or a KineFX character; add walk and run clips." },
+      { t: "Scatter", d: "Crowd Source on the ground, with random density and direction." },
+      { t: "States", d: "Crowds shelf › Simple Crowd gives a sample network with states and triggers." },
+      { t: "Terrain", d: "Agent Terrain Adaptation so feet don’t slide." },
+      { t: "Variety", d: "Agent Layer for several outfits; pick at random by @id." },
+    ],
+    tips: ["View the scene with Agent Proxy while working to keep the viewport light.", "A clip transition graph makes walk → run smooth."],
+    exercise: { task: "200 people walk across a square and stop when they get close to the fountain.", hints: ["Distance-based trigger", "An idle state"], check: ["Nobody walks through the fountain"] },
+    quiz: [
+      { q: "An agent is?", options: ["A DOP node", "A lightweight primitive holding skeleton, shapes and clips", "An FBX file", "A camera"], why: "The agent primitive." },
+      { q: "Which node keeps agent feet on the terrain?", options: ["Agent Terrain Adaptation", "Agent Look At", "Agent Edit", "Ray"], why: "Adapts to terrain and stops foot sliding." },
+      { q: "Crowd behaviour is controlled by?", options: ["States and transitions", "Keyframing each person", "Python, always", "The camera"], why: "The Crowd Solver uses states/triggers." },
+    ],
+  },
+  "toc-long": {
+    title: "Hair & fur (Groom)",
+    goals: ["Draw and comb guide curves", "Grow hair from guides", "Make hair follow moving skin"],
+    concept: [
+      "Grooming in Houdini has two layers: guides (a few hundred to a few thousand control strands) and hair (hundreds of thousands of renderable strands interpolated from the guides). Guide Groom draws, combs and cuts guides directly in the viewport; Guide Process adds clumping, frizz and length; Hair Generate grows the real strands.",
+      "Guide Deform makes hair follow animated skin; Vellum Configure Hair simulates motion. Houdini 22 adds Shot Sculpt for editing guides over time and APEX Add Groom for attaching a groom to an APEX character.",
+    ],
+    persona: {
+      new: "Guides are a few “sample hairs”; Houdini interpolates hundreds of thousands of strands between them.",
+      switch: [["Blender", "Hair Curves"], ["Maya", "XGen"], ["C4D", "Hair object"]],
+      tech: "// Wrangle on hair: taper the width toward the tip\nf@width = fit(@curveu, 0, 1, 0.003, 0.0005);",
+    },
+    steps: [
+      { t: "Skin", d: "Model the head/body; choose where hair grows with Group or Attribute Paint." },
+      { t: "Guides", d: "Hair shelf › Add Fur or Guide Groom to grow guides and comb them with brushes." },
+      { t: "Process", d: "Guide Process: Clump, Frizz, Length to style." },
+      { t: "Grow hair", d: "Hair Generate: Density, inheriting attributes from the guides." },
+      { t: "Motion", d: "Guide Deform with the animated skin; or simulate the guides with Vellum." },
+    ],
+    tips: ["Simulate the guides, not the hair — it is many times faster.", "@curveu runs from 0 at the root to 1 at the tip — handy for tapering."],
+    exercise: { task: "Give a teddy bear fur: short on the face, long on the body.", hints: ["Attribute Paint a length mask", "Hair Generate inherits length"], check: ["Length changes by region"] },
+    quiz: [
+      { q: "Should you simulate guides or hair?", options: ["Guides", "Hair", "Both", "It can’t be simulated"], why: "Far fewer strands; the hair follows by interpolation." },
+      { q: "Which node grows render strands from guides?", options: ["Hair Generate", "Guide Groom", "Sweep", "Copy to Points"], why: "Hair Generate." },
+      { q: "Where is @curveu equal to 1?", options: ["Root", "Tip", "Middle", "Random"], why: "0 at the root, 1 at the tip." },
+    ],
+  },
+  "cache-io": {
+    title: "Caching, import/export & scene optimisation",
+    goals: ["Version caches with File Cache", "Exchange via Alembic/FBX/USD", "Keep scenes light"],
+    concept: [
+      "File Cache writes each frame to .bgeo.sc (Houdini’s compressed format) and reads it back automatically, with built-in versioning. Caching after every simulation and every heavy step is a must-have habit.",
+      "Exchanging with other software: Alembic for animated geometry, FBX for characters and games (H22 adds a UEFN preset and an Axis System option), USD for modern pipelines, glTF for the web. Houdini uses 1 unit = 1 metre. Packed primitives, the Unload flag and the Memory toolbar keep scenes light.",
+    ],
+    persona: {
+      new: "A cache “freezes” a result so next time you can watch it immediately without recomputing.",
+      switch: [["Blender", "Bake / Alembic cache"], ["Maya", "GPU cache / Alembic"], ["C4D", "Alembic / Point cache"]],
+      tech: "# Versioned cache path\n$HIP/cache/$OS/v`chs(\"version\")`/$OS.$F4.bgeo.sc",
+    },
+    steps: [
+      { t: "File Cache", d: "Place it after the solver; set Base Name and Version; click Save to Disk." },
+      { t: "Read back", d: "Turn on Load from Disk; the nodes above no longer cook." },
+      { t: "Alembic", d: "ROP Alembic Output exports .abc for other software." },
+      { t: "FBX", d: "ROP FBX Character Output for characters; pick the UEFN preset when sending to Unreal Fortnite (H22)." },
+      { t: "Optimise", d: "Pack geometry before copying in large numbers; turn on Unload on heavy intermediate nodes." },
+    ],
+    tips: ["Point $HIP at the right project folder (File › Set Project) so relative paths don’t break.", "Read the Speed up your scene page when a scene is slow."],
+    exercise: { task: "Cache a Vellum simulation as 2 versions and switch between v1 and v2 without re-simulating.", hints: ["The File Cache Version parameter"], check: ["Two folders v1 and v2", "Changing the version changes the result"] },
+    quiz: [
+      { q: "Houdini’s native cache format?", options: [".obj", ".bgeo.sc", ".fbx", ".abc"], why: ".bgeo.sc, compressed with all attributes." },
+      { q: "In Houdini, 1 unit equals?", options: ["1 cm", "1 m", "1 inch", "It depends"], why: "Metres by default." },
+      { q: "The new FBX preset in H22 is for?", options: ["Unity", "UEFN", "Blender", "Godot"], why: "UEFN (Left-Up-Forward)." },
+    ],
+  },
+};
