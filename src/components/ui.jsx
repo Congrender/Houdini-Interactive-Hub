@@ -4,7 +4,7 @@ import {
   Menu, Settings, LayoutDashboard, Route, Sprout, Repeat, CodeXml, LayoutGrid, Box, Flame, Aperture, PersonStanding, Languages,
   ArrowRight, ArrowLeft, Plus, Minus, Zap, Ear, RotateCcw, CornerDownLeft, Wind, Target, Trophy, CircleCheck, Circle, ListChecks,
   GraduationCap, Network, Compass, History, Star, Info, CircleHelp, Play, FileCheck, PartyPopper, Eye, EyeOff, Layers, TriangleAlert,
-  Sun, Moon, Monitor,
+  Sun, Moon, Monitor, PanelLeftClose, PanelLeftOpen,
 } from "lucide-react";
 
 const ICONS = {
@@ -13,7 +13,7 @@ const ICONS = {
   Menu, Settings, LayoutDashboard, Route, Sprout, Repeat, Code2: CodeXml, CodeXml, LayoutGrid, Box, Flame, Aperture, PersonStanding, Languages,
   ArrowRight, ArrowLeft, Plus, Minus, Zap, Ear, RotateCcw, CornerDownLeft, Wind, Target, Trophy, CircleCheck, Circle, ListChecks,
   GraduationCap, Network, Compass, History, Star, Info, CircleHelp, Play, FileCheck, PartyPopper, Eye, EyeOff, Layers, TriangleAlert,
-  Sun, Moon, Monitor,
+  Sun, Moon, Monitor, PanelLeftClose, PanelLeftOpen,
 };
 export function Icon({ n, className = "w-4 h-4", ...p }) {
   const C = ICONS[n];

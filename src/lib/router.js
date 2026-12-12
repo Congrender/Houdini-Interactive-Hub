@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export function parse(hash) {
   const h = (hash || "").replace(/^#/, "");
   if (!h || h === "tong-quan") return { page: "overview" };
-  const fixed = { "lo-trinh": "roadmap", node: "nodes", "kien-thuc": "guides", "tai-lieu": "library", "phim-tat": "shortcuts", "moi-22": "news", "tro-giup": "help", "cai-dat": "settings" };
+  const fixed = { "lo-trinh": "roadmap", node: "nodes", "kien-thuc": "guides", "tai-lieu": "library", "phim-tat": "shortcuts", "moi-22": "news", "tro-giup": "help", "thuat-ngu": "glossary", "cai-dat": "settings" };
   if (fixed[h]) return { page: fixed[h] };
   if (h.startsWith("bai-")) return { page: "lesson", id: h.slice(4) };
   if (h.startsWith("kien-thuc-")) return { page: "guide", id: h.slice(10) };
@@ -13,7 +13,7 @@ export function parse(hash) {
 }
 export const href = {
   overview: "#tong-quan", roadmap: "#lo-trinh", nodes: "#node", guides: "#kien-thuc", library: "#tai-lieu",
-  shortcuts: "#phim-tat", news: "#moi-22", help: "#tro-giup", settings: "#cai-dat",
+  shortcuts: "#phim-tat", news: "#moi-22", help: "#tro-giup", glossary: "#thuat-ngu", settings: "#cai-dat",
   lesson: id => "#bai-" + id, guide: id => "#kien-thuc-" + id, node: slug => "#node-" + slug,
 };
 export function go(h) { if (location.hash === h) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }

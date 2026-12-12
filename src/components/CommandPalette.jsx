@@ -20,7 +20,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
     (cat.nodes || []).forEach(r => { const k = r[0] + "/" + r[1]; const vi = NODE_DOCS[k] ? NODE_DOCS[k].what : NODE_VI[k]; out.push({ type: "node", id: k, title: r[2] + " (" + r[0].toUpperCase() + ")", sub: vi || k, to: href.node(nodeSlug(k)), rank: NODE_DOCS[k] ? 0 : vi ? 1 : r[6] ? 3 : 2, n: norm(r[2] + " " + r[1] + " " + r[0] + " " + (vi || "")) }); });
     SHORTCUTS.forEach(s => out.push({ type: "shortcut", id: s.id, title: s.key + " · " + s.title, sub: s.ctx === "viewport" ? "Viewport 3D" : "Network Editor", n: norm(s.key + " " + s.title + " " + s.desc) }));
     ERRORS.forEach(e => out.push({ type: "error", id: e.id, title: e.q, sub: "Lỗi thường gặp", to: href.help + "", focus: e.id, n: norm(e.q + " " + e.a) }));
-    GLOSSARY.forEach(([t, d]) => out.push({ type: "term", id: t, title: t, sub: d, to: href.help, n: norm(t + " " + d) }));
+    GLOSSARY.forEach(([t, d]) => out.push({ type: "term", id: t, title: t, sub: d, to: href.glossary, term: t, n: norm(t + " " + d) }));
     NEWS.forEach(n => out.push({ type: "news", id: n.id, title: n.title, sub: n.area, to: href.news, n: norm(n.title + " " + n.desc + " " + n.area) }));
     (cat.pages || []).forEach(p => out.push({ type: "doc", id: p[0], title: p[1], sub: (SEC[p[0].split("/")[0]] || p[0].split("/")[0]) + " · mở trang gốc", ext: docUrl(p[0]), n: norm(p[1] + " " + p[0]) }));
     return out;
@@ -44,6 +44,7 @@ export default function CommandPalette({ open, onClose, onShortcut }) {
     if (r.type === "shortcut") return onShortcut(r.id);
     if (r.ext) return window.open(r.ext, "_blank", "noopener");
     if (r.focus) sessionStorage.setItem("hub-focus", r.focus);
+    if (r.term) sessionStorage.setItem("hub-term", r.term);
     location.hash = r.to;
   };
   const onKey = e => {

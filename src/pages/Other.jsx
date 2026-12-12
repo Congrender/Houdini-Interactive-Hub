@@ -1,4 +1,4 @@
-// Trang Phím tắt, Mới trong 22, Trợ giúp, Tài liệu gốc, Cài đặt.
+// Trang Phím tắt, Mới trong 22, Gỡ rối, Thuật ngữ, Tài liệu gốc, Cài đặt.
 import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, NewBadge, PageHead, Ext, kb } from "../components/ui.jsx";
 import { useStore } from "../lib/store.jsx";
@@ -68,25 +68,34 @@ export function News() {
   );
 }
 
-/* ---------- Trợ giúp ---------- */
+/* ---------- Gỡ rối ---------- */
 export function Help() {
   const [open, setOpen] = useState(() => { const f = sessionStorage.getItem("hub-focus"); sessionStorage.removeItem("hub-focus"); return f; });
-  const [dq, setDq] = useState(""), [gq, setGq] = useState("");
   useEffect(() => { if (open) setTimeout(() => { const el = document.getElementById(open); el && el.scrollIntoView({ block: "center" }); }, 60); }, []);
+  return (
+    <div className="space-y-8">
+      <PageHead eyebrow="Gỡ rối" title="Lỗi người mới hay gặp và cách tự sửa" desc={<>Bấm vào câu hỏi để xem cách sửa. Cần tra nghĩa một từ hay tên công cụ tương đương ở phần mềm khác? Xem trang <a href={href.glossary} className="text-hou">Thuật ngữ</a>.</>} />
+      <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="LifeBuoy" className="w-5 h-5 text-hou" />Lỗi thường gặp ({ERRORS.length})</h2>
+        <div className="space-y-2">{ERRORS.map(e => { const on = open === e.id; return <div key={e.id} id={e.id} className={"rounded-xl border scroll-mt-24 " + (on ? "border-hou/50 bg-card" : "border-line")}><button onClick={() => setOpen(on ? null : e.id)} className="w-full min-h-[48px] text-left px-4 py-2 flex justify-between items-center gap-2 font-medium"><span>{e.q}</span><Icon n={on ? "Minus" : "Plus"} className="text-mute shrink-0" /></button>{on && <p className="px-4 pb-4 text-[15px] text-fg2 leading-relaxed">{e.a}</p>}</div>; })}</div></section>
+    </div>
+  );
+}
+
+/* ---------- Thuật ngữ ---------- */
+export function Glossary() {
+  const [dq, setDq] = useState(""), [gq, setGq] = useState(() => { const f = sessionStorage.getItem("hub-term"); sessionStorage.removeItem("hub-term"); return f || ""; });
   const dres = DICTIONARY.filter(([a, b]) => !dq || norm(a + " " + b).includes(norm(dq)));
   const gres = GLOSSARY.filter(([a, b]) => !gq || norm(a + " " + b).includes(norm(gq)));
   return (
     <div className="space-y-8">
-      <PageHead eyebrow="Trợ giúp" title="Gỡ rối, tra thuật ngữ, chuyển đổi từ phần mềm khác" />
-      <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="LifeBuoy" className="w-5 h-5 text-hou" />Lỗi thường gặp</h2>
-        <div className="space-y-2">{ERRORS.map(e => { const on = open === e.id; return <div key={e.id} id={e.id} className={"rounded-xl border scroll-mt-24 " + (on ? "border-hou/50 bg-card" : "border-line")}><button onClick={() => setOpen(on ? null : e.id)} className="w-full min-h-[48px] text-left px-4 py-2 flex justify-between items-center gap-2 font-medium"><span>{e.q}</span><Icon n={on ? "Minus" : "Plus"} className="text-mute shrink-0" /></button>{on && <p className="px-4 pb-4 text-[15px] text-fg2 leading-relaxed">{e.a}</p>}</div>; })}</div></section>
+      <PageHead eyebrow="Thuật ngữ" title="Thuật ngữ Houdini và tên tương đương ở phần mềm khác" desc="Giải nghĩa từ hay gặp khi học Houdini, kèm bảng quy đổi tên công cụ từ Blender, Maya, Cinema 4D sang Houdini." />
       <div className="grid lg:grid-cols-2 gap-6">
-        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Từ điển chuyển đổi ({DICTIONARY.length})</h2>
-          <input value={dq} onChange={e => setDq(e.target.value)} placeholder="Gõ tên công cụ ở Blender/Maya/C4D…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
-          <Card className="divide-y divide-line max-h-[520px] overflow-y-auto thin">{dres.map(([a, b]) => <div key={a} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="flex-1 text-mute">{a}</span><Icon n="ArrowRight" className="w-3.5 h-3.5 text-hou" /><span className="flex-1 font-mono">{b}</span></div>)}</Card></section>
         <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Languages" className="w-5 h-5 text-hou" />Thuật ngữ ({GLOSSARY.length})</h2>
           <input value={gq} onChange={e => setGq(e.target.value)} placeholder="Tìm thuật ngữ…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
-          <Card className="divide-y divide-line max-h-[520px] overflow-y-auto thin">{gres.map(([a, b]) => <div key={a} className="px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-mute mt-0.5">{b}</div></div>)}</Card></section>
+          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{gres.map(([a, b]) => <div key={a} className="px-4 py-3"><div className="font-semibold text-sm">{a}</div><div className="text-sm text-mute mt-0.5">{b}</div></div>)}</Card></section>
+        <section><h2 className="font-bold text-lg flex items-center gap-2 mb-3"><Icon n="Repeat" className="w-5 h-5 text-hou" />Quy đổi từ phần mềm khác ({DICTIONARY.length})</h2>
+          <input value={dq} onChange={e => setDq(e.target.value)} placeholder="Gõ tên công cụ ở Blender/Maya/C4D…" className="w-full h-11 px-3 mb-3 rounded-xl bg-card border border-line outline-none focus:border-hou text-base" />
+          <Card className="divide-y divide-line max-h-[620px] overflow-y-auto thin">{dres.map(([a, b]) => <div key={a} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="flex-1 text-mute">{a}</span><Icon n="ArrowRight" className="w-3.5 h-3.5 text-hou" /><span className="flex-1 font-mono">{b}</span></div>)}</Card></section>
       </div>
     </div>
   );

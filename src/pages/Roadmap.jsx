@@ -13,7 +13,7 @@ export default function Roadmap() {
   const next = recommended(st.track, st.persona, st.done)[0];
   return (
     <div>
-      <PageHead eyebrow="Lộ trình học" title="Ba giai đoạn, từ tư duy procedural đến chuyên sâu" desc="Mỗi bài có mục tiêu, các bước làm, sandbox, bài tập và câu hỏi kiểm tra. Chọn lộ trình để chỉ hiện bài phù hợp hướng bạn muốn đi." />
+      <PageHead eyebrow="Lộ trình" title="Ba giai đoạn, từ tư duy procedural đến chuyên sâu" desc="Mỗi bài có mục tiêu, các bước làm, sandbox, bài tập và câu hỏi kiểm tra. Chọn lộ trình để chỉ hiện bài phù hợp hướng bạn muốn đi." />
       <div className="flex gap-2 overflow-x-auto thin pb-2 mb-2">{TRACKS.map(t => <Chip key={t.id} active={st.track === t.id} onClick={() => st.set({ track: t.id })}><span className="flex items-center gap-2"><Icon n={t.icon} />{t.label}</span></Chip>)}</div>
       <div className="text-sm text-mute mb-6 flex flex-wrap items-center gap-x-4 gap-y-1">
         <span>Đang hiện <b className="text-fg">{visible.length}</b> bài{!showAll && st.track !== "all" && <> của lộ trình <b className="text-fg">{track.label}</b></>}.</span>
