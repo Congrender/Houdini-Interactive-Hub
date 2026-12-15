@@ -1,6 +1,7 @@
 // Trang Kiến thức (danh sách chủ đề) và trang chi tiết một chủ đề.
 import { useEffect, useMemo, useState } from "react";
 import { Card, Icon, PageHead, Ext, NotTranslated } from "../components/ui.jsx";
+import DocDrawer from "../components/DocDrawer.jsx";
 import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
@@ -46,6 +47,7 @@ export function GuideDetail({ id }) {
           <a href={href.guides} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />{tr("Kiến thức", "Topics")} · {g.group}</a>
           <h1 className="text-[28px] sm:text-[38px] font-extrabold leading-[1.1] tracking-tight" style={{ textWrap: "balance" }}>{g.title}</h1>
           <p className="text-lg text-mute mt-3">{g.summary}</p>
+          <div className="xl:hidden mt-4 max-w-md"><DocDrawer docs={g.docs} /></div>
         </header>
         {!hasEn(guideById(id)) && <NotTranslated what="topic" />}
         <section>{g.intro.map((p, i) => <p key={i} className="text-[16px] leading-relaxed text-fg2 mb-3">{p}</p>)}</section>
@@ -60,6 +62,7 @@ export function GuideDetail({ id }) {
         <section className="text-sm border-t border-line pt-4"><span className="text-mute">{tr("Tài liệu gốc SideFX", "SideFX docs")}: </span>{g.docs.map((d, i) => <span key={d}>{i > 0 && " · "}<Ext href={docUrl(d)}>{(cat.pageTitle && cat.pageTitle[d]) || d}</Ext></span>)}</section>
       </article>
       <aside className="space-y-4"><div className="xl:sticky xl:top-24 space-y-4">
+        <div className="hidden xl:block"><DocDrawer docs={g.docs} /></div>
         {!!ls.length && <Card className="p-4"><div className="text-sm font-semibold mb-2 flex items-center gap-2"><Icon n="BookOpen" className="text-hou" />{tr("Học thực hành", "Hands-on lessons")}</div><div className="space-y-1.5">{ls.map(l => <a key={l.id} href={href.lesson(l.id)} className="flex items-center gap-2 text-sm rounded-lg px-2 py-1.5 hover:bg-ink"><Icon n={st.done[l.id] ? "CircleCheck" : "Circle"} className={"w-4 h-4 shrink-0 " + (st.done[l.id] ? "text-hou" : "text-mute")} /><span>{lx(l, "title")}</span></a>)}</div></Card>}
         {!!same.length && <Card className="p-4"><div className="text-sm font-semibold mb-2">{tr("Cùng nhóm", "Also in")} “{g.group}”</div><div className="space-y-1">{same.map(x => <a key={x.id} href={href.guide(x.id)} className="block text-sm text-mute hover:text-fg px-2 py-1 rounded-lg hover:bg-ink">{lx(x, "title")}</a>)}</div></Card>}
       </div></aside>
