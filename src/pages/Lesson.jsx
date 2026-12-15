@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Card, Icon, NewBadge, Tag, Ext, Chip, NotTranslated } from "../components/ui.jsx";
 import { SANDBOX } from "../components/Sandboxes.jsx";
+import DocDrawer from "../components/DocDrawer.jsx";
 import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
 import { href } from "../lib/router.js";
@@ -65,6 +66,7 @@ export default function Lesson({ id }) {
           <h1 className="text-[28px] sm:text-[36px] font-extrabold leading-[1.1] tracking-tight" style={{ textWrap: "balance" }}>{l.title} {l.isNew && <NewBadge />}</h1>
           <div className="flex flex-wrap items-center gap-2 mt-3"><Tag>{l.level}</Tag><Tag><Icon n="Clock" className="w-3 h-3 mr-1" />{l.time}</Tag>{TRACKS.filter(t => l.track.includes(t.id)).map(t => <Tag key={t.id}>{lx(t, "short")}</Tag>)}{!inTrack(l, st.track) && <span className="text-xs text-mute">· {tr("ngoài lộ trình bạn chọn", "outside your chosen path")}</span>}</div>
           <button onClick={() => st.toggleDone(l.id)} className={"mt-4 min-h-[44px] px-4 rounded-xl border text-sm font-medium flex items-center gap-2 " + (done ? "bg-hou border-hou text-white" : "border-line hover:border-hou")}><Icon n={done ? "CircleCheck" : "Circle"} />{done ? tr("Đã học xong", "Done") : tr("Đánh dấu đã học", "Mark as done")}</button>
+          <div className="xl:hidden mt-4 max-w-md"><DocDrawer docs={l.docs} /></div>
         </header>
         {!hasEn(lessonById(id)) && <NotTranslated what="lesson" />}
 
@@ -109,6 +111,7 @@ export default function Lesson({ id }) {
         </nav>
       </article>
       <aside className="hidden xl:block"><div className="sticky top-24 space-y-1 text-sm">
+        <DocDrawer docs={l.docs} className="mb-5" />
         <div className="text-xs font-semibold text-mute mb-2">{tr("Trong bài này", "In this lesson")}</div>
         {[["khai-niem", tr("Khái niệm", "Concept")], SB && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
       </div></aside>
