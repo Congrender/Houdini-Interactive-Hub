@@ -9,6 +9,7 @@ import { tr, lx, loc, hasEn, num } from "../lib/i18n.js";
 import P4_KEYS from "../content/phase4-keys.js";
 import P4B_KEYS from "../content/phase4b-keys.js";
 import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, nodeWhat, LESSONS, GUIDES, nodeSlug, nodeUrl, norm } from "../lib/content.js";
+import DocDrawer from "../components/DocDrawer.jsx";
 import { useDeep } from "../lib/deep.js";
 
 const MAP = [
@@ -147,6 +148,9 @@ export function NodeDetail({ slug }) {
   const tech = st.persona === "tech";
   const help = paramHelp(key, NODE_DEEP); const helpOf = p => help[(p[0] || "").trim().toLowerCase()] || help[(p[1] || "").toLowerCase()];
   const nHelp = r[7].filter(helpOf).length;
+  // Thẻ "Tra tài liệu gốc": trang node trên sidefx.com (tóm tắt Buddini tự viết + tên nhóm tham số) và các trang nguồn của bài/chủ đề có dùng node này.
+  const relDocs = [...new Set([...(refs ? refs.lessons.map(id => (lessonById(id) || {}).docs || []) : []), ...(refs ? refs.guides.map(id => (guideById(id) || {}).docs || []) : [])].flat())];
+  const docPrimary = { path: "nodes/" + key, title: r[2], summary: tr(nodeWhat(key), nodeWhat(key, true)) || (NODE_DEEP[key] && NODE_DEEP[key].overview && NODE_DEEP[key].overview[0]) || tr("Trang tham khảo đầy đủ của node này: tham số, input/output và ví dụ.", "The full reference page for this node: parameters, inputs/outputs and examples."), sections: [...new Set(r[7].map(p => p[2]).filter(Boolean))], sectionsLabel: tr("Nhóm tham số của node", "Parameter groups of this node") };
   const showTip = (e, text, pin) => { const b = e.currentTarget.getBoundingClientRect(); setTip(t => pin && t && t.text === text && t.pin ? null : { text, x: b.left, y: b.bottom, top: b.top, pin }); };
   return (
     <div className="grid xl:grid-cols-[minmax(0,1fr)_280px] gap-8">
@@ -159,6 +163,7 @@ export function NodeDetail({ slug }) {
             <button onClick={() => { try { navigator.clipboard.writeText(r[1].replace(/-[\d.]*$/, "")); setCopied(true); setTimeout(() => setCopied(false), 1200); } catch (e) {} }} className="min-h-[40px] px-3 rounded-xl border border-line text-sm flex items-center gap-1.5 hover:border-hou"><Icon n={copied ? "Check" : "Copy"} />{copied ? tr("Đã chép", "Copied") : tr("Chép tên để gõ trong Tab menu", "Copy the name for the Tab menu")}</button>
             <a href={nodeUrl(key)} target="_blank" rel="noopener" className="min-h-[40px] px-3 rounded-xl border border-hou/50 text-hou text-sm flex items-center gap-1.5">{tr("Tài liệu gốc SideFX", "SideFX docs")}<Icon n="ExternalLink" className="w-3.5 h-3.5" /></a>
           </div>
+          <div className="xl:hidden mt-4 max-w-md"><DocDrawer primary={docPrimary} docs={relDocs} /></div>
         </header>
         {(d || vi) && !(hasEn(NODE_DOCS[key]) && NODE_DOCS[key].en.when) && <NotTranslated what="node explanation" />}
         {d ? (
@@ -191,6 +196,7 @@ export function NodeDetail({ slug }) {
         </section>
       </article>
       <aside><div className="xl:sticky xl:top-24 space-y-4">
+        <div className="hidden xl:block"><DocDrawer primary={docPrimary} docs={relDocs} /></div>
         {refs && <Card className="p-4"><div className="text-sm font-semibold mb-2">{tr("Xuất hiện trong", "Used in")}</div><div className="space-y-1">{refs.lessons.map(id => { const l = lessonById(id); return <a key={id} href={href.lesson(id)} className="flex items-center gap-2 text-sm px-2 py-1.5 rounded-lg hover:bg-ink"><Icon n="BookOpen" className="w-4 h-4 text-hou shrink-0" />{lx(l, "title")}</a>; })}{refs.guides.map(id => { const g = guideById(id); return <a key={id} href={href.guide(id)} className="flex items-center gap-2 text-sm px-2 py-1.5 rounded-lg hover:bg-ink"><Icon n="GraduationCap" className="w-4 h-4 text-hou shrink-0" />{lx(g, "title")}</a>; })}</div></Card>}
         {r[3] && <Card className="p-4"><div className="text-sm font-semibold mb-2">Tag</div><div className="flex flex-wrap gap-1.5">{r[3].split(",").map(t => t.trim()).filter(Boolean).map(t => <Tag key={t}>#{t}</Tag>)}</div></Card>}
       </div></aside>
