@@ -31,7 +31,7 @@ export default [
     shortcuts: ["Tab", "A", "Y", "Enter"], docs: ["copy/copytopoints", "copy/packed_and_soups", "copy/index"], nodes: ["sop/scatter", "sop/scatteralign", "sop/attribrandomize", "sop/attribfrompieces", "sop/copytopoints", "sop/attribcreate", "sop/fuse", "sop/pack"],
   },
   {
-    id: "vong-lap", phase: 2, track: ["model", "tech"], level: "Trung bình", time: "35 phút", guide: "vong-lap",
+    id: "vong-lap", sandbox: "loop", phase: 2, track: ["model", "tech"], level: "Trung bình", time: "35 phút", guide: "vong-lap",
     title: "Vòng lặp For-Each & Compiled Block",
     goals: ["Xử lý từng mảnh bằng For-Each", "Lặp N lần có phản hồi", "Tăng tốc bằng Compiled Block"],
     concept: [
@@ -60,7 +60,7 @@ export default [
     shortcuts: ["Tab", "Enter"], docs: ["model/looping", "model/compile", "model/verbs"], nodes: ["sop/block_begin", "sop/block_end", "sop/compile_begin", "sop/voronoifracture", "sop/connectivity", "sop/polybevel", "sop/subdivide", "sop/peak"],
   },
   {
-    id: "dia-hinh", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "dia-hinh",
+    id: "dia-hinh", sandbox: "terrain", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "dia-hinh",
     title: "Địa hình với Heightfield (SOP & Copernicus)",
     goals: ["Tạo địa hình từ heightfield", "Xói mòn và tạo mask", "Rải cây đá theo mask"],
     concept: [
@@ -90,7 +90,7 @@ export default [
     shortcuts: ["Space", "W"], docs: ["heightfields/index", "model/terrain_workflow", "heightfields_cop/index"], nodes: ["sop/heightfield", "sop/heightfield_noise", "sop/heightfield_erode", "sop/heightfield_scatter", "cop/heightfield_erode", "cop/heightfield_strata", "sop/heightfield_maskbyfeature", "sop/neuralterraingenerate", "sop/heightfield_output", "sop/heightfield_blur", "sop/copytopoints"],
   },
   {
-    id: "copernicus", phase: 2, track: ["model", "render"], level: "Trung bình", time: "45 phút", sandbox: "cop", guide: "copernicus", isNew: true,
+    id: "copernicus", sandbox: "cop", phase: 2, track: ["model", "render"], level: "Trung bình", time: "45 phút", guide: "copernicus", isNew: true,
     title: "Texture procedural với Copernicus",
     goals: ["Hiểu layer, cable và cờ hiển thị trong COP", "Tạo texture gỉ sét liền mạch", "Bake và đưa texture vào vật liệu"],
     concept: [
@@ -180,7 +180,7 @@ export default [
     shortcuts: ["Space", "W", "Enter"], docs: ["pyro/intro", "pyro/lookdev", "pyro/sparsity", "pyro/copintro", "pyro/shading"], nodes: ["sop/pyrosource", "sop/volumerasterizeattributes", "sop/pyrosolver", "sop/filecache", "sop/volumewrangle", "dop/smokesolver", "sop/flipsolver", "dop/popsolver", "sop/scatter"],
   },
   {
-    id: "vellum", phase: 2, track: ["fx", "char"], level: "Trung bình", time: "45 phút", sandbox: "vellum", guide: "vellum", isNew: true,
+    id: "vellum", sandbox: "vellum", phase: 2, track: ["fx", "char"], level: "Trung bình", time: "45 phút", guide: "vellum", isNew: true,
     title: "Vải & tóc với Vellum",
     goals: ["Thiết lập vải và tóc bằng Vellum Configure", "Ghim và va chạm", "Hiểu thay đổi Vellum ở H22"],
     concept: [
@@ -210,7 +210,7 @@ export default [
     shortcuts: ["Space", "W", "Enter"], docs: ["vellum/index", "vellum/clothsimulation", "vellum/dynamicconstraints", "vellum/breaking_tearing"], nodes: ["sop/vellumconstraints", "sop/vellumsolver", "sop/vellumdrape", "sop/vellumpostprocess", "dop/popwind", "sop/remesh"],
   },
   {
-    id: "flip", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "chat-long",
+    id: "flip", sandbox: "flip", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "chat-long",
     title: "Chất lỏng FLIP",
     goals: ["Tạo nguồn và vùng mô phỏng", "Mô phỏng FLIP trong SOP", "Dựng bề mặt và cache"],
     concept: [
@@ -239,7 +239,7 @@ export default [
     shortcuts: ["Space", "W"], docs: ["fluid/index", "fluid/flipviscosity", "ocean/index", "dyno/cache"], nodes: ["sop/flipsource", "sop/flipsolver", "sop/particlefluidsurface", "sop/vdbfrompolygons", "sop/vdbfromparticlefluid", "sop/remesh"],
   },
   {
-    id: "hat-pop", phase: 2, track: ["fx"], level: "Trung bình", time: "35 phút", guide: "hat",
+    id: "hat-pop", sandbox: "pop", phase: 2, track: ["fx"], level: "Trung bình", time: "35 phút", guide: "hat",
     title: "Hệ hạt (POP)",
     goals: ["Phát hạt từ hình học", "Thêm lực và va chạm", "Copy hình lên hạt để render"],
     concept: [

@@ -1,7 +1,7 @@
 // Giai đoạn 3 — Chuyên sâu.
 export default [
   {
-    id: "vex", phase: 3, track: ["tech", "model", "fx"], level: "Nâng cao", time: "45 phút", sandbox: "vex", guide: "vex",
+    id: "vex", sandbox: "vex", phase: 3, track: ["tech", "model", "fx"], level: "Nâng cao", time: "45 phút", guide: "vex",
     title: "VEX trong Attribute Wrangle",
     goals: ["Đọc/ghi thuộc tính bằng VEX", "Tạo thanh trượt bằng chf/chramp", "Đọc dữ liệu từ input khác và điểm lân cận"],
     concept: [
@@ -30,7 +30,7 @@ export default [
     shortcuts: ["Tab", "P", "Enter"], docs: ["vex/index", "vex/snippets", "vex/lang"], nodes: ["sop/attribwrangle", "sop/attribvop", "sop/groupexpression"],
   },
   {
-    id: "python", phase: 3, track: ["tech"], level: "Nâng cao", time: "40 phút", guide: "python",
+    id: "python", sandbox: "python", phase: 3, track: ["tech"], level: "Nâng cao", time: "40 phút", guide: "python",
     title: "Python (HOM) để tự động hóa",
     goals: ["Dùng module hou trong Python Shell", "Tạo và nối node bằng script", "Viết shelf tool"],
     concept: [
@@ -59,7 +59,7 @@ export default [
     shortcuts: ["Alt + 1…9"], docs: ["hom/index", "hom/hou/index"], nodes: ["sop/python"],
   },
   {
-    id: "hda", phase: 3, track: ["tech", "model"], level: "Nâng cao", time: "45 phút", guide: "hda",
+    id: "hda", sandbox: "hda", phase: 3, track: ["tech", "model"], level: "Nâng cao", time: "45 phút", guide: "hda",
     title: "Digital Assets (HDA): đóng gói công cụ",
     goals: ["Biến subnet thành HDA", "Thiết kế giao diện tham số", "Quản lý phiên bản"],
     concept: [
@@ -88,7 +88,7 @@ export default [
     shortcuts: ["Tab", "P"], docs: ["assets/intro", "assets/create", "assets/asset_ui", "assets/namespaces"], nodes: ["sop/subnet", "sop/output", "sop/attribrandomize", "sop/scatter"],
   },
   {
-    id: "tops", phase: 3, track: ["tech", "fx"], level: "Nâng cao", time: "40 phút", guide: "tops",
+    id: "tops", sandbox: "tops", phase: 3, track: ["tech", "fx"], level: "Nâng cao", time: "40 phút", guide: "tops",
     title: "TOPs/PDG: chạy hàng loạt song song",
     goals: ["Hiểu work item", "Tạo biến thể bằng Wedge", "Cache/render song song bằng ROP Fetch"],
     concept: [
@@ -117,7 +117,7 @@ export default [
     shortcuts: ["Tab"], docs: ["tops/intro", "tops/index"], nodes: ["top/wedge", "top/ropfetch", "top/filepattern", "top/waitforall", "top/localscheduler", "top/pythonscript", "sop/topnetmgr", "sop/filecache", "sop/scatter", "out/opengl"],
   },
   {
-    id: "mpm", phase: 3, track: ["fx"], level: "Nâng cao", time: "45 phút", guide: "mpm",
+    id: "mpm", sandbox: "mpm", phase: 3, track: ["fx"], level: "Nâng cao", time: "45 phút", guide: "mpm",
     title: "MPM: tuyết, bùn, cát, kim loại xé rách",
     goals: ["Biết khi nào chọn MPM thay vì FLIP/Vellum/RBD", "Dùng preset MPM Configure", "Dựng bề mặt kết quả"],
     concept: [
@@ -175,7 +175,7 @@ export default [
     shortcuts: ["Enter", "Space"], docs: ["solaris/usd", "solaris/karma_xpu", "solaris/component_builder", "solaris/index"], nodes: ["lop/reference", "lop/sublayer", "lop/setvariant", "lop/copytopoints", "lop/scatterinstances", "lop/karmarendersettings", "lop/paintinstances", "lop/pointinstancer", "sop/scatter"],
   },
   {
-    id: "apex", phase: 3, track: ["char"], level: "Nâng cao", time: "60 phút", sandbox: "apex", guide: "nhan-vat", isNew: true,
+    id: "apex", sandbox: "apex", phase: 3, track: ["char"], level: "Nâng cao", time: "60 phút", guide: "nhan-vat", isNew: true,
     title: "Rig & animate nhân vật với APEX",
     goals: ["Hiểu skeleton, rig, character trong APEX", "Dựng rig bằng AutoRig Builder", "Animate trong animate state với công cụ mới H22"],
     concept: [
@@ -205,7 +205,7 @@ export default [
     shortcuts: ["Enter", "O", "K"], docs: ["character/kinefx/overview", "character/kinefx/autorigbuilder", "character/kinefx/animatestate", "character/kinefx/animatestatesecondarymotion", "character/kinefx/apexupdates_H22"], nodes: ["sop/apex--autorigbuilder", "sop/apex--packcharacter", "sop/apex--sceneaddcharacter", "sop/apex--sceneanimate", "sop/kinefx--rigpose", "sop/kinefx--rigattribwrangle", "sop/kinefx--biped_retarget", "sop/surfacedeform", "lop/apexanimate", "sop/kinefx--motionmixer", "sop/kinefx--biped_setup", "sop/bonedeform", "sop/kinefx--rigdoctor"],
   },
   {
-    id: "dam-dong", phase: 3, track: ["char", "fx"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
+    id: "dam-dong", sandbox: "crowd", phase: 3, track: ["char", "fx"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
     title: "Đám đông (Crowds)",
     goals: ["Tạo agent từ nhân vật có animation", "Rải đám đông và gán trạng thái", "Thêm tương tác và ragdoll"],
     concept: [
@@ -234,7 +234,7 @@ export default [
     shortcuts: ["Space"], docs: ["crowds/index"], nodes: ["sop/agent", "sop/crowdsource", "sop/agentterrainadaptation", "sop/agentlookat", "dop/crowdsolver", "sop/agentlayer", "sop/agentproxy", "sop/agentedit"],
   },
   {
-    id: "toc-long", phase: 3, track: ["char"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
+    id: "toc-long", sandbox: "groom", phase: 3, track: ["char"], level: "Nâng cao", time: "45 phút", guide: "nhan-vat",
     title: "Tóc & lông (Groom)",
     goals: ["Vẽ và chải guide curves", "Mọc tóc từ guide", "Cho tóc bám da chuyển động"],
     concept: [
@@ -263,7 +263,7 @@ export default [
     shortcuts: ["Enter"], docs: ["fur/index"], nodes: ["sop/guidegroom", "sop/hairgen", "sop/guidedeform", "sop/attribpaint", "sop/copytopoints", "sop/apex--addgroom", "sop/guideprocess", "sop/shotsculpt", "sop/sweep"],
   },
   {
-    id: "cache-io", phase: 3, track: ["fx", "tech", "model"], level: "Nâng cao", time: "30 phút", guide: "cache-io",
+    id: "cache-io", sandbox: "cache", phase: 3, track: ["fx", "tech", "model"], level: "Nâng cao", time: "30 phút", guide: "cache-io",
     title: "Cache, nhập/xuất & tối ưu cảnh",
     goals: ["Cache có phiên bản bằng File Cache", "Trao đổi qua Alembic/FBX/USD", "Giữ cảnh nhẹ"],
     concept: [
