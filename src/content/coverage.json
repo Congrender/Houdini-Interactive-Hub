@@ -1,0 +1,17 @@
+{
+  "interactivePlanned": ["keyframe", "vat-lieu", "nhom", "rbd"],
+  "testFirst": {
+    "giao-dien": { "vi": "Bài đầu tiên ai cũng làm, sai một chỗ là mắc ngay", "en": "Everyone starts here, and one wrong step stops them" },
+    "mang-node": { "vi": "Thao tác dùng trong mọi bài sau", "en": "These actions are used in every later lesson" },
+    "keyframe": { "vi": "Có phần tương tác mới, cần so với Houdini thật", "en": "Has a new interactive part to compare with the real Houdini" },
+    "copernicus": { "vi": "Nhiều node mới của bản 22", "en": "Many nodes are new in 22" },
+    "apex": { "vi": "Hệ rig mới, thay đổi nhanh giữa các bản", "en": "A new rigging system that changes quickly between versions" }
+  },
+  "skip": {
+    "vex": { "vi": "Bảng tra từng hàm VEX. Bài VEX dạy cách viết, còn từng hàm thì mở tài liệu gốc.", "en": "One page per VEX function. The VEX lesson teaches how to write it; look functions up in the original docs." },
+    "hom": { "vi": "Bảng tra từng lớp và hàm Python.", "en": "One page per Python class and function." },
+    "hapi": { "vi": "API cho người viết plugin bằng C.", "en": "An API for people who write plugins in C." },
+    "expressions": { "vi": "Bảng tra từng hàm biểu thức HScript.", "en": "One page per HScript expression function." },
+    "commands": { "vi": "Bảng tra từng lệnh HScript.", "en": "One page per HScript command." }
+  }
+}

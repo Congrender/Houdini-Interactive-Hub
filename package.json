@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Buddini — Học nhanh, hiểu sâu Houdini. Ứng dụng tự học Houdini 22.0 bằng tiếng Việt.",
   "scripts": {
+    "coverage": "node tools/build-coverage.mjs",
+    "predev": "npm run coverage",
     "dev": "vite",
+    "prebuild": "npm run coverage",
     "build": "vite build",
     "preview": "vite preview"
   },

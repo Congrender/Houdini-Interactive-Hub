@@ -6,7 +6,8 @@ import { useStore } from "../lib/store.jsx";
 import { LESSONS, PERSONAS, TRACKS, lessonsFor } from "../lib/content.js";
 import { usePWA } from "../lib/pwa.js";
 import { useTheme } from "../lib/theme.js";
-import { HUB_MAIN, HUB_SUPPORT } from "../lib/hub.js";
+import { HUB_MAIN, HUB_PROJECT, HUB_SUPPORT } from "../lib/hub.js";
+import { FeedbackDialog, FeedbackFooterButton, FeedbackIconButton } from "../../hub/Feedback.tsx";
 import { tr, lx, getLang } from "../lib/i18n.js";
 
 export { NAV } from "../lib/hub.js";
@@ -48,8 +49,10 @@ function Sidebar({ route, onNav, collapsed }) {
       </a>
       <nav aria-label={tr("Menu chính", "Main menu")} className={"flex-1 overflow-y-auto thin " + (collapsed ? "p-2" : "p-3")}>
         <ul className="space-y-0.5">{HUB_MAIN.map(item)}</ul>
-        {collapsed ? <hr className="mx-2 my-3 border-line" /> : <p className="px-3 mt-5 mb-1 text-[11px] font-semibold uppercase tracking-wide text-mute">{tr("Hỗ trợ", "Support")}</p>}
-        <ul className="space-y-0.5">{HUB_SUPPORT.map(item)}</ul>
+        {[[tr("Dự án", "Project"), HUB_PROJECT], [tr("Hỗ trợ", "Support"), HUB_SUPPORT]].map(([title, items]) => <div key={title}>
+          {collapsed ? <hr className="mx-2 my-3 border-line" /> : <p className="px-3 mt-5 mb-1 text-[11px] font-semibold uppercase tracking-wide text-mute">{title}</p>}
+          <ul className="space-y-0.5">{items.map(item)}</ul>
+        </div>)}
       </nav>
       <div className={"border-t border-line space-y-2 " + (collapsed ? "p-2" : "p-3")}>
         {!collapsed && <InstallCard />}
@@ -80,17 +83,19 @@ export default function Layout({ route, children, onSearch, onShortcuts }) {
           <div className="max-w-[1180px] mx-auto px-4 h-16 flex items-center gap-3">
             <button className="lg:hidden w-11 h-11 -ml-2 grid place-items-center rounded-xl hover:bg-card" onClick={() => setOpen(true)} aria-label={tr("Mở menu", "Open menu")}><Icon n="Menu" className="w-5 h-5" /></button>
             <button onClick={onSearch} className="flex-1 max-w-xl h-11 px-4 rounded-xl bg-card border border-line flex items-center gap-3 text-mute hover:border-line2 text-sm"><Icon n="Search" /><span className="flex-1 text-left truncate">{tr("Tìm bài học, node, chủ đề, phím tắt…", "Search lessons, nodes, topics, shortcuts…")}</span><kbd className="hidden sm:inline">Ctrl K</kbd></button>
+            <FeedbackIconButton />
             <button onClick={() => st.set({ lang: en ? "vi" : "en" })} className="h-11 px-3 rounded-xl bg-card border border-line grid place-items-center hover:border-hou shrink-0 text-sm font-semibold" title={en ? "Chuyển sang tiếng Việt" : "Switch to English"} aria-label={en ? "Chuyển sang tiếng Việt" : "Switch to English"} lang={en ? "vi" : "en"}>{en ? "VI" : "EN"}</button>
             <button onClick={th.toggle} className="h-11 w-11 rounded-xl bg-card border border-line grid place-items-center hover:border-hou shrink-0" title={th.theme === "dark" ? tr("Chuyển sang giao diện sáng", "Switch to light theme") : tr("Chuyển sang giao diện tối", "Switch to dark theme")} aria-label={tr("Đổi giao diện sáng/tối", "Toggle light/dark theme")}><Icon n={th.theme === "dark" ? "Sun" : "Moon"} className="w-5 h-5 text-hou" /></button>
             <button onClick={onShortcuts} className="h-11 px-3 rounded-xl bg-card border border-line flex items-center gap-2 text-sm hover:border-hou shrink-0" title={tr("Tra phím tắt nhanh", "Quick shortcut lookup")} aria-label={tr("Phím tắt", "Shortcuts")}><Icon n="Keyboard" className="w-5 h-5 text-hou" /></button>
           </div>
         </header>
-        <main className="max-w-[1180px] mx-auto px-4 py-8 fade-in" key={route.page + (route.id || route.slug || "")}>{children}</main>
+        <main id="main" className="max-w-[1180px] mx-auto px-4 py-8 fade-in" key={route.page + (route.id || route.slug || "")}>{children}<div className="mt-14"><FeedbackFooterButton /></div></main>
         <footer className="max-w-[1180px] mx-auto px-4 pb-10 pt-6 border-t border-line text-xs text-mute space-y-1">
           <p>{tr("Nội dung bài học, trang kiến thức và giải thích node do Buddini biên soạn bằng tiếng Việt. Danh mục node, tham số và mục lục trang được trích từ tài liệu Houdini 22.0.459; nội dung đầy đủ thuộc bản quyền SideFX và mở tại trang gốc.", "Lessons, topic pages and node explanations are written by Buddini. Node, parameter and page lists are taken from the Houdini 22.0.459 documentation; the full documentation is copyright SideFX and opens on the original site.")}</p>
           <p>{tr("Tiến độ học được lưu trên trình duyệt này. Buddini là dự án độc lập, không liên kết với SideFX; Houdini là thương hiệu của Side Effects Software Inc.", "Your progress is saved in this browser. Buddini is an independent project, not affiliated with SideFX; Houdini is a trademark of Side Effects Software Inc.")}</p>
         </footer>
       </div>
+      <FeedbackDialog />
     </div>
   );
 }

@@ -1,7 +1,10 @@
-import { useEffect, useState, Fragment } from "react";
+import { useEffect, useState } from "react";
 import Layout from "./components/Layout.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import Onboarding from "./components/Onboarding.jsx";
+import HubFrame from "./components/HubFrame.jsx";
+import Coverage from "./pages/Coverage.jsx";
+import { FeedbackPage } from "../hub/Feedback.tsx";
 import Overview from "./pages/Overview.jsx";
 import Roadmap from "./pages/Roadmap.jsx";
 import Lesson from "./pages/Lesson.jsx";
@@ -13,7 +16,10 @@ import { useRoute, href } from "./lib/router.js";
 import { LESSONS, GUIDES } from "./lib/content.js";
 import { setLang, tr, lx } from "./lib/i18n.js";
 
-const TITLES = () => ({ overview: tr("Tổng quan", "Overview"), roadmap: tr("Lộ trình", "Learning path"), guides: tr("Kiến thức", "Topics"), nodes: tr("Node", "Nodes"), shortcuts: tr("Phím tắt", "Shortcuts"), news: tr("Mới trong 22", "New in 22"), help: tr("Gỡ rối", "Fix it"), glossary: tr("Thuật ngữ", "Glossary"), library: tr("Tài liệu gốc", "Docs"), settings: tr("Cài đặt", "Settings") });
+const TITLES = () => ({ coverage: tr("Độ phủ", "Coverage"), feedback: tr("Góp ý", "Feedback"), overview: tr("Tổng quan", "Overview"), roadmap: tr("Lộ trình", "Learning path"), guides: tr("Kiến thức", "Topics"), nodes: tr("Node", "Nodes"), shortcuts: tr("Phím tắt", "Shortcuts"), news: tr("Mới trong 22", "New in 22"), help: tr("Gỡ rối", "Fix it"), glossary: tr("Thuật ngữ", "Glossary"), library: tr("Tài liệu gốc", "Docs"), settings: tr("Cài đặt", "Settings") });
+
+// Địa chỉ trang đang xem, ghi vào góp ý.
+const pathOf = r => r.page === "lesson" ? href.lesson(r.id) : r.page === "guide" ? href.guide(r.id) : r.page === "node" ? href.node(r.slug) : href[r.page] || href.overview;
 
 function Shell() {
   const route = useRoute(); const st = useStore(); const lang = st.lang || "vi"; setLang(lang);
@@ -37,15 +43,17 @@ function Shell() {
     case "help": page = <Help />; break;
     case "glossary": page = <Glossary />; break;
     case "library": page = <Library />; break;
+    case "coverage": page = <Coverage />; break;
+    case "feedback": page = <FeedbackPage />; break;
     case "settings": page = <Settings onOnboard={() => setOnboard(true)} />; break;
     default: page = <Overview />;
   }
   return (
-    <Fragment key={lang}>
+    <HubFrame key={lang} lang={lang} path={pathOf(route)}>
       <Layout route={route} onSearch={() => setSearch(true)} onShortcuts={() => { location.hash = href.shortcuts; }}>{page}</Layout>
       <CommandPalette open={search} onClose={() => setSearch(false)} onShortcut={openShortcut} />
       {onboard && <Onboarding onClose={() => setOnboard(false)} />}
-    </Fragment>
+    </HubFrame>
   );
 }
 

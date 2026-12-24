@@ -11,6 +11,26 @@
   --color-sunk: #18181B;
   --color-side: #141417;
   --color-line2: #46464F;
+  /* Bộ dùng chung hub/ */
+  --color-hub-bg: var(--color-ink);
+  --color-hub-card: var(--color-card);
+  --color-hub-sunken: var(--color-sunk);
+  --color-hub-line: var(--color-line);
+  --color-hub-line2: var(--color-line2);
+  --color-hub-fg: var(--color-fg);
+  --color-hub-muted: var(--color-mute);
+  --color-hub-accent: #FF4E1B;
+  --color-hub-on-accent: #161618;
+  --color-hub-accent-soft: #2C1811;
+  --color-hub-accent-ink: #FF7A52;
+  --color-hub-link: #7FB9EC;
+  --color-hub-ok: #3DD68C;
+  --color-hub-ok-soft: #16301F;
+  --color-hub-warn-soft: #33290E;
+  --color-hub-info-soft: #16212D;
+  --color-hub-danger: #F07A72;
+  --radius-hub: 12px;
+  --radius-hub-lg: 16px;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -28,6 +48,16 @@
   --color-fg2: #3A3A42;
   --color-sunk: #EDEBE5;
   --color-side: #FAF9F6;
+  --color-hub-accent: #C93A0C;
+  --color-hub-on-accent: #FFFFFF;
+  --color-hub-accent-soft: #FCE9E2;
+  --color-hub-accent-ink: #B23409;
+  --color-hub-link: #2F62A6;
+  --color-hub-ok: #1F7A45;
+  --color-hub-ok-soft: #E0F2E6;
+  --color-hub-warn-soft: #FBF1D3;
+  --color-hub-info-soft: #E5EDF8;
+  --color-hub-danger: #C62828;
 }
 /* Vùng luôn tối (viewport, sơ đồ node, bàn phím ảo) — giống khung nhìn 3D trong Houdini */
 .force-dark {

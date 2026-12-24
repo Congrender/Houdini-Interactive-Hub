@@ -180,7 +180,7 @@ export default [
     shortcuts: ["P", "↑ / ↓"], docs: ["network/parms", "network/expressions", "network/copying", "network/spare", "network/multiparms", "basics/ladder"], nodes: ["sop/xform", "sop/null"],
   },
   {
-    id: "keyframe", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "hoat-hinh",
+    id: "keyframe", sandbox: "curve", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "hoat-hinh",
     title: "Keyframe, playbar & đường cong animation",
     goals: ["Đặt và sửa keyframe", "Dùng playbar", "Chỉnh đường cong trong Animation Editor"],
     concept: [

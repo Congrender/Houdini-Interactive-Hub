@@ -41,6 +41,7 @@ src/
   components/ Layout, CommandPalette, Onboarding, Sandboxes, ui
   pages/     Overview, Roadmap, Lesson, Guides, Nodes, Other
 public/data/ nodes.json, pages.json — danh mục trích từ tài liệu Houdini 22.0.459
+hub/         bộ dùng chung cho mọi app Hub, bản gốc ở repo tabtab (xem hub/README.md)
 tools/       build-local.mjs — build không cần Vite (dùng nội bộ)
 ```
 

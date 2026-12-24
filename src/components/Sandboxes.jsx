@@ -1,5 +1,5 @@
 // Sandbox tương tác trong bài học + hình minh họa node. Tự viết, giả lập trực quan (không phải Houdini thật).
-import { useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { Chip, Icon, NewBadge } from "./ui.jsx";
 import { tr, num } from "../lib/i18n.js";
 
@@ -128,6 +128,8 @@ function SandboxApex() {
       <Slider label={tr("Control khuỷu (FK)", "Elbow control (FK)")} value={a2} show={a2 + "°"} min="0" max="140" onChange={e => setA2(+e.target.value)} />
       <label className="flex items-center gap-2 text-sm text-mute cursor-pointer"><input type="checkbox" checked={sec} onChange={e => setSec(e.target.checked)} className="accent-[#FF4E1B] w-4 h-4" />Secondary motion (lag + overshoot) <NewBadge /></label></div></Two>;
 }
+// Phần tương tác theo chuẩn Hub (hub/): tự có khung, dòng ghi mô phỏng và góp ý, tải khi cần.
+export const HUB_SANDBOX = { curve: lazy(() => import("./CurveDemo.jsx")) };
 export const SANDBOX = { points: SandboxPoints, copy: SandboxCopy, attrib: SandboxAttrib, pyro: SandboxPyro, vex: SandboxVex, light: SandboxLight, chain: SandboxChain, panes: SandboxPanes, vellum: SandboxVellum, cop: SandboxCop, apex: SandboxApex };
 
 export function NodeDemo({ kind, color }) {
