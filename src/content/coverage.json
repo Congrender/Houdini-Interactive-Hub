@@ -1,5 +1,5 @@
 {
-  "interactivePlanned": ["keyframe", "vat-lieu", "nhom", "rbd"],
+  "interactivePlanned": [],
   "testFirst": {
     "giao-dien": { "vi": "Bài đầu tiên ai cũng làm, sai một chỗ là mắc ngay", "en": "Everyone starts here, and one wrong step stops them" },
     "mang-node": { "vi": "Thao tác dùng trong mọi bài sau", "en": "These actions are used in every later lesson" },

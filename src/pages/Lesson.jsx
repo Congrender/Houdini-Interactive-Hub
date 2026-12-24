@@ -116,7 +116,7 @@ export default function Lesson({ id }) {
       <aside className="hidden xl:block"><div className="sticky top-24 space-y-1 text-sm">
         <DocDrawer docs={l.docs} className="mb-5" />
         <div className="text-xs font-semibold text-mute mb-2">{tr("Trong bài này", "In this lesson")}</div>
-        {[["khai-niem", tr("Khái niệm", "Concept")], SB && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
+        {[["khai-niem", tr("Khái niệm", "Concept")], (SB || HubSB) && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
       </div></aside>
     </div>
   );
