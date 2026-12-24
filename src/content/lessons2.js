@@ -1,7 +1,7 @@
 // Giai đoạn 2 — Thực hành Mini Project.
 export default [
   {
-    id: "thanh-pho-copy", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", sandbox: "copy", guide: "copy-instancing",
+    id: "thanh-pho-copy", sandbox: "city", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "copy-instancing",
     title: "Mini project: Thành phố procedural với Copy to Points",
     goals: ["Rải điểm và gán thuộc tính điều khiển bản sao", "Copy nhiều mẫu nhà khác nhau", "Giữ cảnh nhẹ bằng packed instance"],
     concept: [
@@ -120,7 +120,7 @@ export default [
     shortcuts: ["Tab", "P"], docs: ["copernicus/intro", "copernicus/working_with_cops", "copernicus/adjacency", "copernicus/substance_designer"], nodes: ["cop/file", "cop/blend", "cop/fractalnoise", "cop/bakegeometrytextures", "cop/rop_image", "lop/texturemateriallibrary", "cop/geotoadjacency", "lop/materiallibrary", "cop/grunge_drips", "cop/grunge_rust", "cop/average", "cop/sdfshape"],
   },
   {
-    id: "rbd", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "rbd",
+    id: "rbd", sandbox: "rbd", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "rbd",
     title: "Phá hủy vật rắn (RBD)",
     goals: ["Làm vỡ vật theo chất liệu", "Giữ mảnh dính bằng ràng buộc", "Mô phỏng và cache trong SOP"],
     concept: [
@@ -150,7 +150,7 @@ export default [
     shortcuts: ["Space", "W"], docs: ["destruction/index", "dyno/rbd", "dyno/fracturing", "dyno/constraints"], nodes: ["sop/rbdmaterialfracture", "sop/rbdexplodedview", "sop/rbdconstraintproperties", "sop/rbdbulletsolver", "sop/filecache", "sop/booleanfracture", "sop/voronoifracture", "sop/explodedview", "sop/rbdconfigure"],
   },
   {
-    id: "pyro", phase: 2, track: ["fx"], level: "Trung bình", time: "45 phút", sandbox: "pyro", guide: "pyro",
+    id: "pyro", sandbox: "pyro", phase: 2, track: ["fx"], level: "Trung bình", time: "45 phút", guide: "pyro",
     title: "Lửa & khói đầu tiên với Pyro",
     goals: ["Tạo nguồn nhiên liệu/nhiệt", "Mô phỏng khói lửa trong SOP", "Chỉnh độ phân giải và look"],
     concept: [
@@ -268,7 +268,7 @@ export default [
     shortcuts: ["Space", "Tab"], docs: ["dopparticles/index", "dyno/forces"], nodes: ["dop/popsource", "dop/popsolver", "dop/gravity", "sop/copytopoints", "dop/popcollisiondetect", "dop/groundplane", "dop/popattract", "dop/popwrangle", "sop/dopimport", "dop/popforce", "dop/popdrag", "dop/popkill", "dop/popwind", "sop/scatter"],
   },
   {
-    id: "solaris-karma", phase: 2, track: ["render"], level: "Trung bình", time: "45 phút", sandbox: "light", guide: "solaris",
+    id: "solaris-karma", sandbox: "solaris", phase: 2, track: ["render"], level: "Trung bình", time: "45 phút", guide: "solaris",
     title: "Dựng cảnh & render đầu tiên với Solaris/Karma",
     goals: ["Đưa mô hình vào USD stage", "Thêm đèn, camera, vật liệu", "Render bằng Karma"],
     concept: [
@@ -298,7 +298,7 @@ export default [
     shortcuts: ["Space", "G", "Enter"], docs: ["solaris/jumpstart", "solaris/index", "solaris/karma"], nodes: ["lop/sopimport", "lop/materiallibrary", "lop/domelight", "lop/camera", "lop/karmarendersettings", "lop/usdrender_rop", "lop/assignmaterial", "sop/object_merge", "lop/liverender", "lop/renderpass", "lop/sopcreate"],
   },
   {
-    id: "vat-lieu", phase: 2, track: ["render"], level: "Trung bình", time: "40 phút", guide: "vat-lieu",
+    id: "vat-lieu", sandbox: "materialx", phase: 2, track: ["render"], level: "Trung bình", time: "40 phút", guide: "vat-lieu",
     title: "Vật liệu MaterialX cho Karma",
     goals: ["Dùng MtlX Standard Surface", "Gán texture và gán vật liệu theo prim", "Biết các node mới ở H22"],
     concept: [

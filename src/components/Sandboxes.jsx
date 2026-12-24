@@ -1,5 +1,5 @@
 // Sandbox tương tác trong bài học + hình minh họa node. Tự viết, giả lập trực quan (không phải Houdini thật).
-import { useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { Chip, Icon, NewBadge } from "./ui.jsx";
 import { tr, num } from "../lib/i18n.js";
 
@@ -26,18 +26,6 @@ function SandboxPoints() {
       <p className="text-xs text-mute">{tr(`Như Geometry Spreadsheet: một polygon có ${n} vertex, mỗi vertex trỏ tới một point.`, `As in the Geometry Spreadsheet: one polygon with ${n} vertices, each vertex pointing to a point.`)}</p>
     </div></Two>;
 }
-function SandboxCopy() {
-  const [count, setCount] = useState(14), [seed, setSeed] = useState(3);
-  const rnd = i => { const x = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
-  const items = Array.from({ length: count }, (_, i) => ({ x: 14 + rnd(i) * 200, z: rnd(i + 99), h: 20 + rnd(i + 50) * 70 })).sort((a, b) => a.z - b.z);
-  return <Two>
-    <SvgBox vb="0 0 240 170"><polygon points="0,150 240,150 210,120 30,120" fill="#1E1E22" stroke="#2C2C33" />{items.map((b, i) => { const y = 120 + b.z * 30, s = .6 + b.z * .5, w = 16 * s, h = b.h * s; return <g key={i}><rect x={b.x} y={y - h} width={w} height={h} fill="#5AA9E6" opacity={.45 + b.z * .55} /><rect x={b.x} y={y - h} width={w * .35} height={h} fill="#fff" opacity=".12" /><circle cx={b.x + w / 2} cy={y} r="1.8" fill="#FF4E1B" /></g>; })}</SvgBox>
-    <div className="space-y-3">
-      <Slider label="Scatter › Force Total Count" value={count} min="1" max="40" onChange={e => setCount(+e.target.value)} />
-      <Slider label="Global Seed" value={seed} min="0" max="20" onChange={e => setSeed(+e.target.value)} />
-      <p className="text-xs text-mute">{tr("Chấm cam là point của Scatter; mỗi tòa nhà là bản sao Box, cao thấp theo @pscale.", "Orange dots are Scatter points; each building is a copy of a Box, its height set by @pscale.")}</p>
-    </div></Two>;
-}
 function SandboxAttrib() {
   const [mode, setMode] = useState("height");
   const g = []; for (let i = 0; i < 10; i++) for (let j = 0; j < 6; j++) g.push([i, j]);
@@ -46,18 +34,6 @@ function SandboxAttrib() {
     <SvgBox vb="0 0 240 150">{g.map(([i, j]) => <circle key={i + "-" + j} cx={22 + i * 22} cy={20 + j * 22 - (Math.sin(i * .7) + Math.cos(j * .9)) * 4} r="7" fill={col(i, j)} />)}</SvgBox>
     <div className="space-y-3"><div className="flex flex-wrap gap-2">{[["height", tr("@Cd theo độ cao", "@Cd by height")], ["ptnum", tr("@Cd theo @ptnum", "@Cd by @ptnum")], ["none", tr("Không có @Cd", "No @Cd")]].map(([k, l]) => <Chip key={k} active={mode === k} onClick={() => setMode(k)}>{l}</Chip>)}</div>
       <p className="text-xs text-mute">{tr("Mỗi chấm là một point mang", "Each dot is a point carrying")} <code className="text-hou">@Cd</code>. {tr("Không có @Cd thì Houdini hiện màu xám mặc định.", "Without @Cd, Houdini shows the default grey.")}</p></div></Two>;
-}
-function SandboxPyro() {
-  const [voxel, setVoxel] = useState(.1), [diss, setDiss] = useState(.2);
-  const cells = Math.round(1.6 / voxel), cost = cells ** 3;
-  const puffs = Array.from({ length: Math.min(40, Math.round(cells * 1.2)) }, (_, i) => { const t = i / 40; return { x: 120 + Math.sin(i * 2.3) * (10 + t * 40), y: 160 - t * 150 - (i % 3) * 4, r: (5 + t * 22) * (voxel * 6 + .4), o: Math.max(0, .9 - t * (.4 + diss * 1.4)) }; });
-  return <Two>
-    <SvgBox><defs><radialGradient id="pf"><stop offset="0" stopColor="#FFB347" /><stop offset=".5" stopColor="#FF4E1B" /><stop offset="1" stopColor="#555" stopOpacity="0" /></radialGradient></defs>{puffs.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill={i < 8 ? "url(#pf)" : "#8a8a95"} opacity={p.o} />)}<rect x="100" y="165" width="40" height="8" rx="2" fill="#2C2C33" /></SvgBox>
-    <div className="space-y-3">
-      <Slider label="Voxel Size" value={voxel} show={voxel.toFixed(2)} min=".02" max=".25" step=".01" onChange={e => setVoxel(+e.target.value)} />
-      <Slider label="Dissipation" value={diss} show={diss.toFixed(2)} min="0" max=".6" step=".02" onChange={e => setDiss(+e.target.value)} />
-      <div className="font-mono text-xs bg-ink border border-line rounded-lg p-2">{tr("Ô lưới ước tính", "Estimated cells")}: <span className="text-fg">{num(cost)}</span> voxel {cost > 200000 && <span className="text-hou">{tr("· sẽ rất chậm!", "· this will be very slow!")}</span>}</div>
-      <p className="text-xs text-mute">{tr("Giảm voxel một nửa → số ô tăng 8 lần.", "Halve the voxel size → 8 times as many cells.")}</p></div></Two>;
 }
 function SandboxVex() {
   const [amp, setAmp] = useState(.4), [freq, setFreq] = useState(3);
@@ -68,16 +44,6 @@ function SandboxVex() {
       <Slider label="chf('amp')" value={amp} show={amp.toFixed(2)} min="0" max="1" step=".01" onChange={e => setAmp(+e.target.value)} />
       <Slider label="chf('freq')" value={freq} show={freq.toFixed(1)} min=".5" max="8" step=".1" onChange={e => setFreq(+e.target.value)} />
       <pre className="font-mono text-xs bg-ink border border-line rounded-lg p-2 overflow-x-auto text-fg2">{`@P.y += sin(@P.x * ${freq.toFixed(1)}) * ${amp.toFixed(2)};`}</pre></div></Two>;
-}
-function SandboxLight() {
-  const [exp, setExp] = useState(0), [angle, setAngle] = useState(40);
-  const k = 2 ** exp, lx = 120 + Math.cos(angle * Math.PI / 180) * 90, ly = 90 - Math.sin(angle * Math.PI / 180) * 70, lum = Math.min(1, .35 * k);
-  return <Two>
-    <SvgBox style={{ background: `rgb(${18 + lum * 40},${18 + lum * 40},${22 + lum * 46})` }}><defs><radialGradient id="sph" cx={(.5 + (lx - 120) / 300).toFixed(2)} cy={(.5 + (ly - 100) / 300).toFixed(2)}><stop offset="0" stopColor={`rgb(${Math.round(255 * Math.min(1, lum * 1.4))},${Math.round(200 * lum + 40)},${Math.round(170 * lum + 30)})`} /><stop offset="1" stopColor="#1a0d08" /></radialGradient></defs><ellipse cx={120 - (lx - 120) * .25} cy="150" rx="46" ry="9" fill="#000" opacity={.25 + lum * .4} /><circle cx="120" cy="105" r="44" fill="url(#sph)" /><circle cx={lx} cy={ly} r="7" fill="#FFE29A" /></SvgBox>
-    <div className="space-y-3">
-      <Slider label="Exposure" value={exp} show={(exp > 0 ? "+" : "") + exp + " (×" + k.toFixed(2) + ")"} min="-3" max="3" step="1" onChange={e => setExp(+e.target.value)} />
-      <Slider label={tr("Góc đèn", "Light angle")} value={angle} show={angle + "°"} min="0" max="180" onChange={e => setAngle(+e.target.value)} />
-      <p className="text-xs text-mute">{tr("Exposure tăng 1 stop = ánh sáng gấp đôi, như máy ảnh thật.", "+1 stop of exposure = twice the light, just like a real camera.")}</p></div></Two>;
 }
 function SandboxChain() {
   const steps = ["Box", "PolyExtrude", "PolyBevel", "Copy to Points", "OUT"]; const [d, setD] = useState(4);
@@ -128,7 +94,18 @@ function SandboxApex() {
       <Slider label={tr("Control khuỷu (FK)", "Elbow control (FK)")} value={a2} show={a2 + "°"} min="0" max="140" onChange={e => setA2(+e.target.value)} />
       <label className="flex items-center gap-2 text-sm text-mute cursor-pointer"><input type="checkbox" checked={sec} onChange={e => setSec(e.target.checked)} className="accent-[#FF4E1B] w-4 h-4" />Secondary motion (lag + overshoot) <NewBadge /></label></div></Two>;
 }
-export const SANDBOX = { points: SandboxPoints, copy: SandboxCopy, attrib: SandboxAttrib, pyro: SandboxPyro, vex: SandboxVex, light: SandboxLight, chain: SandboxChain, panes: SandboxPanes, vellum: SandboxVellum, cop: SandboxCop, apex: SandboxApex };
+// Phần tương tác theo chuẩn Hub (hub/): tự có khung, dòng ghi mô phỏng và góp ý, tải khi cần.
+export const HUB_SANDBOX = {
+  curve: lazy(() => import("./CurveDemo.jsx")),
+  city: lazy(() => import("./CityDemo.jsx")),
+  group: lazy(() => import("./GroupDemo.jsx")),
+  layers: lazy(() => import("./LayerDemo.jsx")),
+  materialx: lazy(() => import("./MaterialXDemo.jsx")),
+  pyro: lazy(() => import("./PyroDemo.jsx")),
+  rbd: lazy(() => import("./RbdDemo.jsx")),
+  solaris: lazy(() => import("./SolarisDemo.jsx")),
+};
+export const SANDBOX = { points: SandboxPoints, attrib: SandboxAttrib, vex: SandboxVex, chain: SandboxChain, panes: SandboxPanes, vellum: SandboxVellum, cop: SandboxCop, apex: SandboxApex };
 
 export function NodeDemo({ kind, color }) {
   const c = "w-full h-36 bg-ink rounded-xl border border-line";

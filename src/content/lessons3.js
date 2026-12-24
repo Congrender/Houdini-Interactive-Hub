@@ -146,7 +146,7 @@ export default [
     shortcuts: ["Space"], docs: ["mpm/overview", "mpm/workflow", "mpm/mpmvsothers", "mpm/troubleshooting"], nodes: ["sop/mpmcontainer", "sop/mpmcollider", "sop/mpmsurface", "sop/mpmsolver", "sop/mpmsource", "sop/remesh"],
   },
   {
-    id: "usd-nang-cao", phase: 3, track: ["render"], level: "Nâng cao", time: "50 phút", sandbox: "light", guide: "solaris",
+    id: "usd-nang-cao", sandbox: "layers", phase: 3, track: ["render"], level: "Nâng cao", time: "50 phút", guide: "solaris",
     title: "USD layer, variant & Karma XPU",
     goals: ["Hiểu layer và opinion trong USD", "Dùng Reference, Sublayer, Variant", "Biết tính năng render mới ở H22"],
     concept: [

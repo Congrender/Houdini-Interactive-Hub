@@ -2,5 +2,7 @@ node_modules
 dist
 .DS_Store
 *.log
+# Sinh ra trước mỗi lần build (tools/build-coverage.mjs)
+public/data/coverage/
 # Không đưa tài liệu gốc của SideFX lên repo
 raw/

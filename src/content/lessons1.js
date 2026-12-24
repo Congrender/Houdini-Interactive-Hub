@@ -122,7 +122,7 @@ export default [
     shortcuts: ["Tab", "Enter", "P"], docs: ["model/attributes", "model/appearance", "basics/visualizers"], nodes: ["sop/color", "sop/attribcreate", "sop/attribpromote", "sop/attribtransfer", "sop/attribwrangle", "sop/attribrandomize", "sop/copytopoints", "sop/attribcopy", "sop/attribswap", "sop/scatter"],
   },
   {
-    id: "nhom", phase: 1, track: ALL, level: "Cơ bản", time: "20 phút", guide: "hinh-hoc",
+    id: "nhom", sandbox: "group", phase: 1, track: ALL, level: "Cơ bản", time: "20 phút", guide: "hinh-hoc",
     title: "Groups & chọn thành phần",
     goals: ["Tạo nhóm theo nhiều tiêu chí", "Dùng cú pháp mẫu trong ô Group", "Giới hạn tác dụng của node bằng nhóm"],
     concept: [
@@ -180,7 +180,7 @@ export default [
     shortcuts: ["P", "↑ / ↓"], docs: ["network/parms", "network/expressions", "network/copying", "network/spare", "network/multiparms", "basics/ladder"], nodes: ["sop/xform", "sop/null"],
   },
   {
-    id: "keyframe", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "hoat-hinh",
+    id: "keyframe", sandbox: "curve", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "hoat-hinh",
     title: "Keyframe, playbar & đường cong animation",
     goals: ["Đặt và sửa keyframe", "Dùng playbar", "Chỉnh đường cong trong Animation Editor"],
     concept: [

@@ -5,14 +5,18 @@
   "type": "module",
   "description": "Buddini — Học nhanh, hiểu sâu Houdini. Ứng dụng tự học Houdini 22.0 bằng tiếng Việt.",
   "scripts": {
+    "coverage": "node tools/build-coverage.mjs",
+    "predev": "npm run coverage",
     "dev": "vite",
+    "prebuild": "npm run coverage",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

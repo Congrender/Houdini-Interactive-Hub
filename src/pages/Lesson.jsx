@@ -1,7 +1,9 @@
 // Trang bài học: mục tiêu, khái niệm, góc nhìn theo người học, sandbox, các bước, bài tập, quiz, điều hướng.
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Card, Icon, NewBadge, Tag, Ext, Chip, NotTranslated } from "../components/ui.jsx";
-import { SANDBOX } from "../components/Sandboxes.jsx";
+import { HUB_SANDBOX, SANDBOX } from "../components/Sandboxes.jsx";
+import { Verified } from "../../hub/ui.tsx";
+import verified from "../content/verified.json";
 import DocDrawer from "../components/DocDrawer.jsx";
 import { useStore } from "../lib/store.jsx";
 import { useCatalog } from "../lib/data.js";
@@ -56,7 +58,7 @@ export default function Lesson({ id }) {
   useEffect(() => { if (l) st.visit("lesson", l.id, l.title); }, [id]);
   if (!l) return <Card className="p-6">{tr("Không tìm thấy bài học.", "Lesson not found.")} <a className="text-hou" href={href.roadmap}>{tr("Về lộ trình", "Back to the path")}</a></Card>;
   const order = LESSONS; const idx = order.findIndex(x => x.id === l.id), prev = loc(order[idx - 1]), next = loc(order[idx + 1]);
-  const SB = l.sandbox && SANDBOX[l.sandbox]; const g = loc(guideById(l.guide)); const steps = st.steps[l.id] || {}; const done = !!st.done[l.id];
+  const SB = l.sandbox && SANDBOX[l.sandbox], HubSB = l.sandbox && HUB_SANDBOX[l.sandbox]; const g = loc(guideById(l.guide)); const steps = st.steps[l.id] || {}; const done = !!st.done[l.id];
   const stepsDone = l.steps.filter((_, i) => steps[i]).length;
   return (
     <div className="grid xl:grid-cols-[minmax(0,1fr)_240px] gap-8">
@@ -64,7 +66,7 @@ export default function Lesson({ id }) {
         <header>
           <a href={href.roadmap} className="text-sm text-mute hover:text-fg inline-flex items-center gap-1 mb-3"><Icon n="ArrowLeft" />{tr("Lộ trình · Giai đoạn", "Path · Phase")} {l.phase}</a>
           <h1 className="text-[28px] sm:text-[36px] font-extrabold leading-[1.1] tracking-tight" style={{ textWrap: "balance" }}>{l.title} {l.isNew && <NewBadge />}</h1>
-          <div className="flex flex-wrap items-center gap-2 mt-3"><Tag>{l.level}</Tag><Tag><Icon n="Clock" className="w-3 h-3 mr-1" />{l.time}</Tag>{TRACKS.filter(t => l.track.includes(t.id)).map(t => <Tag key={t.id}>{lx(t, "short")}</Tag>)}{!inTrack(l, st.track) && <span className="text-xs text-mute">· {tr("ngoài lộ trình bạn chọn", "outside your chosen path")}</span>}</div>
+          <div className="flex flex-wrap items-center gap-2 mt-3"><Tag>{l.level}</Tag><Tag><Icon n="Clock" className="w-3 h-3 mr-1" />{l.time}</Tag><Verified entry={verified[l.id]} />{TRACKS.filter(t => l.track.includes(t.id)).map(t => <Tag key={t.id}>{lx(t, "short")}</Tag>)}{!inTrack(l, st.track) && <span className="text-xs text-mute">· {tr("ngoài lộ trình bạn chọn", "outside your chosen path")}</span>}</div>
           <button onClick={() => st.toggleDone(l.id)} className={"mt-4 min-h-[44px] px-4 rounded-xl border text-sm font-medium flex items-center gap-2 " + (done ? "bg-hou border-hou text-white" : "border-line hover:border-hou")}><Icon n={done ? "CircleCheck" : "Circle"} />{done ? tr("Đã học xong", "Done") : tr("Đánh dấu đã học", "Mark as done")}</button>
           <div className="xl:hidden mt-4 max-w-md"><DocDrawer docs={l.docs} /></div>
         </header>
@@ -74,6 +76,7 @@ export default function Lesson({ id }) {
 
         <Sec id="khai-niem" icon="Lightbulb" title={tr("Khái niệm", "Concept")}>{l.concept.map((p, i) => <p key={i} className="text-[16px] leading-relaxed text-fg2 mb-3">{p}</p>)}<PersonaBox l={l} persona={st.persona} /></Sec>
 
+        {HubSB && <Sec id="sandbox" icon="FlaskConical" title={tr("Thử ngay", "Try it")}><Suspense fallback={<div className="h-[720px] rounded-2xl border border-line bg-sunk animate-pulse" aria-hidden />}><HubSB /></Suspense></Sec>}
         {SB && <Sec id="sandbox" icon="FlaskConical" title={tr("Thử ngay", "Try it")}><Card className="p-4 force-dark bg-sunk"><SB /></Card><p className="text-xs text-mute mt-2">{tr("Mô phỏng trực quan để hiểu ý tưởng — không phải Houdini thật.", "A visual simulation of the idea — not real Houdini.")}</p></Sec>}
 
         <Sec id="cac-buoc" icon="ListChecks" title={`${tr("Làm trong Houdini", "Do it in Houdini")} (${stepsDone}/${l.steps.length})`}>
@@ -113,7 +116,7 @@ export default function Lesson({ id }) {
       <aside className="hidden xl:block"><div className="sticky top-24 space-y-1 text-sm">
         <DocDrawer docs={l.docs} className="mb-5" />
         <div className="text-xs font-semibold text-mute mb-2">{tr("Trong bài này", "In this lesson")}</div>
-        {[["khai-niem", tr("Khái niệm", "Concept")], SB && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
+        {[["khai-niem", tr("Khái niệm", "Concept")], (SB || HubSB) && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
       </div></aside>
     </div>
   );
