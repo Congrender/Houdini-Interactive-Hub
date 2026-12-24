@@ -3,7 +3,7 @@ import { ALL } from "./meta.js";
 
 export default [
   {
-    id: "giao-dien", phase: 1, track: ALL, level: "Cơ bản", time: "20 phút", sandbox: "panes", guide: "giao-dien",
+    id: "giao-dien", sandbox: "panes", phase: 1, track: ALL, level: "Cơ bản", time: "20 phút", guide: "giao-dien",
     title: "Làm quen giao diện: Viewport, Network, Parameters",
     goals: ["Nhận ra ba khung làm việc chính và vai trò của từng khung", "Điều hướng camera trong viewport", "Gọi node bằng Tab menu và đổi loại pane"],
     concept: [
@@ -33,7 +33,7 @@ export default [
     shortcuts: ["Tab", "Space", "P", "Alt + 1…9"], docs: ["basics/ui", "basics/panes", "basics/view", "basics/tabmenu"], nodes: ["obj/geo", "sop/box", "sop/tube", "sop/merge"],
   },
   {
-    id: "mang-node", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", sandbox: "chain", guide: "mang-node",
+    id: "mang-node", sandbox: "flags", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "mang-node",
     title: "Mạng node, dây nối và cờ (flags)",
     goals: ["Hiểu dữ liệu chảy qua dây nối", "Dùng bốn cờ Display, Render, Template, Bypass", "Biết khi nào node “cook”"],
     concept: [
@@ -64,7 +64,7 @@ export default [
     shortcuts: ["R", "T", "E", "Q", "Y", "A"], docs: ["network/flags", "network/wire", "network/nodes", "network/shortcuts", "basics/cooking"], nodes: ["sop/null", "sop/switch", "sop/merge", "sop/polybevel"],
   },
   {
-    id: "thanh-phan-hinh-hoc", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", sandbox: "points", guide: "hinh-hoc",
+    id: "thanh-phan-hinh-hoc", sandbox: "components", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "hinh-hoc",
     title: "Points, Vertices, Primitives & Detail",
     goals: ["Phân biệt bốn cấp dữ liệu hình học", "Đọc Geometry Spreadsheet", "Hiểu vì sao UV/pháp tuyến tách được ở đường nối"],
     concept: [
@@ -93,7 +93,7 @@ export default [
     shortcuts: ["2", "3", "4", "5"], docs: ["model/points", "model/primitives", "model/packed", "model/volumes"], nodes: ["sop/grid", "sop/facet", "sop/fuse", "sop/pack", "sop/attribwrangle"],
   },
   {
-    id: "thuoc-tinh", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", sandbox: "attrib", guide: "thuoc-tinh",
+    id: "thuoc-tinh", sandbox: "attributes", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "thuoc-tinh",
     title: "Attributes: @P, @Cd, @N, @pscale, @orient",
     goals: ["Biết các thuộc tính có ý nghĩa đặc biệt", "Tạo, sửa, chuyển cấp thuộc tính", "Dùng thuộc tính để điều khiển node phía sau"],
     concept: [
@@ -151,7 +151,7 @@ export default [
     shortcuts: ["S", "N", "4"], docs: ["model/groups", "basics/select", "network/patterns"], nodes: ["sop/group", "sop/groupexpression", "sop/blast", "sop/split", "sop/delete", "sop/fuse"],
   },
   {
-    id: "tham-so-bieu-thuc", phase: 1, track: ["tech", "model", "fx"], level: "Cơ bản", time: "25 phút", guide: "mang-node",
+    id: "tham-so-bieu-thuc", sandbox: "expression", phase: 1, track: ["tech", "model", "fx"], level: "Cơ bản", time: "25 phút", guide: "mang-node",
     title: "Tham số, biểu thức & tham chiếu kênh",
     goals: ["Viết biểu thức trong ô tham số", "Tham chiếu giá trị giữa các node", "Thêm tham số riêng (spare parameter)"],
     concept: [
