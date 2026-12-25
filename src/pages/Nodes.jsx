@@ -8,6 +8,7 @@ import { href } from "../lib/router.js";
 import { tr, lx, loc, hasEn, num } from "../lib/i18n.js";
 import P4_KEYS from "../content/phase4-keys.js";
 import P4B_KEYS from "../content/phase4b-keys.js";
+import P6_KEYS from "../content/phase6-keys.js";
 import { CONTEXTS, NODE_DOCS, NODE_VI, NODE_REFS, FULL_PARAM_NODES, BASE_NODE_KEYS, EXTRA_NODE_KEYS, paramHelp, lessonById, guideById, nodeWhat, LESSONS, GUIDES, nodeSlug, nodeUrl, norm } from "../lib/content.js";
 import DocDrawer from "../components/DocDrawer.jsx";
 import { useDeep } from "../lib/deep.js";
@@ -112,6 +113,7 @@ function DeepPlan({ nodes }) {
     { t: "Giai đoạn 4 · Node chưa có trang tiếng Việt", d: P4_KEYS.length.toLocaleString("vi-VN") + " node chọn lọc (bản mới nhất) của SOP, LOP, DOP, COP, TOP, CHOP, OBJ, OUT — node cốt lõi trước, KineFX/APEX trong SOP sau; mỗi node làm thẳng bản chuyên sâu.", done: cnt(P4_KEYS), total: P4_KEYS.length },
     { t: "Giai đoạn 4b · VOP, APEX và node cũ", d: P4B_KEYS.length.toLocaleString("vi-VN") + " node còn lại — VOP, đồ thị APEX, SHOP/COP2 cũ và phiên bản cũ — viết dạng gọn: tổng quan, cổng vào/ra, giải thích ngắn cho mọi tham số.", done: cnt(P4B_KEYS), total: P4B_KEYS.length },
     { t: "Giai đoạn 5 · Rà soát bài học và Kiến thức", d: "Rà từng bài học và chủ đề Kiến thức: node nào được nhắc trong nội dung đều có thẻ dẫn sang trang node chuyên sâu (thêm 172 liên kết, kèm mô tả một dòng song ngữ).", done: LESSONS.length + GUIDES.length, total: LESSONS.length + GUIDES.length },
+    { t: "Giai đoạn 6 · Lấp chỗ còn thiếu", d: P6_KEYS.length + " node cuối cùng chưa có giải thích (Sky, Cloud, nhóm cơ và da, glTF, vải đời cũ…), nay cả danh mục đều có trang chuyên sâu.", done: cnt(P6_KEYS), total: P6_KEYS.length },
   ];
   const cur = phases.findIndex(p => !p.total || p.done < p.total);
   const all = phases.slice(0, 3).reduce((a, p) => [a[0] + p.done, a[1] + p.total], [0, 0]);
