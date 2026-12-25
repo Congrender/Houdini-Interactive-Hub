@@ -93,7 +93,7 @@ export default [
     shortcuts: ["2", "3", "4", "5"], docs: ["model/points", "model/primitives", "model/packed", "model/volumes"], nodes: ["sop/grid", "sop/facet", "sop/fuse", "sop/pack", "sop/attribwrangle"],
   },
   {
-    id: "thuoc-tinh", sandbox: "attributes", phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "thuoc-tinh",
+    id: "thuoc-tinh", sandbox: ["attributes", "orient"], phase: 1, track: ALL, level: "Cơ bản", time: "25 phút", guide: "thuoc-tinh",
     title: "Attributes: @P, @Cd, @N, @pscale, @orient",
     goals: ["Biết các thuộc tính có ý nghĩa đặc biệt", "Tạo, sửa, chuyển cấp thuộc tính", "Dùng thuộc tính để điều khiển node phía sau"],
     concept: [

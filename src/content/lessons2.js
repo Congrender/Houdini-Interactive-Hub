@@ -1,7 +1,7 @@
 // Giai đoạn 2 — Thực hành Mini Project.
 export default [
   {
-    id: "thanh-pho-copy", sandbox: "city", phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "copy-instancing",
+    id: "thanh-pho-copy", sandbox: ["city", "variant"], phase: 2, track: ["model"], level: "Trung bình", time: "45 phút", guide: "copy-instancing",
     title: "Mini project: Thành phố procedural với Copy to Points",
     goals: ["Rải điểm và gán thuộc tính điều khiển bản sao", "Copy nhiều mẫu nhà khác nhau", "Giữ cảnh nhẹ bằng packed instance"],
     concept: [
@@ -120,7 +120,7 @@ export default [
     shortcuts: ["Tab", "P"], docs: ["copernicus/intro", "copernicus/working_with_cops", "copernicus/adjacency", "copernicus/substance_designer"], nodes: ["cop/file", "cop/blend", "cop/fractalnoise", "cop/bakegeometrytextures", "cop/rop_image", "lop/texturemateriallibrary", "cop/geotoadjacency", "lop/materiallibrary", "cop/grunge_drips", "cop/grunge_rust", "cop/average", "cop/sdfshape"],
   },
   {
-    id: "rbd", sandbox: "rbd", phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "rbd",
+    id: "rbd", sandbox: ["rbd", "constraints"], phase: 2, track: ["fx"], level: "Trung bình", time: "50 phút", guide: "rbd",
     title: "Phá hủy vật rắn (RBD)",
     goals: ["Làm vỡ vật theo chất liệu", "Giữ mảnh dính bằng ràng buộc", "Mô phỏng và cache trong SOP"],
     concept: [
@@ -180,7 +180,7 @@ export default [
     shortcuts: ["Space", "W", "Enter"], docs: ["pyro/intro", "pyro/lookdev", "pyro/sparsity", "pyro/copintro", "pyro/shading"], nodes: ["sop/pyrosource", "sop/volumerasterizeattributes", "sop/pyrosolver", "sop/filecache", "sop/volumewrangle", "dop/smokesolver", "sop/flipsolver", "dop/popsolver", "sop/scatter"],
   },
   {
-    id: "vellum", sandbox: "vellum", phase: 2, track: ["fx", "char"], level: "Trung bình", time: "45 phút", guide: "vellum", isNew: true,
+    id: "vellum", sandbox: ["vellum", "pressure"], phase: 2, track: ["fx", "char"], level: "Trung bình", time: "45 phút", guide: "vellum", isNew: true,
     title: "Vải & tóc với Vellum",
     goals: ["Thiết lập vải và tóc bằng Vellum Configure", "Ghim và va chạm", "Hiểu thay đổi Vellum ở H22"],
     concept: [

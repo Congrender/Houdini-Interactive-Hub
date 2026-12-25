@@ -1,7 +1,7 @@
 // Giai đoạn 3 — Chuyên sâu.
 export default [
   {
-    id: "vex", sandbox: "vex", phase: 3, track: ["tech", "model", "fx"], level: "Nâng cao", time: "45 phút", guide: "vex",
+    id: "vex", sandbox: ["vex", "neighbors"], phase: 3, track: ["tech", "model", "fx"], level: "Nâng cao", time: "45 phút", guide: "vex",
     title: "VEX trong Attribute Wrangle",
     goals: ["Đọc/ghi thuộc tính bằng VEX", "Tạo thanh trượt bằng chf/chramp", "Đọc dữ liệu từ input khác và điểm lân cận"],
     concept: [
@@ -175,7 +175,7 @@ export default [
     shortcuts: ["Enter", "Space"], docs: ["solaris/usd", "solaris/karma_xpu", "solaris/component_builder", "solaris/index"], nodes: ["lop/reference", "lop/sublayer", "lop/setvariant", "lop/copytopoints", "lop/scatterinstances", "lop/karmarendersettings", "lop/paintinstances", "lop/pointinstancer", "sop/scatter"],
   },
   {
-    id: "apex", sandbox: "apex", phase: 3, track: ["char"], level: "Nâng cao", time: "60 phút", guide: "nhan-vat", isNew: true,
+    id: "apex", sandbox: ["apex", "skeleton"], phase: 3, track: ["char"], level: "Nâng cao", time: "60 phút", guide: "nhan-vat", isNew: true,
     title: "Rig & animate nhân vật với APEX",
     goals: ["Hiểu skeleton, rig, character trong APEX", "Dựng rig bằng AutoRig Builder", "Animate trong animate state với công cụ mới H22"],
     concept: [
