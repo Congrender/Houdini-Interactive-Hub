@@ -58,7 +58,7 @@ export default function Lesson({ id }) {
   useEffect(() => { if (l) st.visit("lesson", l.id, l.title); }, [id]);
   if (!l) return <Card className="p-6">{tr("Không tìm thấy bài học.", "Lesson not found.")} <a className="text-hou" href={href.roadmap}>{tr("Về lộ trình", "Back to the path")}</a></Card>;
   const order = LESSONS; const idx = order.findIndex(x => x.id === l.id), prev = loc(order[idx - 1]), next = loc(order[idx + 1]);
-  const HubSB = l.sandbox && HUB_SANDBOX[l.sandbox]; const g = loc(guideById(l.guide)); const steps = st.steps[l.id] || {}; const done = !!st.done[l.id];
+  const sandboxes = [l.sandbox].flat().filter(k => HUB_SANDBOX[k]); const g = loc(guideById(l.guide)); const steps = st.steps[l.id] || {}; const done = !!st.done[l.id];
   const stepsDone = l.steps.filter((_, i) => steps[i]).length;
   return (
     <div className="grid xl:grid-cols-[minmax(0,1fr)_240px] gap-8">
@@ -76,7 +76,7 @@ export default function Lesson({ id }) {
 
         <Sec id="khai-niem" icon="Lightbulb" title={tr("Khái niệm", "Concept")}>{l.concept.map((p, i) => <p key={i} className="text-[16px] leading-relaxed text-fg2 mb-3">{p}</p>)}<PersonaBox l={l} persona={st.persona} /></Sec>
 
-        {HubSB && <Sec id="sandbox" icon="FlaskConical" title={tr("Thử ngay", "Try it")}><Suspense fallback={<div className="h-[720px] rounded-2xl border border-line bg-sunk animate-pulse" aria-hidden />}><HubSB /></Suspense></Sec>}
+        {sandboxes.length > 0 && <Sec id="sandbox" icon="FlaskConical" title={tr("Thử ngay", "Try it")}><div className="space-y-8">{sandboxes.map(k => { const Part = HUB_SANDBOX[k]; return <Suspense key={k} fallback={<div className="h-[720px] rounded-2xl border border-line bg-sunk animate-pulse" aria-hidden />}><Part /></Suspense>; })}</div></Sec>}
 
         <Sec id="cac-buoc" icon="ListChecks" title={`${tr("Làm trong Houdini", "Do it in Houdini")} (${stepsDone}/${l.steps.length})`}>
           <ol className="space-y-2">{l.steps.map((s, i) => (
@@ -115,7 +115,7 @@ export default function Lesson({ id }) {
       <aside className="hidden xl:block"><div className="sticky top-24 space-y-1 text-sm">
         <DocDrawer docs={l.docs} className="mb-5" />
         <div className="text-xs font-semibold text-mute mb-2">{tr("Trong bài này", "In this lesson")}</div>
-        {[["khai-niem", tr("Khái niệm", "Concept")], HubSB && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
+        {[["khai-niem", tr("Khái niệm", "Concept")], sandboxes.length > 0 && ["sandbox", tr("Thử ngay", "Try it")], ["cac-buoc", tr("Các bước", "Steps")], ["bai-tap", tr("Bài tập", "Exercise")], ["quiz", tr("Kiểm tra", "Quiz")], ["lien-quan", tr("Liên quan", "Related")]].filter(Boolean).map(([a, t]) => <button key={a} onClick={() => document.getElementById(a).scrollIntoView({ behavior: "smooth" })} className="block w-full text-left px-3 py-1.5 rounded-lg text-mute hover:text-fg hover:bg-card">{t}</button>)}
       </div></aside>
     </div>
   );

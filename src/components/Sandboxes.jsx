@@ -30,6 +30,13 @@ export const HUB_SANDBOX = {
   crowd: lazy(() => import("./CrowdDemo.jsx")),
   groom: lazy(() => import("./GroomDemo.jsx")),
   cache: lazy(() => import("./CacheDemo.jsx")),
+  // Phần thứ hai của sáu bài, nằm dưới phần đầu.
+  orient: lazy(() => import("./OrientDemo.jsx")),
+  variant: lazy(() => import("./VariantDemo.jsx")),
+  constraints: lazy(() => import("./ConstraintDemo.jsx")),
+  pressure: lazy(() => import("./PressureDemo.jsx")),
+  neighbors: lazy(() => import("./NeighborDemo.jsx")),
+  skeleton: lazy(() => import("./SkeletonDemo.jsx")),
 };
 
 export function NodeDemo({ kind, color }) {
